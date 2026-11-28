@@ -299,33 +299,37 @@ header h1 { font-size: 15px; }
 .taymer-blok button { padding: 9px 12px; font-size: 14px; }
 
 /* ---------- СЛР, лист укладки, дети и проверка: четыре полосы у правого края ---------- */
-body { padding-right: 42px; }
-#panel-taymerov { padding-right: 48px; }
+body { padding-right: 34px; }
+#panel-taymerov { padding-right: 40px; }
 /* Высота — по меньшему экрану (svh), с открытой адресной строкой: иначе нижняя
    полоса уходит под адресную строку браузера. */
 #bokovye {
     position: fixed; right: 0; top: 92px; z-index: 40;
-    width: 40px; display: flex; flex-direction: column; gap: 8px;
+    width: 32px; display: flex; flex-direction: column; gap: 6px;
     height: calc(100dvh - 92px - 56px);
     height: calc(100svh - 92px - 56px - env(safe-area-inset-bottom, 0px));
 }
+/* Подпись идёт боком, снизу вверх, как корешок книги: в столбик по одной букве
+   длинные слова не помещаются в высоту кнопки на телефоне. */
 #bokovye button {
-    flex: 1 1 0; min-height: 0; width: 40px; margin: 0; padding: 0; border: 0;
-    border-radius: 12px 0 0 12px;
+    flex: 1 1 0; min-height: 0; width: 32px; margin: 0; padding: 0; border: 0;
     display: flex; align-items: center; justify-content: center;
-    writing-mode: vertical-rl; text-orientation: upright;
-    font-weight: 800; box-shadow: -3px 0 10px rgba(0,0,0,.28);
+    writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg);
+    border-radius: 0 10px 10px 0;
+    font-size: 12px; font-weight: 800; letter-spacing: 2px; white-space: nowrap; overflow: hidden;
+    box-shadow: 3px 0 8px rgba(0,0,0,.25);
 }
-#knopka-slr { background: #b00d0d; color: #fff; font-size: 19px; letter-spacing: 5px; }
+#knopka-slr { background: #b00d0d; color: #fff; font-size: 14px; letter-spacing: 3px; }
 #knopka-slr.idet { animation: pulsslr 1s infinite; }
 @keyframes pulsslr { 0%, 100% { background: #b00d0d; } 50% { background: #e63030; } }
-#knopka-list { background: #e0a800; color: #2a2100; font-size: 13px; letter-spacing: 1px; }
-#knopka-deti { background: #1d7a4d; color: #fff; font-size: 19px; letter-spacing: 5px; }
-#bokovye #knopka-oborud {
-    background: #4a5866; color: #fff;
-    font-size: 13px; letter-spacing: 1px;
+#knopka-list { background: #e0a800; color: #2a2100; }
+#knopka-deti { background: #1d7a4d; color: #fff; }
+#bokovye #knopka-oborud { background: #4a5866; color: #fff; }
+#bokovye #knopka-osm { background: #0f6e8c; color: #fff; }
+@media (max-height: 700px) {
+    #bokovye button { font-size: 11px; letter-spacing: 1px; }
+    #bokovye #knopka-slr { font-size: 13px; letter-spacing: 2px; }
 }
-#bokovye #knopka-osm { background: #0f6e8c; color: #fff; font-size: 15px; letter-spacing: 3px; }
 #okno-osm[open] {
     position: fixed; top: 0; bottom: 0; width: 100%; max-width: 760px;
     max-height: none; height: 100vh; height: 100dvh;
@@ -4005,15 +4009,17 @@ function obRisovat() {
     h += '<h3>Прочее оснащение по схеме</h3>';
     OB_PROCHEE.forEach(function (x, i) {
         var on = !!OB.galki['p_' + i];
-        h += '<label class="ob-stroka' + (on ? ' zapolneno' : '') + '"><input type="checkbox" data-id="p_' + i + '"' + (on ? ' checked' : '') + ' onchange="obGalka(this)"><span class="ob-imya">' + x + '</span></label>';
         if (x === 'Укладка с растворами') {
-            h += '<ul class="ob-sostav">';
+            h += '<details class="ob-nabor" data-est="' + (on ? '1' : '') + '"><summary>'
+               + '<input type="checkbox" data-id="p_' + i + '"' + (on ? ' checked' : '') + ' onclick="event.stopPropagation()" onchange="obGalka(this)">'
+               + '<span class="ob-imya">' + x + '</span><span class="strela">›</span></summary><ul class="ob-sostav">';
             (OB_PROCHEE_SOSTAV[x] || []).forEach(function (y) {
                 var c = y.split(' — ');
                 h += '<li>' + c[0] + (c.length > 1 ? ' — <span>' + c.slice(1).join(' — ') + '</span>' : '') + '</li>';
             });
-            h += '</ul>';
+            h += '</ul></details>';
         } else {
+            h += '<label class="ob-stroka' + (on ? ' zapolneno' : '') + '"><input type="checkbox" data-id="p_' + i + '"' + (on ? ' checked' : '') + ' onchange="obGalka(this)"><span class="ob-imya">' + x + '</span></label>';
             (OB_PROCHEE_SOSTAV[x] || []).forEach(function (y, j) {
                 var id = 'ps_' + i + '_' + j, on2 = !!OB.galki[id];
                 h += '<label class="ob-stroka ob-pod' + (on2 ? ' zapolneno' : '') + '"><input type="checkbox" data-id="' + id + '"' + (on2 ? ' checked' : '') + ' onchange="obGalka(this)"><span class="ob-imya">' + y + '</span></label>';
