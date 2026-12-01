@@ -395,6 +395,7 @@ body { padding-right: 34px; }
 .osm-otchet .list-apteka-shap b { color: #0a4f66; }
 .osm-otchet .list-apteka-shap button { background: #0f6e8c; }
 .osm-otchet pre { margin: 6px 0 0; font-family: inherit; font-size: 13.5px; white-space: pre-wrap; color: #14304d; }
+.osm-otchet pre .osm-net { color: #b00000; font-weight: 700; }
 /* Горизонтальный телефон: четыре полосы не помещаются по высоте, буквы слипаются.
    Кнопки становятся рядом, над панелью таймеров, обычным текстом. */
 @media (orientation: landscape) and (max-height: 520px) {
@@ -464,6 +465,7 @@ body { padding-right: 34px; }
     background: #8a6808; color: #fff; font-size: 13px; }
 .list-apteka pre { margin: 6px 0 0; font-family: inherit; font-size: 14px;
     white-space: pre-wrap; color: #2a2100; }
+.list-apteka pre .list-konec { color: #b00000; font-weight: 700; }
 .list-pusto { font-size: 14px; color: #6b5a30; }
 .list-poisk { flex: 0 0 auto; padding: 8px 12px 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .list-dop { border: 1px solid #b9a15a; background: #fff8e0; color: #2a2100; border-radius: 8px; padding: 6px 10px; font-size: 13px; font-weight: 700; cursor: pointer; white-space: nowrap; }
@@ -547,6 +549,7 @@ body { padding-right: 34px; }
 .ob-otchet .list-apteka-shap b { color: #23303c; }
 .ob-otchet .list-apteka-shap button { background: #4a5866; }
 .ob-otchet pre { margin: 6px 0 0; font-family: inherit; font-size: 14px; white-space: pre-wrap; color: #23303c; }
+.ob-otchet pre .ob-net { color: #b00000; font-weight: 700; }
 .ob-knopka { border: 0; border-radius: 8px; padding: 6px 9px; background: #c4920a; color: #fff; font-size: 13px; }
 
 .deti-telo { overflow-y: auto; height: calc(100dvh - 48px); padding-bottom: 26px; }
@@ -2705,6 +2708,43 @@ function detiDozy() {
         d(1 * v) + '–' + d(4 * v) + ' мкг = ' + d(0.02 * v) + '–' + d(0.08 * v) + ' мл раствора 0,005%',
         'стр. 167, 191, приложение 45');
 
+    h += '<h3>Кишечная инфекция</h3>';
+    h += detiStroka('Активированный уголь 0,05 г/кг',
+        d(0.05 * v) + ' г = ' + d(0.05 * v / 0.25) + ' табл. по 0,25 г',
+        'строка «Острые кишечные инфекции» у детей. Размешать в воде, внутрь');
+    var lig;
+    if (l === null) lig = 'до 1 года — 1 чайная ложка; 1–7 лет — 1 десертная; с 7 лет — 1 столовая. Возраст не введён';
+    else if (l < 1) lig = '1 чайная ложка';
+    else if (l < 7) lig = '1 десертная ложка';
+    else lig = '1 столовая ложка';
+    h += detiStroka('Лигнин гидролизный, вместо угля', lig, 'та же строка. Размешать в воде, внутрь');
+    if (l === null) {
+        h += detiStroka('Платифиллин 0,2% подкожно, при боли в животе',
+            'доза зависит от возраста',
+            'до 1 года — 0,035 мг/кг (0,0175 мл/кг); 1–5 лет — 0,03 мг/кг (0,015 мл/кг); ' +
+            '6–10 лет — 0,025 мг/кг (0,0125 мл/кг); с 11 лет — 0,02 мг/кг (0,01 мл/кг). Та же строка. Возраст не введён');
+    } else {
+        var plMg, plMl, plKto;
+        if (l < 1) { plMg = 0.035; plMl = 0.0175; plKto = 'до 1 года'; }
+        else if (l < 6) { plMg = 0.03; plMl = 0.015; plKto = '1–5 лет'; }
+        else if (l < 11) { plMg = 0.025; plMl = 0.0125; plKto = '6–10 лет'; }
+        else { plMg = 0.02; plMl = 0.01; plKto = 'с 11 лет'; }
+        h += detiStroka('Платифиллин 0,2% подкожно, при боли в животе, ' + plKto,
+            d(plMg * v) + ' мг = ' + d(plMl * v) + ' мл',
+            'та же строка. В скобках миллилитры: 0,2% — это 2 мг в 1 мл');
+    }
+
+    h += '<h3>Отравление</h3>';
+    if (v < 20) {
+        h += detiStroka('Активированный уголь при отравлении, 1 г/кг',
+            d(v) + ' г = ' + d(v / 0.25) + ' табл. по 0,25 г',
+            'детский раздел, отравления, вес до 20 кг. Не доза кишечной инфекции. Не вводить при отравлении спиртами и разъедающими веществами');
+    } else {
+        h += detiStroka('Активированный уголь при отравлении, 0,5–1 г/кг',
+            d(0.5 * v) + '–' + d(v) + ' г = ' + d(0.5 * v / 0.25) + '–' + d(v / 0.25) + ' табл. по 0,25 г',
+            'детский раздел, отравления, вес больше 20 кг. До 20 кг на этой строке 1 г/кг. Не вводить при отравлении спиртами и разъедающими веществами');
+    }
+
     h += '<p class="snoska">Дозы — «Алгоритмы оказания скорой и неотложной медицинской помощи», ' +
          'приложение к приказу ДЗМ от 18.05.2023 № 535; страницы в каждой строке.</p>';
     return h;
@@ -3682,13 +3722,19 @@ function listFiltr() {
     var net = document.getElementById('list-nichego');
     if (net) net.hidden = !(q && vsego === 0);
 }
+function listKonec(s) {
+    var otm = LIST_OTM[s.i] || [];
+    var ot = (s.z > 0) ? (s.n - s.z) : (s.n - 1);
+    for (var i = 0; i < otm.length; i++) if (otm[i] >= ot) return true;
+    return false;
+}
 function listTekst() {
     var chasti = [];
     LIST_RAZDELY.forEach(function (r) {
         var linii = [];
         r.s.forEach(function (s) {
             var k = (LIST_OTM[s.i] || []).length;
-            if (k) linii.push(s.i + ' — ' + k);
+            if (k) linii.push(s.i + ' — ' + k + (listKonec(s) ? ' — последняя' : ''));
         });
         if (linii.length) chasti.push(r.r + '\n' + linii.join('\n'));
     });
@@ -3708,7 +3754,11 @@ function listApteka() {
         var linii = [];
         r.s.forEach(function (s) {
             var k = (LIST_OTM[s.i] || []).length;
-            if (k) linii.push(esc(s.i) + ' — ' + k);
+            if (k) {
+                var stroka = esc(s.i) + ' — ' + k + (listKonec(s) ? ' — последняя' : '');
+                if (listKonec(s)) stroka = '<span class="list-konec">' + stroka + '</span>';
+                linii.push(stroka);
+            }
         });
         if (linii.length) html.push('<b>' + esc(r.r) + '</b>\n' + linii.join('\n'));
     });
@@ -3937,9 +3987,20 @@ function obTekst() {
     t.push('Замечания: ' + ((OB.zamech || '').trim() || 'нет'));
     return t.join('\n');
 }
+function obEsc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+}
+function obStrokaHtml(s) {
+    var e = obEsc(s);
+    if (/^(Наборы не отмечены|Оснащение не отмечено|Комплектность не отмечена):/.test(s))
+        return '<span class="ob-net">' + e + '</span>';
+    return e.replace(/[^;\n]*не отмечен[оаы]?/g, function (m) {
+        return '<span class="ob-net">' + m + '</span>';
+    });
+}
 function obTekstObnovit() {
     var pre = document.getElementById('ob-tekst');
-    if (pre) pre.textContent = obTekst();
+    if (pre) pre.innerHTML = obTekst().split('\n').map(obStrokaHtml).join('\n');
 }
 function obKopirovat() {
     var kn = document.getElementById('ob-kopiya');
@@ -4328,6 +4389,34 @@ function osmZnachTekst(p, pole) {
     if (pole.n || pole.ad) return pole.i + ' ' + v + ' ' + pole.ed;
     return pole.i + ': ' + v;
 }
+function osmZnachHtml(p, pole) {
+    var v = osmHran(p, pole.id)[pole.id];
+    if (v === 'nm') return osmEsc(pole.i) + ' — <span class="osm-net">' + osmEsc(pole.nm || 'не измерялась') + '</span>';
+    if (!osmGotovo(p, pole)) return osmEsc(pole.i) + ' — ?';
+    if (Array.isArray(v)) return osmEsc(pole.i) + ': ' + osmEsc(v.join(', '));
+    if (pole.n || pole.ad) return osmEsc(pole.i) + ' ' + osmEsc(v) + ' ' + osmEsc(pole.ed || '');
+    return osmEsc(pole.i) + ': ' + osmEsc(v);
+}
+function osmTekstHtml() {
+    var nz = OSM.pac.filter(function (p) { return !osmZakryt(p); }).length;
+    var t = ['Осмотр за смену: пациентов ' + OSM.pac.length + (nz ? ', не закрыто ' + nz : '')];
+    OSM.pac.forEach(function (p, i) {
+        t.push('');
+        t.push('Пациент ' + (i + 1) + ' · ' + osmEsc(osmVremya(p.t)) + (p.voz ? ' · ' + osmEsc(p.voz) + ' лет' : '') + (p.pol ? ', ' + (p.pol === 'м' ? 'муж.' : 'жен.') : ''));
+        if (p.np) { t.push('Осмотр не применим'); return; }
+        OSM_BUKVY.forEach(function (b) {
+            t.push(osmEsc(b.b) + '. ' + b.p.map(function (x) { return osmZnachHtml(p, x); }).join('; '));
+        });
+        var dn = OSM_DIN.filter(function (x) { return osmGotovo(p, x); });
+        if (dn.length) t.push('После вмешательства' + (p.d.t ? ' (' + osmEsc(osmVremya(p.d.t)) + ')' : '') + ': ' +
+                              dn.map(function (x) { return osmZnachHtml(p, x); }).join('; '));
+        t.push('Альтернативы: ' + p.alt.map(function (a) { return osmEsc(a.t || '?') + ' — ' + osmEsc(a.s || '?'); }).join('; '));
+        t.push('Провоцирующий фактор: ' + osmEsc((p.pusk && p.pusk.trim()) || (p.puskNet ? 'не найден' : '?')));
+        var ned = osmNedostayot(p);
+        if (ned.length) t.push('Не закрыто: ' + osmEsc(ned.join('; ')));
+    });
+    return t.join('\n');
+}
 function osmTekst() {
     var nz = OSM.pac.filter(function (p) { return !osmZakryt(p); }).length;
     var t = ['Осмотр за смену: пациентов ' + OSM.pac.length + (nz ? ', не закрыто ' + nz : '')];
@@ -4358,7 +4447,7 @@ function osmItog() {
     });
     e.className = h ? 'osm-nezakr' : '';
     e.innerHTML = h;
-    document.getElementById('osm-tekst').textContent = OSM.pac.length ? osmTekst() : '';
+    document.getElementById('osm-tekst').innerHTML = OSM.pac.length ? osmTekstHtml() : '';
 }
 function osmKopirovat() {
     var kn = document.getElementById('osm-kopiya');
