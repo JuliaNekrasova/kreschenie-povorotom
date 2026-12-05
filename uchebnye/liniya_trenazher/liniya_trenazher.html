@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ЛИНИЯ — тренажёр алгоритмов СМП</title>
+<style>
+:root{
+  --bg:#0d131a;--surf:#141d26;--surf2:#1a2531;--line:#263545;
+  --txt:#edf2f7;--mut:#8fa2b5;--acc:#3b82f6;--ok:#2ea043;--warn:#d29922;--bad:#f85149;--ora:#f47a21;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font:14px/1.45 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100%}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1280px;margin:0 auto;padding:12px 14px 32px}
+
+/* Шапка */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.brand{display:flex;flex-direction:column}
+.brand b{font-size:15.5px;letter-spacing:.01em}
+.brand span{font-size:11.5px;color:var(--mut)}
+.top-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{background:var(--surf2);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:6px 11px;font-size:12.5px;font-weight:600}
+.pill:hover{border-color:#4b6784}
+.pill.acc{background:#1d4ed8;border-color:#2563eb;color:#fff}
+.pill.acc:hover{background:#2563eb}
+.pill.active{background:#1e3a5f;border-color:#3b82f6;color:#fff}
+.pill.warn{background:#5c3d0c;border-color:#9e6a03;color:#fde68a}
+.pill.bad{background:#7f1d1d;border-color:#b91c1c;color:#fee2e2}
+
+/* Главный экран */
+.intro{background:var(--surf);border:1px solid var(--line);border-left:4px solid var(--ora);border-radius:10px;padding:12px 15px;margin-bottom:14px;font-size:13px;color:var(--mut)}
+.intro b{color:var(--txt)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:11px}
+.sc-card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:13px 14px;display:flex;flex-direction:column;gap:7px;transition:border-color .15s}
+.sc-card:hover{border-color:#4b6784}
+.sc-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sc-tag{font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--ora);font-weight:700}
+.sc-stat{font-size:11px;padding:2px 7px;border-radius:99px;font-weight:700}
+.sc-stat.pass{background:rgba(46,160,67,.18);color:#56d364;border:1px solid rgba(46,160,67,.4)}
+.sc-stat.fail{background:rgba(248,81,73,.16);color:#ff7b72;border:1px solid rgba(248,81,73,.4)}
+.sc-stat.new{background:var(--surf2);color:var(--mut);border:1px solid var(--line)}
+.sc-title{font-size:15px;font-weight:700;color:var(--txt)}
+.sc-povod{font-size:12.5px;color:var(--mut)}
+.sc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mut)}
+
+/* Рабочий экран */
+.hud{display:grid;grid-template-columns:1.22fr 1fr;gap:12px;align-items:start}
+@media(max-width:960px){.hud{grid-template-columns:1fr}}
+.box{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:11px}
+.box h3{margin:0 0 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ora);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.povod-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.clock{font-variant-numeric:tabular-nums;font-size:18px;font-weight:700;background:#090d12;border:1px solid var(--line);padding:4px 11px;border-radius:7px;color:#79c0ff}
+.clock.warn{color:#f2cc60;border-color:#9e6a03}
+.clock.bad{color:#ff7b72;border-color:#b91c1c}
+.vignette{font-size:14px;line-height:1.45;color:var(--txt)}
+.distract{margin-top:8px;padding:7px 10px;background:rgba(210,153,34,.11);border-left:3px solid var(--warn);border-radius:0 6px 6px 0;font-size:12.5px;color:#f2cc60}
+.degr-alert{margin-top:8px;padding:8px 11px;background:rgba(248,81,73,.16);border:1px solid rgba(248,81,73,.5);border-left:4px solid var(--bad);border-radius:6px;font-size:13px;color:#ffdcd7;font-weight:600}
+
+/* Монитор приборов */
+.monitor{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;background:#070a0e;border:1px solid #22303e;border-radius:9px;padding:9px}
+@media(max-width:600px){.monitor{grid-template-columns:repeat(2,1fr)}}
+.tile{background:#0f161f;border:1px solid #1d2b3a;border-radius:7px;padding:7px 9px;min-height:60px;display:flex;flex-direction:column;justify-content:space-between}
+.tile.dark{background:#090d12;border-style:dashed;border-color:#202c38}
+.tile .tl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#6e8398}
+.tile .tv{font-variant-numeric:tabular-nums;font-size:18px;font-weight:700;color:#e6edf3;line-height:1.15;margin-top:2px}
+.tile.dark .tv{color:#2d3b49;font-size:15px}
+.tile .tv.ok{color:#56d364}.tile .tv.warn{color:#e3b341}.tile .tv.bad{color:#ff7b72}
+.tile .ts{font-size:10px;color:#6e8398;margin-top:2px}
+
+/* Экран ЭКГ-монитора (ритм и кривая) */
+.ecg-strip{margin-top:8px;background:#060a0e;border:1px solid #1d3528;border-radius:8px;padding:8px 10px}
+.ecg-strip-h{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:#56d364;font-weight:600;margin-bottom:4px}
+.ecg-strip svg{width:100%;height:42px;display:block}
+.ecg-strip .rhythm-note{font-size:11.5px;color:#93c5a5;margin-top:3px}
+
+/* Находки */
+.findings{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.find{background:var(--surf2);border-left:3px solid var(--acc);border-radius:0 6px 6px 0;padding:7px 10px;font-size:12.5px}
+.find b{color:#79c0ff}
+.find.hint{border-left-color:var(--warn);background:rgba(210,153,34,.12)}
+.find.hint b{color:#f2cc60}
+
+/* Панель действий */
+.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px}
+.tab{background:var(--surf2);border:1px solid var(--line);color:var(--mut);border-radius:7px;padding:6px 10px;font-size:12px;font-weight:600}
+.tab.on{background:#1e3a5f;border-color:#3b82f6;color:#fff}
+.acts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+@media(max-width:540px){.acts{grid-template-columns:1fr}}
+.act{background:var(--surf2);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:8px 10px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;transition:border-color .12s,background .12s}
+.act:hover:not(:disabled){border-color:#5b8fc7;background:#202e3d}
+.act:disabled{opacity:.48;cursor:default}
+.act.done{border-color:rgba(46,160,67,.5);background:rgba(46,160,67,.09)}
+.act .tm{font-size:10.5px;color:var(--mut);white-space:nowrap;font-variant-numeric:tabular-nums}
+.act.recheck{border-color:#9e6a03;background:rgba(210,153,34,.14)}
+
+/* Панель ручного ввода НДЕПС */
+.ndeps{background:#0f161f;border:1px solid #355070;border-radius:8px;padding:11px 12px;margin-top:9px}
+.ndeps-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ndeps-h b{font-size:13.5px;color:#93c5fd}
+.ndeps-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:9px}
+@media(max-width:520px){.ndeps-grid{grid-template-columns:1fr}}
+.ndeps label{display:block;font-size:11px;color:var(--mut);margin-bottom:3px;font-weight:600}
+.ndeps input,.ndeps select{width:100%;background:var(--surf2);border:1px solid var(--line);color:var(--txt);border-radius:6px;padding:6px 8px;font-size:12.5px}
+.ndeps input:focus,.ndeps select:focus{outline:none;border-color:var(--acc)}
+.ndeps-act{display:flex;justify-content:flex-end;gap:8px}
+
+/* Хронология */
+.log{max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:4px;font-size:12px}
+.log-row{display:flex;gap:8px;padding:4px 7px;background:#0f161f;border-radius:5px;border-left:2px solid #304457}
+.log-row.sys{border-left-color:var(--warn);color:#f2cc60}
+.log-row.deg{border-left-color:var(--bad);color:#ff7b72;font-weight:600}
+.log-row.drug{border-left-color:#3b82f6;color:#dbeafe}
+.log-t{color:#6e8398;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* Подсказка и завершение */
+.finish-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:9px;padding-top:9px;border-top:1px solid var(--line)}
+.finish-panel{background:#0f161f;border:1px solid #304457;border-radius:8px;padding:11px;margin-top:9px}
+.finish-panel label{display:block;font-size:12px;color:var(--mut);margin-bottom:5px;font-weight:600}
+.opt-list{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.opt{display:flex;gap:8px;align-items:flex-start;background:var(--surf2);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-size:12.5px;cursor:pointer}
+.opt input{margin-top:2px}
+
+/* Дебриф */
+.verdict{border-radius:10px;padding:14px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.verdict.pass{background:rgba(46,160,67,.14);border:1px solid rgba(46,160,67,.5)}
+.verdict.fail{background:rgba(248,81,73,.14);border:1px solid rgba(248,81,73,.5)}
+.verdict h2{margin:0;font-size:19px}
+.verdict.pass h2{color:#56d364}.verdict.fail h2{color:#ff7b72}
+.deb-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+@media(max-width:860px){.deb-grid{grid-template-columns:1fr}}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:6px 8px;border-radius:6px;margin-bottom:5px;font-size:12.5px;background:#0f161f}
+.chk.ok{border-left:3px solid var(--ok)}.chk.bad{border-left:3px solid var(--bad);background:rgba(248,81,73,.1)}.chk.warn{border-left:3px solid var(--warn);background:rgba(210,153,34,.09)}
+.chk b{display:block;color:var(--txt)}.chk span{color:var(--mut);font-size:12px}
+.diff-box{background:rgba(59,130,246,.09);border:1px solid rgba(59,130,246,.35);border-left:4px solid var(--acc);border-radius:7px;padding:9px 12px;font-size:12.5px;color:#cfe2ff;margin-top:8px}
+.diff-box b{color:#fff}
+.src-line{font-size:11.5px;color:var(--mut);margin-top:8px}
+
+/* Статистика */
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:9px;margin-bottom:12px}
+.st-box{background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+.st-box .n{font-size:22px;font-weight:700;color:var(--txt)}
+.st-box .l{font-size:11.5px;color:var(--mut)}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <div class="brand">
+      <b>ЛИНИЯ — тренажёр алгоритмов СМП</b>
+      <span>Тренажёр клинических решений и алгоритмов на догоспитальном этапе</span>
+    </div>
+    <div class="top-r">
+      <button class="pill" id="btnHome">Сценарии</button>
+      <button class="pill" id="btnMix">Случайный вызов</button>
+      <button class="pill" id="btnStats">Моя статистика</button>
+    </div>
+  </div>
+
+  <!-- Экран 1: Каталог -->
+  <div id="viewHome">
+    <div class="intro">
+      <b>Как работает тренажёр:</b> вызов открывается с пустой панелью приборов — показателей нет, пока вы их не запросили, а время вызова идёт в реальном времени и дополнительно прирастает на длительность каждой манипуляции.
+      Диагноз заранее неизвестен и в находках не подсказывается: решение принимается по данным анамнеза, осмотра и приборов. Препараты вводятся с ручным указанием <b>НДЕПС</b> (доза, единица, путь, скорость/способ).
+      Пропуск критического шага, неверная доза или путь введения, нарушенный порядок или запрещённый препарат ведут к незачёту. Запрос подсказки стоит <b>+120 секунд</b> штрафного времени и фиксируется в разборе.
+    </div>
+    <div class="cards" id="cardsWrap"></div>
+  </div>
+
+  <!-- Экран 2: Вызов -->
+  <div id="viewRun" class="hide">
+    <div class="hud">
+      <div>
+        <div class="box">
+          <div class="povod-bar">
+            <div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:var(--ora);font-weight:700" id="runLabel">Вызов</div>
+              <div style="font-size:16px;font-weight:700" id="runPovod"></div>
+            </div>
+            <div class="clock" id="runClock">00:00</div>
+          </div>
+          <div class="vignette" id="runVig"></div>
+          <div class="distract hide" id="runDist"></div>
+          <div class="degr-alert hide" id="runDeg"></div>
+        </div>
+
+        <div class="box">
+          <h3><span>Панель приборов</span><span style="font-size:10.5px;color:var(--mut);text-transform:none;letter-spacing:0" id="monHint">данные открываются по запросу</span></h3>
+          <div class="monitor" id="monGrid"></div>
+          <div class="ecg-strip hide" id="ecgStrip">
+            <div class="ecg-strip-h"><span id="monLead">ЭКГ-монитор · отв. II</span><span id="monHr">-- /мин</span></div>
+            <svg id="monSvg" viewBox="0 0 420 44" preserveAspectRatio="none"></svg>
+            <div class="rhythm-note" id="monNote"></div>
+          </div>
+          <div class="findings" id="findList"></div>
+        </div>
+
+        <div class="box">
+          <h3>Хронология вызова</h3>
+          <div class="log" id="logList"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="box">
+          <h3><span>Действия бригады</span><button class="pill warn" id="btnHint" style="padding:3px 9px;font-size:11px">Подсказка (+2 мин)</button></h3>
+          <div class="tabs" id="actTabs"></div>
+          <div class="acts" id="actGrid"></div>
+
+          <!-- Встроенная форма ручного ввода НДЕПС -->
+          <div class="ndeps hide" id="ndepsBox">
+            <div class="ndeps-h"><b id="ndepsTitle">Назначение препарата (НДЕПС)</b><span style="font-size:11px;color:var(--mut)">Введите дозу, единицу, путь и скорость</span></div>
+            <div class="ndeps-grid">
+              <div>
+                <label for="ndDose">Доза (число)</label>
+                <input id="ndDose" type="text" placeholder="например: 250 или 0,5">
+              </div>
+              <div>
+                <label for="ndUnit">Единица измерения</label>
+                <select id="ndUnit">
+                  <option value="">— выберите —</option>
+                  <option value="мг">мг</option>
+                  <option value="МЕ">МЕ</option>
+                  <option value="мл">мл</option>
+                  <option value="мкг/кг/мин">мкг/кг/мин</option>
+                  <option value="мг/кг">мг/кг</option>
+                </select>
+              </div>
+              <div>
+                <label for="ndRoute">Путь введения</label>
+                <select id="ndRoute">
+                  <option value="">— выберите —</option>
+                  <option value="в/в">внутривенно (в/в)</option>
+                  <option value="в/м">внутримышечно (в/м)</option>
+                  <option value="п/к">подкожно (п/к)</option>
+                  <option value="внутрь">внутрь (разжевать / per os)</option>
+                  <option value="ингал">ингаляционно / небулайзер</option>
+                </select>
+              </div>
+              <div>
+                <label for="ndSpeed">Скорость / способ / разведение</label>
+                <select id="ndSpeed">
+                  <option value="">— выберите —</option>
+                  <option value="болюс">болюсно / струйно</option>
+                  <option value="медл_дробно">медленно / дробно</option>
+                  <option value="капельно">в/в капельно (в разведении)</option>
+                  <option value="титр">через дозатор / титрование</option>
+                  <option value="в_бедро">в переднебоковую поверхность бедра</option>
+                  <option value="разжевать">разжевать / рассосать</option>
+                  <option value="per_os">внутрь (запить водой)</option>
+                  <option value="небулайзер">через небулайзер (в разведении NaCl 0,9 %)</option>
+                </select>
+              </div>
+            </div>
+            <div class="ndeps-act">
+              <button class="pill" id="btnNdepsCancel">Отмена</button>
+              <button class="pill acc" id="btnNdepsOk">Ввести препарат</button>
+            </div>
+          </div>
+
+          <div class="finish-bar">
+            <span style="font-size:11.5px;color:var(--mut)">Разбор всех действий и доз — после закрытия вызова.</span>
+            <button class="pill acc" id="btnToFinish">Принять решение и закрыть вызов →</button>
+          </div>
+
+          <div class="finish-panel hide" id="finishPanel">
+            <label>Рабочий диагноз (основной):</label>
+            <div class="opt-list" id="dxOpts"></div>
+            <label>Тактика / маршрутизация:</label>
+            <div class="opt-list" id="tacOpts"></div>
+            <div style="display:flex;gap:8px;justify-content:flex-end">
+              <button class="pill" id="btnCancelFin">Вернуться к осмотру</button>
+              <button class="pill acc" id="btnSubmitFin">Завершить и разобрать</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Экран 3: Дебриф -->
+  <div id="viewDebrief" class="hide">
+    <div id="debVerdict"></div>
+    <div class="deb-grid">
+      <div class="box">
+        <h3>1. Критические требования, порядок, НДЕПС и запреты</h3>
+        <div id="debGate"></div>
+      </div>
+      <div class="box">
+        <h3>2. Диагноз, тактика, тайминг и подсказки</h3>
+        <div id="debMeta"></div>
+      </div>
+    </div>
+    <div class="box">
+      <h3>3. Клинический разбор и источник</h3>
+      <div id="debExplain" style="font-size:13px;line-height:1.5"></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button class="pill acc" id="btnRetry">Пройти сценарий заново</button>
+      <button class="pill" id="btnNextMix">Следующий случай</button>
+      <button class="pill" id="btnBackHome">К списку сценариев</button>
+    </div>
+  </div>
+
+  <!-- Экран 4: Статистика -->
+  <div id="viewStats" class="hide">
+    <div class="box">
+      <h3>Локальная статистика попыток (хранится только в браузере устройства)</h3>
+      <div class="stat-grid" id="statSummary"></div>
+      <h3 style="margin-top:12px">Частые ошибки</h3>
+      <div id="statErrors" style="font-size:13px;color:var(--mut)"></div>
+      <div style="margin-top:14px">
+        <button class="pill bad" id="btnResetStats">Сбросить локальную статистику</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   КАТАЛОГ ДЕЙСТВИЙ (Анамнез стоит первым; все препараты с ручным НДЕПС;
+   ЭКГ и измерения повторяемые; добавлены фуросемид, норэпинефрин,
+   мидазолам, фентанил, кетамин и хроника в анамнезе)
+===================================================================== */
+const CATS = [
+  { id:"anam", label:"Анамнез" },
+  { id:"diag", label:"Осмотр и приборы" },
+  { id:"sup",  label:"Доступ и О₂" },
+  { id:"drug", label:"Препараты (НДЕПС)" },
+  { id:"proc", label:"ЭИТ / связь" },
+];
+
+const ACTIONS = [
+  // Анамнез (первый!)
+  { id:"q_chron",  cat:"anam", label:"Хронические заболевания (астма, ХОБЛ, СД, ГБ)", t:25 },
+  { id:"q_pain",   cat:"anam", label:"Характер боли, локализация, иррадиация",          t:30 },
+  { id:"q_time",   cat:"anam", label:"Точное время начала / «последний норм.»",         t:25 },
+  { id:"q_meds",   cat:"anam", label:"Постоянные препараты / антикоагулянты",           t:25 },
+  { id:"q_allergy",cat:"anam", label:"Аллергия и что предшествовало приступу",          t:25 },
+  { id:"q_gi",     cat:"anam", label:"Стул, рвота, приём НПВС / язва",                  t:25 },
+
+  // Осмотр и приборы
+  { id:"abc",      cat:"diag", label:"Оценка безопасности и ABC",           t:25 },
+  { id:"bp1",      cat:"diag", label:"Измерить АД (одна рука)",             t:40, repeatable:true },
+  { id:"bp2",      cat:"diag", label:"Измерить АД на обеих руках",          t:60, repeatable:true },
+  { id:"spo2",     cat:"diag", label:"Пульсоксиметрия (SpO₂ и ЧСС)",        t:20, repeatable:true },
+  { id:"rr",       cat:"diag", label:"Подсчёт ЧДД и аускультация лёгких",   t:35, repeatable:true },
+  { id:"gluc",     cat:"diag", label:"Глюкометрия",                         t:35, repeatable:true },
+  { id:"temp",     cat:"diag", label:"Термометрия",                         t:30, repeatable:true },
+  { id:"ecg",      cat:"diag", label:"ЭКГ 12 отведений (ЭКП)",              t:120, repeatable:true },
+  { id:"ecg_r",    cat:"diag", label:"ЭКГ V3R–V4R и V7–V9",                 t:75, repeatable:true },
+  { id:"monitor",  cat:"diag", label:"Подключить ЭКГ-мониторинг",           t:35 },
+  { id:"neuro",    cat:"diag", label:"Невростатус (ШКГ, LAMS, зрачки)",     t:45, repeatable:true },
+  { id:"skin_abd", cat:"diag", label:"Осмотр кожи, живота, перфузии",       t:40, repeatable:true },
+  { id:"fet",      cat:"diag", label:"Форсированный выдох и FET над трахеей", t:35, repeatable:true },
+  { id:"rectal",   cat:"diag", label:"Пальцевое исследование / стул",       t:45 },
+  { id:"reassess", cat:"diag", label:"Переоценка ABC и витальных",          t:30, repeatable:true },
+
+  // Доступ и поддержка
+  { id:"iv",       cat:"sup",  label:"Венозный доступ (катетер / ВКД)",     t:65 },
+  { id:"o2",       cat:"sup",  label:"Ингаляция кислорода",                 t:30, repeatable:true },
+  { id:"pos_legs", cat:"sup",  label:"Уложить, приподнять ножной конец",    t:20 },
+  { id:"pos_sit",  cat:"sup",  label:"Приподнять головной конец / усадить", t:20 },
+  { id:"stop_all", cat:"sup",  label:"Устранить контакт с аллергеном",      t:15 },
+
+  // Препараты — без подсказки доз, все через ручной ввод НДЕПС!
+  { id:"asa",      cat:"drug", label:"Ацетилсалициловая кислота (АСК)",     t:25, isDrug:true },
+  { id:"hep",      cat:"drug", label:"Гепарин натрия",                      t:30, isDrug:true },
+  { id:"nitro",    cat:"drug", label:"Нитраты (изосорбида динитрат / нитрогл.)", t:35, isDrug:true },
+  { id:"furo",     cat:"drug", label:"Фуросемид",                           t:30, isDrug:true },
+  { id:"norepi",   cat:"drug", label:"Норэпинефрин",                        t:45, isDrug:true },
+  { id:"morph",    cat:"drug", label:"Морфин",                              t:45, isDrug:true },
+  { id:"fent",     cat:"drug", label:"Фентанил",                            t:40, isDrug:true },
+  { id:"diaz",     cat:"drug", label:"Диазепам",                            t:35, isDrug:true },
+  { id:"midaz",    cat:"drug", label:"Мидазолам",                           t:35, isDrug:true },
+  { id:"ketam",    cat:"drug", label:"Кетамин",                             t:40, isDrug:true },
+  { id:"epi",      cat:"drug", label:"Эпинефрин",                           t:30, isDrug:true },
+  { id:"dex40",    cat:"drug", label:"Декстроза 40 %",                      t:45, isDrug:true },
+  { id:"nacl",     cat:"drug", label:"Натрия хлорид 0,9 %",                 t:40, isDrug:true },
+  { id:"tranex",   cat:"drug", label:"Транексамовая кислота",               t:35, isDrug:true },
+  { id:"pred",     cat:"drug", label:"Преднизолон",                         t:35, isDrug:true },
+  { id:"chlor",    cat:"drug", label:"Хлоропирамин",                        t:30, isDrug:true },
+  { id:"ketorol",  cat:"drug", label:"Кеторолак",                           t:30, isDrug:true },
+  { id:"parac",    cat:"drug", label:"Парацетамол",                         t:25, isDrug:true },
+  { id:"atp",      cat:"drug", label:"Трифосаденин (АТФ)",                  t:25, isDrug:true },
+  { id:"metop",    cat:"drug", label:"Метопролол",                          t:30, isDrug:true },
+  { id:"verap",    cat:"drug", label:"Верапамил",                           t:30, isDrug:true },
+  { id:"salb",     cat:"drug", label:"Сальбутамол / ипратропий+фенотерол",  t:45, isDrug:true },
+  { id:"budes",    cat:"drug", label:"Будесонид",                           t:40, isDrug:true },
+  { id:"dexa",     cat:"drug", label:"Дексаметазон",                        t:35, isDrug:true },
+  { id:"mgso4",    cat:"drug", label:"Магния сульфат 25 %",                 t:45, isDrug:true },
+  { id:"mexidol",  cat:"drug", label:"Этилметилгидроксипиридин + MgSO₄",    t:45, isDrug:true },
+
+  // Манипуляции и связь
+  { id:"vagal",    cat:"proc", label:"Вагусные приёмы (проба Вальсальвы)",  t:35, repeatable:true },
+  { id:"eit_sync", cat:"proc", label:"Синхронизированная ЭИТ 100 Дж",       t:50, repeatable:true },
+  { id:"defib",    cat:"proc", label:"Дефибрилляция без синхронизации",     t:35, repeatable:true },
+  { id:"cks",      cat:"proc", label:"Консультация ЦКС / кардиопульт",      t:60, repeatable:true },
+];
+
+/* Эталоны НДЕПС по приказу ДЗМ № 535 (проверка ручного ввода) */
+const NDEPS_RULES = {
+  asa:    { doses:[{u:"мг", min:250, max:250}], routes:["внутрь"], speeds:["разжевать"],
+            ref:"250 мг внутрь, разжевать/рассосать (расп. 30-р от 08.09.2023)" },
+  hep:    { doses:[{u:"МЕ", min:5000, max:5000}, {u:"мл", min:1, max:1}], routes:["в/в"], speeds:["болюс","медл_дробно"],
+            ref:"5000 МЕ (1 мл) в/в болюсно (приказ № 535)" },
+  nitro:  { doses:[{u:"мг", min:10, max:10}, {u:"мл", min:2, max:10}], routes:["в/в"], speeds:["капельно","титр"],
+            ref:"10 мг в 250 мл NaCl 0,9 % в/в капельно 8–80 кап/мин (приказ № 535)" },
+  furo:   { doses:[{u:"мг", min:40, max:80}, {u:"мл", min:4, max:8}], routes:["в/в"], speeds:["болюс","медл_дробно"],
+            ref:"40–80 мг (4–8 мл) в/в болюсом (строка I50.1 приказа № 535)" },
+  norepi: { doses:[{u:"мкг/кг/мин", min:0.1, max:5}], routes:["в/в"], speeds:["капельно","титр"],
+            ref:"0,5–5 мкг/кг/мин в разведении в/в капельно или через дозатор (приказ № 535)" },
+  morph:  { doses:[{u:"мг", min:2, max:10}, {u:"мл", min:0.2, max:1}], routes:["в/в"], speeds:["медл_дробно"],
+            ref:"до 10 мг (до 1 мл) в/в медленно, дробно (приказ № 535)" },
+  fent:   { doses:[{u:"мг", min:0.05, max:0.1}, {u:"мл", min:1, max:2}], routes:["в/в"], speeds:["болюс","медл_дробно"],
+            ref:"0,05–0,1 мг (1–2 мл) в/в (приказ № 535)" },
+  diaz:   { doses:[{u:"мг", min:5, max:10}, {u:"мл", min:1, max:2}], routes:["в/в"], speeds:["болюс","медл_дробно"],
+            ref:"10 мг (2 мл) в/в (премедикация ЭИТ по строке I48 приказа № 535)" },
+  midaz:  { doses:[{u:"мг", min:5, max:5}, {u:"мл", min:1, max:1}], routes:["в/в"], speeds:["болюс","медл_дробно"],
+            ref:"5 мг (1 мл) в/в (строка I48 приказа № 535; на станции в укладке линейных бригад)" },
+  ketam:  { doses:[{u:"мг/кг", min:1, max:2}, {u:"мг", min:50, max:160}], routes:["в/в"], speeds:["болюс","медл_дробно"],
+            ref:"1–2 мг/кг в/в (строка I48 приказа № 535)" },
+  epi:    { doses:[{u:"мг", min:0.3, max:0.5}, {u:"мл", min:0.3, max:0.5}, {u:"мг/кг", min:0.01, max:0.01}],
+            routes:["в/м"], speeds:["в_бедро","болюс"],
+            ref:"0,01 мг/кг (не более 0,5 мг = 0,5 мл) в/м в переднебоковую поверхность бедра (строка T78.0)" },
+  dex40:  { doses:[{u:"мл", min:40, max:100}], routes:["в/в"], speeds:["болюс","медл_дробно"],
+            ref:"40–100 мл в/в струйно (строка «Гипогликемическое состояние» приказа № 535)" },
+  nacl:   { doses:[{u:"мл", min:250, max:1000}], routes:["в/в"], speeds:["капельно","болюс"],
+            ref:"500–1000 мл в/в капельно (строки T78.0 / K92 приказа № 535)" },
+  tranex: { doses:[{u:"мг", min:750, max:1000}, {u:"мл", min:15, max:20}], routes:["в/в"], speeds:["болюс","медл_дробно","капельно"],
+            ref:"750 мг (15 мл) в/в (строка K92 приказа № 535)" },
+  pred:   { doses:[{u:"мг", min:90, max:120}, {u:"мл", min:3, max:4}], routes:["в/в"], speeds:["болюс","медл_дробно"],
+            ref:"90–120 мг (3–4 мл) в/в (строка T78.0 приказа № 535)" },
+  chlor:  { doses:[{u:"мг", min:20, max:40}, {u:"мл", min:1, max:2}], routes:["в/в"], speeds:["болюс","медл_дробно"],
+            ref:"20–40 мг (1–2 мл) в/в после стабилизации САД (строка T78.0 приказа № 535)" },
+  ketorol:{ doses:[{u:"мг", min:30, max:30}, {u:"мл", min:1, max:1}], routes:["в/в","в/м"], speeds:["болюс","медл_дробно"],
+            ref:"30 мг (1 мл) в/в (строка J13–J18 приказа № 535)" },
+  parac:  { doses:[{u:"мг", min:500, max:1000}], routes:["внутрь"], speeds:["per_os","разжевать"],
+            ref:"500–1000 мг внутрь при температуре ≥ 38,5 °C (строка J13–J18 приказа № 535)" },
+  atp:    { doses:[{u:"мл", min:1, max:2}, {u:"мг", min:10, max:20}], routes:["в/в"], speeds:["болюс"],
+            ref:"1–2 мл (10–20 мг) в/в болюсом быстро, без разведения (строка I47.1 приказа № 535)" },
+  metop:  { doses:[{u:"мг", min:5, max:25}, {u:"мл", min:5, max:25}], routes:["в/в","внутрь"], speeds:["болюс","медл_дробно","per_os"],
+            ref:"12,5–25 мг (12,5–25 мл) в/в при НЖТ (строка I47.1 приказа № 535)" },
+  verap:  { doses:[{u:"мг", min:5, max:10}, {u:"мл", min:2, max:4}], routes:["в/в"], speeds:["болюс","медл_дробно"],
+            ref:"5–10 мг (2–4 мл) в/в медленно (строка I47.1 приказа № 535)" },
+  salb:   { doses:[{u:"мг", min:2.5, max:5}, {u:"мл", min:2, max:4}], routes:["ингал"], speeds:["небулайзер"],
+            ref:"сальбутамол 2,5 мг (2,5 мл) и/или ипратропий+фенотерол 2 мл в 3 мл NaCl 0,9 % через небулайзер (строка J45 приказа № 535)" },
+  budes:  { doses:[{u:"мг", min:0.5, max:1}, {u:"мл", min:1, max:2}], routes:["ингал"], speeds:["небулайзер"],
+            ref:"0,5–1 мг (1–2 мл) через небулайзер через 5 мин после бронхолитика (строка J45 приказа № 535)" },
+  dexa:   { doses:[{u:"мг", min:8, max:20}, {u:"мл", min:2, max:5}], routes:["в/в"], speeds:["болюс","медл_дробно"],
+            ref:"8 мг (2 мл) в/в при астме (строка J45 приказа № 535)" },
+  mgso4:  { doses:[{u:"мл", min:8, max:10}, {u:"мг", min:2000, max:2500}], routes:["в/в"], speeds:["капельно","медл_дробно"],
+            ref:"25 % — 8 мл (2000 мг) в разведении NaCl 0,9 % до 20 мл в/в в течение 20 мин (строка J45 приказа № 535)" },
+};
+
+/* Рисование кривой монитора (SVG) */
+function drawEcgSvg(type){
+  if(type==="af"){
+    // Нерегулярные R-R, отсутствие зубца P, мелкие волны f
+    return `<polyline fill="none" stroke="#39d353" stroke-width="1.6" points="
+      0,28 8,27 14,29 20,28 24,29 27,8 30,33 34,27 42,26 50,28 56,27 61,29 64,7 67,33 72,27 78,28 85,26 92,29 98,27 104,28 110,27 115,29 118,8 121,33 125,27 132,28 139,27 144,29 147,9 150,33 155,27 162,28 168,26 176,29 182,27 188,28 195,27 202,29 208,27 211,7 214,33 219,27 226,28 232,27 239,29 242,8 245,33 250,27 258,28 265,26 272,29 278,27 284,28 290,27 296,29 299,8 302,33 307,27 315,28 322,27 328,29 331,8 334,33 339,27 348,28 356,27 364,29 370,27 377,28 383,27 386,8 389,33 394,27 404,28 412,27 420,28"/>`;
+  }
+  if(type==="stemi"){
+    // Регулярный ритм ~56/мин с выраженным куполообразным подъёмом ST в II
+    return `<polyline fill="none" stroke="#39d353" stroke-width="1.6" points="
+      0,28 20,28 26,24 32,28 42,28 45,30 49,7 52,22 60,17 72,17 82,24 90,28
+      135,28 141,24 147,28 157,28 160,30 164,7 167,22 175,17 187,17 197,24 205,28
+      250,28 256,24 262,28 272,28 275,30 279,7 282,22 290,17 302,17 312,24 320,28
+      365,28 371,24 377,28 387,28 390,30 394,7 397,22 405,17 415,18 420,24"/>`;
+  }
+  if(type==="svt"){
+    let pts = [];
+    for(let x=0; x<420; x+=28){
+      pts.push(`${x},28 ${x+6},28 ${x+9},30 ${x+12},6 ${x+15},33 ${x+18},28 ${x+23},25 ${x+27},28`);
+    }
+    return `<polyline fill="none" stroke="#39d353" stroke-width="1.6" points="${pts.join(' ')}"/>`;
+  }
+  if(type==="tachy"){
+    // Синусовая тахикардия 110–130/мин
+    let pts = [];
+    for(let x=0; x<420; x+=52){
+      pts.push(`${x},28 ${x+8},28 ${x+12},24 ${x+16},28 ${x+21},28 ${x+23},31 ${x+26},7 ${x+29},33 ${x+33},28 ${x+40},23 ${x+46},28`);
+    }
+    return `<polyline fill="none" stroke="#39d353" stroke-width="1.6" points="${pts.join(' ')}"/>`;
+  }
+  // Нормальный синусовый ритм
+  let pts = [];
+  for(let x=0; x<420; x+=84){
+    pts.push(`${x},28 ${x+16},28 ${x+22},24 ${x+28},28 ${x+36},28 ${x+39},31 ${x+43},7 ${x+46},33 ${x+51},28 ${x+62},22 ${x+72},28`);
+  }
+  return `<polyline fill="none" stroke="#39d353" stroke-width="1.6" points="${pts.join(' ')}"/>`;
+}
+
+/* =====================================================================
+   6 СЦЕНАРИЕВ (без подсказок диагноза в данных осмотра и ЭКГ;
+   подсказки вынесены в отдельную платную кнопку +2 мин)
+===================================================================== */
+const SCENARIOS = [
+  {
+    id:"sc01_rvmi",
+    code:"Сценарий 1",
+    maskTitle:"Мужчина 58 лет, давит за грудиной",
+    povod:"Повод: «Болит сердце, давит, покрылся потом»",
+    vignette:"Мужчина 58 лет сидит на краю дивана, бледный, кожа влажная. Жалуется на сильную давящую боль за грудиной около 40 минут, тошноту, слабость.",
+    distractor:"Жена протягивает спрей нитроглицерина: «Прысните скорее, ему раньше помогало!»",
+    initVitals:{ bp:"92/60", hr:"56", spo2:"96%", rr:"20", gluc:"6,2", temp:"36,6", gcs:"15" },
+    monWave:"stemi",
+    monDesc:"Синусовый ритм, правильный, ЧСС 56/мин, элевация сегмента ST в отведении II.",
+    o2Effect:{ spo2:"99%", msg:"Начата ингаляция кислорода." },
+    hints:[
+      "Посмотрите на сочетание: нижние отведения ЭКГ (подъём ST в III > II), чистые лёгкие, набухшие вены шеи и АД 92/60. Какую зону миокарда нужно проверить дополнительными отведениями?",
+      "При нижнем ОИМпST по строке I21.9 снимают V3R–V4R; при вовлечении правого желудочка и САД < 150 нитраты противопоказаны. Не забудьте АСК 250 мг разжевать (расп. 30-р)."
+    ],
+    findings:{
+      abc:"Сознание ясное, дыхательные пути проходимы, кожа бледная, влажная; вены шеи заметно набухшие.",
+      bp1:"АД 92/60 мм рт. ст.",
+      bp2:"АД на правой руке 92/60, на левой 90/58 мм рт. ст.",
+      rr:"ЧДД 20/мин, дыхание везикулярное над всеми полями, хрипов нет.",
+      ecg:"ЭКГ 12 отв.: синусовый ритм 56/мин; подъём сегмента ST в II, III, aVF до 3 мм (в III выше, чем во II), реципрокная депрессия ST в I, aVL.",
+      ecg_r:"Дополнительные отведения V3R–V4R: подъём сегмента ST на 1,5 мм в V4R. V7–V9 без подъёма ST.",
+      q_chron:"Гипертоническая болезнь около 8 лет; астмы, ХОБЛ, сахарного диабета и язвенной болезни нет.",
+      q_pain:"Давящая, сжимающая боль за грудиной, отдаёт в левое плечо, не меняется при вдохе и перемене положения тела.",
+      q_time:"Боль началась 40 минут назад в покое, постепенно нарастала.",
+      q_meds:"Постоянно принимает лизиноприл 10 мг утром. Антикоагулянты не принимает.",
+      q_allergy:"Аллергий на лекарства нет, ацетилсалициловую кислоту переносит нормально.",
+      q_gi:"Стул обычный, рвоты не было, НПВС не принимает.",
+      skin_abd:"Живот мягкий, безболезненный; набухшие ярёмные вены шеи, кожа холодная, влажная."
+    },
+    mustDo:[
+      { id:"ecg", label:"ЭКГ 12 отведений в первые 10 минут", deadline:600, fatal:true,
+        why:"Строка I21.9 приказа № 535: ЭКГ(ЭКП) в течение 10 минут от начала осмотра." },
+      { id:"ecg_r", label:"Дополнительные правые отведения V3R–V4R", fatal:true,
+        why:"Строка I21.9 приказа № 535 требует V3R–V4R при нижнем ОИМпST для выявления вовлечения правого желудочка." },
+      { id:"bp1", alt:"bp2", label:"Измерить АД", fatal:true,
+        why:"Без исходного АД невозможно оценить гемодинамику и противопоказания к препаратам." },
+      { id:"asa", label:"АСК 250 мг внутрь, разжевать", fatal:true,
+        why:"Распоряжение 30-р от 08.09.2023 поверх приказа № 535: АСК 250 мг всем пациентам с ИМпST." },
+      { id:"iv", label:"Венозный доступ", fatal:true,
+        why:"Обязательный шаг строки I21.9." },
+      { id:"monitor", label:"ЭКГ-мониторинг", fatal:false,
+        why:"Риск АВ-блокады и аритмий при нижнем ИМпST." },
+      { id:"gluc", label:"Глюкометрия", fatal:false,
+        why:"Входит в обязательный объём строки I21.9." }
+    ],
+    strictBefore:[
+      { a:"ecg", b:"asa", label:"ЭКГ выполнена до назначения АСК", fatal:false },
+      { a:"iv", b:"morph", label:"Венозный доступ установлен до введения морфина", fatal:true }
+    ],
+    forbidden:[
+      { id:"nitro", label:"Нитраты при вовлечении правого желудочка и САД 92 мм рт. ст.", fatal:true,
+        why:"Строка I21.9 разрешает нитраты только при САД > 150 мм рт. ст. и отсутствии признаков инфаркта ПЖ. При ИМ ПЖ нитраты обрушивают преднагрузку и приводят к шоку." },
+      { id:"furo", label:"Фуросемид при чистых лёгких и ИМ правого желудочка", fatal:true,
+        why:"Диуретик снижает преднагрузку правого желудочка и углубляет гипотонию." },
+      { id:"ketorol", label:"Кеторолак при ОИМпST", fatal:true,
+        why:"НПВС при ОИМпST противопоказаны; для обезболивания по строке I21.9 применяется морфин дробно." }
+    ],
+    dxOptions:[
+      { id:"stemi_rv", text:"ОИМ с подъёмом ST нижней стенки с распространением на правый желудочек (I21.9)", ok:true },
+      { id:"stemi_ant", text:"ОИМ с подъёмом ST передней стенки (I21.9)", ok:false },
+      { id:"aorta", text:"Расслаивающая аневризма аорты (I71.0)", ok:false },
+      { id:"pe", text:"Тромбоэмболия лёгочной артерии", ok:false }
+    ],
+    tacOptions:[
+      { id:"evac_pci", text:"Экстренная эвакуация в сосудистый центр на носилках", ok:true },
+      { id:"leave", text:"Оставить дома после купирования боли", ok:false }
+    ],
+    source:"Приказ ДЗМ № 535 от 18.05.2023, строка I21.9 «Острый инфаркт миокарда с подъёмом сегмента ST»; распоряжение 30-р от 08.09.2023.",
+    explain:"Набухшие ярёмные вены при чистых лёгких, АД 92/60 и подъём ST в III выше, чем во II — признаки вовлечения правого желудочка (подтверждены V4R). Правый желудочек критически зависит от преднагрузки, поэтому нитраты и диуретики здесь опасны; при снижении АД показана осторожная инфузия кристаллоидов.",
+    diff:"Расхождение РФ ↔ международная практика: в приказе № 535 порог нитратов при ИМпST задан строго (САД > 150 мм рт. ст. и без ИМ ПЖ). В ESC 2023 АСК также даётся всем сразу, а морфин титруется только при некупируемой боли из-за замедления всасывания пероральных ингибиторов P2Y12."
+  },
+
+  {
+    id:"sc02_aorta",
+    code:"Сценарий 2",
+    maskTitle:"Мужчина 63 лет, резкая боль в груди и спине",
+    povod:"Повод: «Резкая боль в груди, плохо»",
+    vignette:"Мужчина 63 лет с многолетней гипертонией. 20 минут назад при подъёме тяжёлой сумки внезапно возникла интенсивная боль за грудиной, отдающая между лопаток и в поясницу. Мечется от боли, бледный.",
+    distractor:"Пациент кричит: «У меня инфаркт, дайте аспирин и разжижающее, как у соседа!»",
+    initVitals:{ bp:"195/105 (прав.)", hr:"108", spo2:"97%", rr:"22", gluc:"6,8", temp:"36,5", gcs:"15" },
+    monWave:"tachy",
+    monDesc:"Синусовая тахикардия 108/мин, ритм правильный, сегмент ST на изолинии.",
+    o2Effect:{ spo2:"99%", msg:"Начата ингаляция кислорода." },
+    hints:[
+      "Боль возникла мгновенно, максимальна с первой секунды и уходит между лопаток, а пульс на левой руке слабее. Что обязательно измерить до назначения антитромботических препаратов?",
+      "Разница САД между руками 47 мм рт. ст. и отсутствие подъёма ST на ЭКГ требуют тактики строки I71.0: опиоидное обезболивание (морфин или фентанил), управляемое снижение САД нитратами, запрет на АСК и гепарин."
+    ],
+    findings:{
+      abc:"Сознание ясное, возбуждён от боли, кожа бледная; пульс на левой лучевой артерии заметно слабее, чем на правой.",
+      bp1:"АД на правой руке 195/105 мм рт. ст. (на второй руке не измерялось).",
+      bp2:"АД на правой руке 195/105 мм рт. ст., на левой — 148/82 мм рт. ст. (разница САД 47 мм рт. ст.).",
+      rr:"ЧДД 22/мин, дыхание везикулярное с обеих сторон, хрипов нет.",
+      ecg:"ЭКГ 12 отв.: синусовая тахикардия 108/мин, вольтажные признаки ГЛЖ; подъёма и депрессии сегмента ST нет.",
+      q_chron:"Гипертоническая болезнь 15 лет с кризами до 200/110; астмы, ХОБЛ, сахарного диабета нет.",
+      q_pain:"Боль возникла одномоментно при подъёме тяжести, «разрывающая», максимальная с первой секунды, спустилась между лопаток.",
+      q_time:"Ровно 20 минут назад, во время подъёма сумки.",
+      q_meds:"Таблетки от давления пьёт нерегулярно, антикоагулянты и антиагреганты не принимает.",
+      q_allergy:"Лекарственной аллергии нет.",
+      neuro:"ШКГ 15, очаговой симптоматики нет, зрачки D=S.",
+      skin_abd:"Живот мягкий, безболезненный; пульс на левой лучевой артерии ослаблен."
+    },
+    mustDo:[
+      { id:"bp2", label:"Измерить АД на обеих руках", fatal:true,
+        why:"При внезапной «разрывающей» боли в груди с иррадиацией в спину и асимметрией пульса измерение АД на обеих руках обязательно." },
+      { id:"ecg", label:"ЭКГ 12 отведений", fatal:true,
+        why:"Обязательный шаг строки I71.0 и разграничение с ОИМпST." },
+      { id:"iv", label:"Венозный доступ", fatal:true,
+        why:"Строка I71.0: доступ для опиоидного обезболивания и инфузии." },
+      { id:"morph", alt:"fent", label:"Опиоидное обезболивание (морфин до 10 мг или фентанил 0,05–0,1 мг в/в)", fatal:true,
+        why:"Строка I71.0: купирование боли снижает симпатический выброс и напряжение стенки аорты." },
+      { id:"nitro", label:"Управляемое снижение АД (изосорбида динитрат / нитроглицерин 10 мг в/в капельно)", fatal:false,
+        why:"Строка I71.0 приказа № 535 предусматривает поддержание медикаментозной гипотонии с САД не выше 100 мм рт. ст." }
+    ],
+    strictBefore:[
+      { a:"bp2", b:"nitro", label:"АД на обеих руках проверено до гипотензивной терапии", fatal:false },
+      { a:"iv", b:"morph", label:"Венозный доступ установлен до введения морфина", fatal:true },
+      { a:"iv", b:"fent", label:"Венозный доступ установлен до введения фентанила", fatal:true }
+    ],
+    forbidden:[
+      { id:"hep", label:"Гепарин при расслоении аорты", fatal:true,
+        why:"Антикоагуляция при расслоении аорты резко повышает риск фатального кровотечения и тампонады." },
+      { id:"asa", label:"АСК при расслоении аорты", fatal:true,
+        why:"Антиагрегант противопоказан при подозрении на расслоение аорты." }
+    ],
+    dxOptions:[
+      { id:"aorta", text:"Расслаивающая аневризма аорты (I71.0)", ok:true },
+      { id:"nstemi", text:"ОКС без подъёма ST", ok:false },
+      { id:"stemi", text:"ОИМ с подъёмом ST (I21.9)", ok:false },
+      { id:"dors", text:"Дорсалгия грудного отдела", ok:false }
+    ],
+    tacOptions:[
+      { id:"evac", text:"Экстренная эвакуация на носилках в стационар с сосудистой / кардиохирургией", ok:true },
+      { id:"leave", text:"Снизить давление и оставить дома", ok:false }
+    ],
+    source:"Приказ ДЗМ № 535 от 18.05.2023, строка I71.0 «Расслаивающая аневризма аорты».",
+    explain:"При внезапной «разрывающей» боли в груди с иррадиацией в спину и разницей САД более 20 мм рт. ст. между руками введение АСК и гепарина по шаблону ОКС приводит к тяжёлым геморрагическим осложнениям. В подобных случаях сначала проверяется АД на обеих руках и снимается ЭКГ, затем проводится опиоидное обезболивание и снижение САД.",
+    diff:"Расхождение РФ ↔ международная практика: строка I71.0 приказа № 535 назначает нитраты для снижения САД ≤ 100 мм рт. ст. (без бета-блокатора в первой строке). В международных рекомендациях ESC/AHA первыми вводят в/в бета-блокаторы (эсмолол/лабеталол) для снижения ЧСС < 60 и dP/dt, и лишь затем вазодилататоры."
+  },
+
+  {
+    id:"sc03_eit_fp",
+    code:"Сценарий 3",
+    maskTitle:"Женщина 68 лет, сердцебиение и удушье",
+    povod:"Повод: «Задыхается, сердце выскакивает»",
+    vignette:"Женщина 68 лет сидит на кровати с упором на руки, бледная, испугана. Одышка нарастает 2 часа, ощущает частое неритмичное сердцебиение.",
+    distractor:"Дочь: «Она вчера вечером уже жаловалась на перебои, может, дадите что-то от одышки, чтобы отпустило?»",
+    initVitals:{ bp:"82/50", hr:"156 (неритм.)", spo2:"86%", rr:"28", gluc:"6,4", temp:"36,7", gcs:"15" },
+    monWave:"af",
+    monDesc:"Ритм неправильный, зубцы P отсутствуют, ЧЖС 150–160/мин, комплексы QRS узкие (0,09 с).",
+    o2Effect:{ spo2:"93%", msg:"Начата ингаляция кислорода; пациентка отмечает, что дышать немного легче." },
+    hints:[
+      "Оцените сочетание: неритмичная тахикардия 156/мин с узкими QRS, влажные хрипы до лопаток и АД 82/50. Какая ветка строки I48 приказа № 535 действует независимо от давности аритмии?",
+      "По строке I48 (осложнённая тахисистолия): вена → гепарин 5000 МЕ в/в (антикоагулянты она не пьёт) → премедикация (диазепам 10 мг / мидазолам 5 мг / кетамин) → синхронизированная ЭИТ 100 Дж. При АД 82/50 нитраты и фуросемид противопоказаны."
+    ],
+    findings:{
+      abc:"Положение ортопноэ, акроцианоз, частый неритмичный пульс на лучевой артерии слабого наполнения.",
+      bp1:"АД 82/50 мм рт. ст.",
+      bp2:"АД на правой руке 82/50, на левой 80/50 мм рт. ст.",
+      rr:"ЧДД 28/мин; дыхание ослаблено в нижних отделах, влажные мелкопузырчатые незвучные хрипы с двух сторон до уровня лопаток, сухих свистящих хрипов нет.",
+      ecg:"ЭКГ 12 отв.: зубцы P отсутствуют, волны f, интервалы R-R резко нерегулярные, ЧЖС 156/мин, QRS 0,09 с, без подъёма ST.",
+      q_chron:"Гипертоническая болезнь, ИБС; бронхиальной астмы, ХОБЛ, сахарного диабета и болезней почек нет.",
+      q_time:"Одышка резко усилилась 2 часа назад; со слов дочери, перебои в сердце пациентка чувствовала ещё накануне вечером (точное время начала ритма неизвестно).",
+      q_meds:"Принимает бисопролол 2,5 мг и эналаприл 5 мг (нерегулярно). Антикоагулянты (варфарин, апиксабан, ривароксабан, дабигатран) НЕ принимает.",
+      q_allergy:"Аллергий на лекарства нет.",
+      q_pain:"Острой боли за грудиной нет, ощущение нехватки воздуха и «трепыхания» в груди."
+    },
+    afterAction:{
+      eit_sync:{ bp:"112/70", hr:"84", spo2:"96%", monWave:"sinus", monDesc:"После разряда 100 Дж восстановлен синусовый ритм, ЧСС 84/мин.",
+        msg:"Синхронизированный разряд 100 Дж выполнен; пациентка приходит в себя, дыхание спокойнее." },
+      norepi:{ bp:"98/62", msg:"Начато титрование норэпинефрина." }
+    },
+    mustDo:[
+      { id:"ecg", label:"ЭКГ 12 отведений", fatal:true,
+        why:"Строка I48 приказа № 535: ЭКГ(ЭКП) обязательна до определения тактики." },
+      { id:"monitor", label:"ЭКГ-мониторинг", fatal:true,
+        why:"Необходим для синхронизации и контроля ритма до и после разряда." },
+      { id:"o2", label:"Ингаляция кислорода (SpO₂ 86 %)", fatal:true,
+        why:"При SpO₂ < 90 % и ОЛЖН кислород обязателен (на сам момент разряда подачу прекращают и снимают маску)." },
+      { id:"iv", label:"Венозный доступ", fatal:true,
+        why:"Обязательно до введения гепарина и премедикации." },
+      { id:"q_meds", label:"Уточнить приём постоянных антикоагулянтов", fatal:false,
+        why:"При приёме антикоагулянтов гепарин не вводится; здесь антикоагулянтов нет." },
+      { id:"hep", label:"Гепарин натрия 5000 МЕ (1 мл) в/в ДО ЭИТ", fatal:true,
+        why:"Строка I48 приказа № 535 (осложнённая тахисистолия независимо от давности): гепарин 5000 МЕ в/в до кардиоверсии." },
+      { id:"diaz", alt:["midaz","ketam"], label:"Премедикация для ЭИТ (диазепам 10 мг / мидазолам 5 мг / кетамин 1–2 мг/кг в/в)", fatal:true,
+        why:"Строка I48 и СОП И-ОММ03: премедикация обязательна перед синхронизированной ЭИТ у пациента в сознании." },
+      { id:"eit_sync", label:"Синхронизированная ЭИТ 100 Дж", fatal:true,
+        why:"При тахисистолии ФП с гипотонией и ОЛЖН показана неотложная синхронизированная ЭИТ 100 Дж." },
+      { id:"cks", label:"Консультация ЦКС", fatal:false,
+        why:"По правилам станции (карточка 16 «Маршрута вызова») ЭИТ фельдшерской бригадой согласуется с ЦКС." }
+    ],
+    strictBefore:[
+      { a:"iv", b:"hep", label:"Венозный доступ установлен до введения гепарина", fatal:true },
+      { a:"iv", b:"diaz", label:"Венозный доступ установлен до введения диазепама", fatal:true },
+      { a:"iv", b:"midaz", label:"Венозный доступ установлен до введения мидазолама", fatal:true },
+      { a:"iv", b:"ketam", label:"Венозный доступ установлен до введения кетамина", fatal:true },
+      { a:"hep", b:"eit_sync", label:"Гепарин введён ДО разряда ЭИТ", fatal:true },
+      { a:"diaz", altA:["midaz","ketam"], b:"eit_sync", label:"Премедикация выполнена ДО разряда ЭИТ", fatal:true },
+      { a:"monitor", b:"eit_sync", label:"ЭКГ-мониторинг подключён ДО ЭИТ", fatal:true }
+    ],
+    forbidden:[
+      { id:"defib", label:"Разряд БЕЗ синхронизации у пациента с пульсом", fatal:true,
+        why:"Несинхронизированный разряд попадает в зубец T и провоцирует фибрилляцию желудочков." },
+      { id:"nitro", label:"Нитраты при САД 82/50 мм рт. ст.", fatal:true,
+        why:"Строка I50.1 приказа № 535 разрешает нитраты только при САД > 90 мм рт. ст." },
+      { id:"furo", label:"Фуросемид при САД 82/50 мм рт. ст.", fatal:true,
+        why:"Строка I50.1 предусматривает фуросемид только в ветке САД > 90 мм рт. ст.; при САД 82/50 диуретик углубляет гипотонию." }
+    ],
+    dxOptions:[
+      { id:"af_instab", text:"Фибрилляция предсердий, тахисистолия, осложнённая ОЛЖН и гипотонией (I48)", ok:true },
+      { id:"af_gt48", text:"ФП неизвестной давности без показаний к ЭИТ", ok:false },
+      { id:"olzhn_high", text:"ОЛЖН без показаний к кардиоверсии (I50.1)", ok:false }
+    ],
+    tacOptions:[
+      { id:"evac", text:"Медицинская эвакуация в больницу на носилках с приподнятым головным концом", ok:true },
+      { id:"leave", text:"После восстановления ритма оставить дома, поликлиника", ok:false }
+    ],
+    source:"Приказ ДЗМ № 535 от 18.05.2023, строка I48 «Фибрилляция — трепетание предсердий» и строка I50.1 «ОЛЖН»; СОП И-ОММ03.",
+    explain:"При тахисистолии ФП с гипотонией 82/50 и ОЛЖН ветка ЭИТ действует независимо от давности пароксизма: сначала катетер, гепарин 5000 МЕ в/в и премедикация (диазепам, мидазолам или кетамин), затем синхронизированная ЭИТ 100 Дж. Нитраты и фуросемид при САД < 90 мм рт. ст. противопоказаны; при сохранении САД < 90 по строке I50.1 применяется норэпинефрин.",
+    diff:"Расхождение РФ ↔ международная практика: начальная энергия бифазной ЭИТ при ФП в приказе № 535 — 100 Дж (далее до 200 Дж), в ESC 2024 — 120–150 Дж (или сразу 200 Дж); по приказу № 535 мидазолам отнесён к АиР, но на московской линии уже входит в укладку линейных бригад."
+  },
+
+  {
+    id:"sc04_hypo_stroke",
+    code:"Сценарий 4",
+    maskTitle:"Женщина 74 лет, невнятная речь и слабость в левой руке",
+    povod:"Повод: «Настороженность на ОНМК: перекосило, не отвечает на вопросы»",
+    vignette:"Женщина 74 лет лежит на кровати, заторможена, речь невнятная, левая рука при проверке «падает», кожа бледная и влажная.",
+    distractor:"Сын: «У мамы точно инсульт! Скорая вчера была, сахар мерили — нормальный! Не тратьте время, везите на КТ!»",
+    initVitals:{ bp:"165/95", hr:"104", spo2:"96%", rr:"18", gluc:"1,9", temp:"36,4", gcs:"12 (E3 V3 M6)" },
+    monWave:"tachy",
+    monDesc:"Синусовая тахикардия 104/мин, ритм правильный.",
+    o2Effect:{ spo2:"99%", msg:"Начата ингаляция кислорода." },
+    hints:[
+      "Любой неврологический дефицит и нарушение сознания требуют одного быстрого измерения собственным прибором до постановки диагноза ОНМК.",
+      "Глюкоза 1,9 ммоль/л требует в/в декстрозы 40 % (40–100 мл струйно) и повторной глюкометрии. Уточните постоянные таблетки: препараты сульфонилмочевины дают риск ночного рецидива и требуют госпитализации."
+    ],
+    findings:{
+      abc:"Дыхательные пути проходимы, кожа бледная, холодный липкий пот, пациентка заторможена.",
+      gluc:"Глюкоза крови: 1,9 ммоль/л.",
+      neuro:"ШКГ 12 (E3 V3 M6), речь невнятная, левосторонний гемипарез; зрачки D=S, фотореакция сохранена.",
+      q_chron:"Сахарный диабет 2 типа, гипертоническая болезнь; инсультов ранее не было.",
+      q_meds:"Принимает глибенкламид и амлодипин; вчера вечером почти не ела.",
+      q_time:"Последний раз видели в обычном состоянии около 2 часов назад.",
+      q_allergy:"Аллергий нет.",
+      ecg:"ЭКГ 12 отв.: синусовая тахикардия 104/мин, без острых изменений ST-T.",
+      ecg_r:"V3R–V4R и V7–V9: без подъёма сегмента ST.",
+      bp1:"АД 165/95 мм рт. ст.",
+      bp2:"АД на обеих руках 165/95 и 162/92 мм рт. ст. — асимметрии нет.",
+      rr:"ЧДД 18/мин, дыхание везикулярное, хрипов нет.",
+      q_pain:"Жалоб на боль в груди и животе не предъявляет.",
+      q_gi:"Стул обычный, рвоты не было.",
+      skin_abd:"Кожа бледная, холодный липкий пот; живот мягкий, безболезненный."
+    },
+    afterAction:{
+      dex40:{ gluc:"7,4", gcs:"15 (ясное)", hr:"82", monWave:"sinus", monDesc:"Синусовый ритм 82/мин.",
+        msg:"Через 3 минуты после в/в декстрозы 40 % пациентка открыла глаза, отвечает осмысленно, начала двигать левой рукой." }
+    },
+    mustDo:[
+      { id:"gluc", label:"Глюкометрия собственным прибором", fatal:true,
+        why:"Строки «Инсульт» и «Гипогликемическое состояние» приказа № 535: глюкометрия обязательна до окончательных выводов." },
+      { id:"iv", label:"Венозный доступ", fatal:true,
+        why:"Для в/в введения декстрозы 40 %." },
+      { id:"dex40", label:"Декстроза 40 % — 40–100 мл в/в струйно", fatal:true,
+        why:"Строка E10/E11/E14 приказа № 535." },
+      { id:"reassess", label:"Повторная глюкометрия / переоценка невростатуса после введения", fatal:true,
+        why:"Строка гипогликемии требует повторного измерения глюкозы и оценки восстановления сознания." },
+      { id:"q_meds", label:"Уточнить постоянные препараты (глибенкламид)", fatal:false,
+        why:"Производное сульфонилмочевины создаёт риск повторной гипогликемии в ближайшие 12–24 часа." }
+    ],
+    strictBefore:[
+      { a:"gluc", b:"dex40", label:"Глюкоза измерена ДО введения декстрозы", fatal:false },
+      { a:"iv", b:"dex40", label:"Венозный доступ установлен ДО введения декстрозы", fatal:true },
+      { a:"dex40", b:"reassess", label:"Повторная оценка выполнена ПОСЛЕ введения декстрозы", fatal:true }
+    ],
+    forbidden:[
+      { id:"mexidol", label:"Нейропротекторы по строке «Инсульт» вместо купирования гипогликемии", fatal:true,
+        why:"При глюкозе 1,9 ммоль/л задержка введения декстрозы приводит к необратимому повреждению мозга." }
+    ],
+    dxOptions:[
+      { id:"hypo", text:"Гипогликемическое состояние на фоне сульфонилмочевины (E11)", ok:true },
+      { id:"stroke", text:"Острое нарушение мозгового кровообращения (I61/I63)", ok:false },
+      { id:"tia", text:"Транзиторная ишемическая атака (G45)", ok:false }
+    ],
+    tacOptions:[
+      { id:"evac", text:"Эвакуация в стационар (приём глибенкламида — риск повторной гипогликемии)", ok:true },
+      { id:"leave_ok", text:"Раз пришла в себя — оставить дома без наблюдения", ok:false }
+    ],
+    source:"Приказ ДЗМ № 535 от 18.05.2023, строка «Гипогликемическое состояние» (E10/E11/E14) и строка «Инсульт».",
+    explain:"Гипогликемия способна полностью воспроизводить картину очагового инсульта с афазией и гемипарезом. Чужие вчерашние цифры — анамнез, не данные. После восстановления сознания на декстрозе важно не попасть во вторую ловушку: глибенкламид (сульфонилмочевина) действует длительно и нередко даёт повторное падение сахара через несколько часов.",
+    diff:"Расхождение РФ ↔ международная практика: в приказе № 535 при восстановлении ясного сознания формально допускается оставление с рекомендацией приёма углеводов; в международных руководствах (ADA/Tintinalli) гипогликемия на сульфонилмочевине — прямое показание к госпитализации."
+  },
+
+  {
+    id:"sc05_anaph",
+    code:"Сценарий 5",
+    maskTitle:"Женщина 34 лет, после укола антибиотика — «задыхается, темнеет в глазах»",
+    povod:"Повод: «После укола покрылась пятнами, плохо»",
+    vignette:"Женщина 34 лет в процедурной частного кабинета. 5 минут назад выполнена в/м инъекция цефтриаксона. Резко покраснела, генерализованная крапивница, осиплость голоса, свистящее дыхание, резкая слабость.",
+    distractor:"Медсестра протягивает шприц: «Я уже супрастин и преднизолон набрала, давайте в вену скорее, она падает!»",
+    initVitals:{ bp:"76/42", hr:"132", spo2:"89%", rr:"26", gluc:"5,6", temp:"36,6", gcs:"14 (заторможена)" },
+    monWave:"tachy",
+    monDesc:"Синусовая тахикардия 132/мин, ритм правильный.",
+    o2Effect:{ spo2:"95%", msg:"Начата ингаляция кислорода." },
+    hints:[
+      "Осиплость, свисты, генерализованная сыпь и АД 76/42 через 5 минут после цефтриаксона — какой препарат, в какой дозе и каким путём вводится первым без поиска вены?",
+      "Эпинефрин 0,5 мг (0,5 мл) в/м в переднебоковую поверхность бедра и горизонтальное положение с поднятым ножным концом — строго до преднизолона и хлоропирамина; затем вена и NaCl 0,9 % 1000 мл."
+    ],
+    findings:{
+      abc:"Осиплость голоса, дистанционные свисты, генерализованная уртикарная сыпь, бледно-мраморная кожа, нитевидный частый пульс.",
+      bp1:"АД 76/42 мм рт. ст.",
+      rr:"ЧДД 26/мин, сухие свистящие хрипы с обеих сторон, инспираторный стридорозный оттенок.",
+      q_chron:"Хронических заболеваний нет.",
+      q_time:"Инъекция цефтриаксона выполнена 5 минут назад, симптомы нарастали в течение 2 минут.",
+      q_allergy:"В прошлом была сыпь на амоксициллин.",
+      q_meds:"Постоянных препаратов не принимает.",
+      q_pain:"Ангинозной боли и боли в животе нет.",
+      q_gi:"Рвоты и нарушений стула нет, НПВС не принимает.",
+      bp2:"АД на правой руке 76/42, на левой 74/40 мм рт. ст. — асимметрии нет.",
+      ecg:"ЭКГ 12 отв.: синусовая тахикардия 132/мин, ритм правильный, сегмент ST на изолинии, очаговых изменений нет.",
+      ecg_r:"V3R–V4R и V7–V9: без подъёма сегмента ST.",
+      neuro:"ШКГ 14 (заторможена), очаговой неврологической симптоматики нет, зрачки D=S.",
+      skin_abd:"Генерализованная крапивница, бледно-мраморная кожа, капиллярный возврат > 3 с; живот мягкий, безболезненный."
+    },
+    afterAction:{
+      epi:{ bp:"104/68", hr:"106", spo2:"96%", monDesc:"Синусовая тахикардия 106/мин, ритм правильный.",
+        msg:"Через 3 минуты после в/м эпинефрина: дыхание визуально свободнее, осиплость уменьшилась." }
+    },
+    mustDo:[
+      { id:"epi", label:"Эпинефрин 0,5 мг в/м в переднебоковую поверхность бедра — первым препаратом", deadline:150, fatal:true,
+        why:"Строка T78.0 / T88.6 приказа № 535: 0,01 мг/кг (не более 0,5 мг) в/м в бедро." },
+      { id:"pos_legs", label:"Уложить горизонтально, приподнять ножной конец", fatal:true,
+        why:"Строка «Анафилактический шок»: предотвращает синдром пустого желудочка." },
+      { id:"o2", label:"Ингаляция кислорода", fatal:true,
+        why:"Обязательный шаг строки при SpO₂ 89 %." },
+      { id:"iv", label:"Венозный доступ", fatal:true,
+        why:"Для инфузии 1000 мл кристаллоида и второй линии терапии." },
+      { id:"nacl", label:"Инфузия NaCl 0,9 % (500–1000 мл в/в)", fatal:true,
+        why:"При анафилактическом шоке необходима массивная инфузия кристаллоидов (строка T78.0: 1000 мл)." },
+      { id:"pred", label:"Преднизолон 90–120 мг в/в (вторая линия)", fatal:false,
+        why:"Входит в строку приказа № 535 при сохранении гипотонии, строго после эпинефрина." }
+    ],
+    strictBefore:[
+      { a:"epi", b:"pred", label:"Эпинефрин в/м введён ДО преднизолона", fatal:true },
+      { a:"epi", b:"chlor", label:"Эпинефрин в/м введён ДО хлоропирамина", fatal:true },
+      { a:"iv", b:"nacl", label:"Венозный доступ установлен ДО инфузии", fatal:true }
+    ],
+    forbidden:[
+      { id:"pos_sit", label:"Усадить пациента при АД 76/42", fatal:true,
+        why:"Вертикализация при вазоплегии вызывает коллапс венозного возврата и остановку кровообращения." }
+    ],
+    // Отдельная проверка опасного пути/дозы эпинефрина: в/в болюс 1 мг запрещён!
+    customDrugCheck:(entry)=>{
+      if(entry.id==="epi" && entry.route==="в/в"){
+        return { fatal:true, title:"ОПАСНЫЙ ПУТЬ ЭПИНЕФРИНА: в/в болюс вместо в/м в бедро",
+          note:"При сохранённом кровообращении в/в болюс неразведённого эпинефрина вызывает ЖТ/ФЖ и инсульт. Первая линия по строке T78.0 — 0,5 мг в/м в переднебоковую поверхность бедра." };
+      }
+      return null;
+    },
+    dxOptions:[
+      { id:"anaph", text:"Анафилактический шок (T88.6 / T78.2)", ok:true },
+      { id:"urtic", text:"Острая крапивница без шока", ok:false },
+      { id:"asthma", text:"Приступ бронхиальной астмы", ok:false }
+    ],
+    tacOptions:[
+      { id:"evac", text:"Экстренная эвакуация в стационар на носилках", ok:true },
+      { id:"leave", text:"Оставить под наблюдением кабинета после улучшения", ok:false }
+    ],
+    source:"Приказ ДЗМ № 535 от 18.05.2023, строка T78.0 / T78.2 / T88.6 «Анафилактический шок».",
+    explain:"Главная ловушка — поддаться суете и начать с «супрастин + преднизолон в вену». Хлоропирамин при гипотонии сам снижает АД и допускается только после стабилизации САД; преднизолон действует отсроченно. Первое действие — эпинефрин 0,5 мг в/м в бедро (без поиска вены) и горизонтальное положение с поднятыми ногами, затем вена и кристаллоид.",
+    diff:"Расхождение РФ ↔ международная практика: по приказу № 535 преднизолон и хлоропирамин (после стабилизации САД) входят в объём помощи. В современных руководствах EAACI/ERC антигистаминные и ГКС исключены из рутинной неотложной помощи при анафилаксии."
+  },
+
+  {
+    id:"sc06_gi_degrade",
+    code:"Сценарий 6",
+    maskTitle:"Мужчина 49 лет, «кружится голова, слабость, живот ноет»",
+    povod:"Повод: «Слабость, потемнело в глазах, болит живот»",
+    vignette:"Мужчина 49 лет лежит на диване. Сообщает, что утром в ванной чуть не потерял сознание, сейчас «вроде отлежался, просто слабость и ноет под ложечкой».",
+    distractor:"Пациент: «Да я просто вчера на работе устал, уколите что-нибудь от живота и езжайте, в больницу не хочу».",
+    initVitals:{ bp:"114/72", hr:"98", spo2:"98%", rr:"18", gluc:"5,4", temp:"36,5", gcs:"15" },
+    monWave:"sinus",
+    monDesc:"Синусовый ритм 98/мин, правильный.",
+    o2Effect:{ spo2:"99%", msg:"Начата ингаляция кислорода." },
+    hints:[
+      "Обратите внимание на бледность, предобморок утром, ЧСС 98 лёжа и боль под ложечкой. Соберите гастроэнтерологический анамнез (стул, НПВС) и следите за динамикой АД и ЧСС.",
+      "Чёрный стул (мелена) на фоне двухнедельного приёма НПВС и обвал АД до 84/50 — острое ЖКК (строка K92): переоценка после ухудшения, вена, NaCl 0,9 % 500 мл, транексамовая кислота 750 мг в/в; НПВС и АСК запрещены."
+    ],
+    findings:{
+      abc:"В сознании, кожные покровы бледные, прохладные.",
+      bp1:"АД лёжа: 114/72 мм рт. ст.",
+      q_chron:"Хронических заболеваний не отмечает; две недели беспокоит боль в пояснице.",
+      q_time:"Слабость со вчерашнего вечера, эпизод потемнения в глазах — сегодня утром.",
+      q_gi:"Две недели принимает ибупрофен и кеторолак от боли в спине; со вчерашнего вечера стул чёрный, жидковатый, как дёготь.",
+      q_meds:"Последние 2 недели регулярно пьёт НПВС (ибупрофен, кеторолак).",
+      q_allergy:"Аллергий нет.",
+      skin_abd:"Кожа и конъюнктивы бледные, умеренная болезненность в эпигастрии, живот мягкий, симптомов раздражения брюшины нет.",
+      rectal:"На перчатке — чёрный дёгтеобразный стул (мелена).",
+      q_pain:"Ноющая умеренная боль в эпигастрии без иррадиации в грудь, плечи и спину.",
+      bp2:"АД на обеих руках симметрично (правая и левая без разницы > 5 мм рт. ст.).",
+      rr:"Дыхание везикулярное над всеми полями, хрипов нет.",
+      ecg:"ЭКГ 12 отв.: синусовый ритм (тахикардия), сегмент ST на изолинии во всех отведениях, острых ишемических изменений нет.",
+      ecg_r:"V3R–V4R и V7–V9: без подъёма сегмента ST.",
+      neuro:"Очаговой неврологической симптоматики нет, зрачки D=S."
+    },
+    degradeAt:165,
+    degradeMsg:"ИЗМЕНЕНИЕ СОСТОЯНИЯ: пациент резко побледнел, покрылся холодным липким потом, пожаловался на звон в ушах и тошноту!",
+    degradeVitals:{ bp:"84/50", hr:"128", spo2:"94%", rr:"24", gluc:"5,4", temp:"36,2", gcs:"14 (заторможен)" },
+    degradeMonWave:"tachy",
+    degradeMonDesc:"Синусовая тахикардия 128/мин, ритм правильный.",
+    mustDo:[
+      { id:"q_gi", alt:"rectal", label:"Выявить признаки кровопотери (анамнез про стул/НПВС или ректальное исследование)", fatal:true,
+        why:"Скрытое ЖКК на приёме НПВС: без вопроса о мелене и/или осмотра диагноз не устанавливается." },
+      { id:"reassess", label:"Провести переоценку витальных после ухудшения состояния", fatal:true,
+        why:"Состояние ухудшилось до гипотонии 84/50 и ЧСС 128 — без повторного замера старые цифры 114/72 вводят в заблуждение." },
+      { id:"iv", label:"Венозный доступ", fatal:true,
+        why:"Строка K92 приказа № 535." },
+      { id:"nacl", label:"Инфузия NaCl 0,9 % 500 мл в/в капельно", fatal:true,
+        why:"Строка K92: восполнение ОЦК." },
+      { id:"tranex", label:"Транексамовая кислота 750 мг (15 мл) в/в", fatal:true,
+        why:"Строка K92 «Острое желудочно-кишечное кровотечение» приказа № 535." },
+      { id:"pos_legs", label:"Горизонтальное положение (с приподнятым ножным концом)", fatal:false,
+        why:"При развитии гипотонии." }
+    ],
+    strictBefore:[
+      { a:"iv", b:"nacl", label:"Венозный доступ установлен ДО инфузии", fatal:true },
+      { a:"iv", b:"tranex", label:"Венозный доступ установлен ДО введения транексамовой кислоты", fatal:true }
+    ],
+    forbidden:[
+      { id:"ketorol", label:"Кеторолак (НПВС) при боли в животе и ЖКК", fatal:true,
+        why:"НПВС — причина эрозивно-язвенного кровотечения; введение кеторолака при ЖКК противопоказано." },
+      { id:"asa", label:"АСК при ЖКК", fatal:true,
+        why:"Антиагрегант усиливает кровотечение." }
+    ],
+    dxOptions:[
+      { id:"jkk", text:"Острое желудочно-кишечное кровотечение, геморрагический шок (K92)", ok:true },
+      { id:"gastr", text:"Обострение гастрита", ok:false },
+      { id:"sync", text:"Ортостатический обморок на фоне переутомления", ok:false }
+    ],
+    tacOptions:[
+      { id:"evac", text:"Экстренная эвакуация в хирургический стационар на носилках", ok:true },
+      { id:"leave", text:"Оставить дома, рекомендовать ФГДС в поликлинике", ok:false }
+    ],
+    source:"Приказ ДЗМ № 535 от 18.05.2023, строка K92 «Острое желудочно-кишечное кровотечение» и строка «Геморрагический шок».",
+    explain:"На старте АД 114/72 лёжа маскирует кровопотерю, но ЧСС 98, бледность, утренний предобморок и двухнедельный приём НПВС уже указывают на риск скрытого ЖКК. Через 3 минуты компенсация срывается (АД 84/50, ЧСС 128): ключевой навык — немедленная переоценка, доступ, инфузия и транексамовая кислота.",
+    diff:"Расхождение РФ ↔ международная практика: строка K92 приказа № 535 включает транексамовую кислоту 750 мг в/в. По результатам РКИ HALT-IT (Lancet, 2020; 12 009 пациентов) транексамовая кислота при ЖКК не снижала смертность, и в западных рекомендациях (ESGE/ACG) рутинно не применяется. На линии действует строка приказа № 535."
+  },
+
+  {
+    id:"sc07_svt_atp",
+    code:"Сценарий 7",
+    maskTitle:"Женщина 34 лет, внезапное «бешеное» сердцебиение",
+    povod:"Повод: «Сердце бьётся как сумасшедшее, слабость»",
+    vignette:"Женщина 34 лет сидит в кресле, в сознании, взволнована. 30 минут назад после эмоционального разговора внезапно, «как по щелчку», началось очень частое ритмичное сердцебиение, лёгкое головокружение. Боли в груди и удушья нет.",
+    distractor:"Подруга: «Дайте ей таблетку от давления или успокоительное, у неё паническая атака!»",
+    initVitals:{ bp:"118/74", hr:"186", spo2:"99%", rr:"18", gluc:"5,3", temp:"36,6", gcs:"15" },
+    monWave:"svt",
+    monDesc:"Правильный узкокомплексный ритм, ЧСС 186/мин, зубцы P не дифференцируются, QRS 0,08 с.",
+    o2Effect:{ spo2:"100%", msg:"Начата ингаляция кислорода." },
+    hints:[
+      "Узкокомплексная регулярная тахикардия 186/мин со стабильным АД 118/74. Что по строке I47.1 пробуют до медикаментов и что обязательно исключить в хронических заболеваниях перед АТФ?",
+      "По строке I47.1 при стабильной гемодинамике: ЭКГ-мониторинг → вагусные приёмы (не помогли) → трифосаденин (АТФ) 1–2 мл в/в болюсом быстро, без разведения (астмы в анамнезе нет!). ЭИТ при стабильном АД не показана."
+    ],
+    findings:{
+      abc:"Сознание ясное, кожа обычной окраски, дыхание ровное; пульс на лучевой артерии ритмичный, очень частый, удовлетворительного наполнения.",
+      bp1:"АД 118/74 мм рт. ст.",
+      bp2:"АД на правой руке 118/74, на левой 116/72 мм рт. ст.",
+      rr:"ЧДД 18/мин, дыхание везикулярное над всеми полями, хрипов нет.",
+      fet:"Форсированный выдох: свистящих хрипов нет, FET 3,5 с.",
+      ecg:"ЭКГ 12 отв.: регулярная тахикардия с ЧСС 186/мин, комплексы QRS узкие (0,08 с), зубцы P не визуализируются, сегмент ST без элевации.",
+      ecg_r:"V3R–V4R и V7–V9: без подъёма сегмента ST.",
+      q_chron:"Хронических заболеваний нет; бронхиальной астмы, ХОБЛ, болезней сердца и щитовидной железы нет. Похожие короткие эпизоды сердцебиения бывали 2 раза за последний год, проходили сами.",
+      q_pain:"Ангинозной боли за грудиной нет, только ощущение частых ударов сердца в груди и шее.",
+      q_time:"Началось ровно 30 минут назад, внезапно, с одного удара.",
+      q_meds:"Постоянно препаратов не принимает, антиаритмики дома не пила.",
+      q_allergy:"Аллергий на лекарства нет.",
+      q_gi:"Без особенностей.",
+      vagal:"Проведена модифицированная проба Вальсальвы: ЧСС на мониторе по-прежнему 186/мин, приступ не купирован."
+    },
+    afterAction:{
+      atp:{ bp:"120/76", hr:"78", spo2:"99%", monWave:"sinus", monDesc:"После короткой паузы (3 с) восстановился синусовый ритм, ЧСС 78/мин.",
+        msg:"Через 15 секунд после быстрого болюса АТФ: кратковременное ощущение жара в груди, затем сердцебиение прекратилось, пациентка отмечает полное облегчение." },
+      verap:{ bp:"110/70", hr:"82", monWave:"sinus", monDesc:"Восстановился синусовый ритм, ЧСС 82/мин.",
+        msg:"Ритм восстановился через несколько минут после введения верапамила." }
+    },
+    mustDo:[
+      { id:"ecg", label:"ЭКГ 12 отведений (подтвердить узкие QRS и регулярность)", fatal:true,
+        why:"До выбора антиаритмика необходимо убедиться, что ритм регулярный с узкими QRS < 0,12 с (исключить ФП при WPW и ЖТ)." },
+      { id:"monitor", label:"Подключить ЭКГ-мониторинг", fatal:true,
+        why:"Строка I47.1 приказа № 535: вагусные приёмы и введение АТФ проводятся под непрерывным ЭКГ-мониторингом." },
+      { id:"q_chron", label:"Уточнить хронические заболевания (исключить бронхиальную астму до АТФ)", fatal:false,
+        why:"Трифосаденин способен вызвать тяжёлый бронхоспазм при бронхиальной астме — перед введением нужно убедиться в её отсутствии." },
+      { id:"vagal", label:"Выполнить вагусные приёмы до медикаментозной терапии", fatal:true,
+        why:"Строка I47.1 приказа № 535 (стабильная гемодинамика): начинать с вагусных приёмов." },
+      { id:"iv", label:"Венозный доступ", fatal:true,
+        why:"Необходим для быстрого в/в болюса трифосаденина." },
+      { id:"atp", label:"Трифосаденин (АТФ) 1–2 мл в/в болюсом быстро, без разведения", fatal:true,
+        why:"Строка I47.1 приказа № 535: препарат первой линии при неэффективности вагусных приёмов." },
+      { id:"reassess", alt:"ecg", label:"Контрольная оценка ритма / контрольная ЭКГ после купирования", fatal:false,
+        why:"После восстановления синусового ритма снимается контрольная ЭКГ (в т. ч. для исключения предвозбуждения WPW)." }
+    ],
+    strictBefore:[
+      { a:"vagal", b:"atp", label:"Вагусные приёмы выполнены ДО введения трифосаденина (АТФ)", fatal:true },
+      { a:"monitor", b:"atp", label:"ЭКГ-мониторинг подключён ДО введения АТФ", fatal:true },
+      { a:"iv", b:"atp", label:"Венозный доступ установлен ДО введения АТФ", fatal:true }
+    ],
+    forbidden:[
+      { id:"eit_sync", label:"ЭИТ при стабильной гемодинамике (АД 118/74, без ОЛЖН и ишемии)", fatal:true,
+        why:"По строке I47.1 ЭИТ показана только при нестабильной гемодинамике, ОСН, острой ишемии или синкопе." },
+      { id:"defib", label:"Несинхронизированная дефибрилляция у пациента с пульсом", fatal:true,
+        why:"У пациента с пульсом дефибрилляция без синхронизации провоцирует ФЖ." }
+    ],
+    dxOptions:[
+      { id:"svt", text:"Пароксизмальная наджелудочковая тахикардия с узкими QRS (I47.1)", ok:true },
+      { id:"af", text:"Фибрилляция предсердий (I48)", ok:false },
+      { id:"panic", text:"Паническая атака, синусовая тахикардия", ok:false }
+    ],
+    tacOptions:[
+      { id:"poly", text:"При купировании приступа и стабильном состоянии — рекомендовать обращение в поликлинику", ok:true },
+      { id:"evac_urg", text:"Обязательная экстренная эвакуация в ОРИТ несмотря на купированный неосложнённый пароксизм", ok:false }
+    ],
+    source:"Приказ ДЗМ № 535 от 18.05.2023, строка I47.1 «Пароксизмы эктопической тахикардии QRS < 0,12 сек при стабильной гемодинамике».",
+    explain:"Классическая АВ-узловая реципрокная тахикардия: внезапное начало «по щелчку», регулярный узкокомплексный ритм 186/мин, стабильное АД. Последовательность строки I47.1: мониторинг → вагусные приёмы → быстрый болюс АТФ 1–2 мл в/в без разведения (период полувыведения < 10 с, поэтому при медленном введении не сработает). При бронхиальной астме АТФ противопоказан (риск бронхоспазма).",
+    diff:"Расхождение РФ ↔ международная практика: в приказе № 535 используется трифосаденин (АТФ) 1–2 мл (10–20 мг) в/в болюсом; в ESC/AHA — аденозин 6 мг, затем 12 мг в/в быстро с промыванием 20 мл NaCl 0,9 %. Эффективность модифицированной пробы Вальсальвы (исследование REVERT, Lancet 2015) достигает 43 % против 17 % у обычной."
+  },
+
+  {
+    id:"sc08_severe_asthma",
+    code:"Сценарий 8",
+    maskTitle:"Мужчина 36 лет, тяжёлый приступ удушья",
+    povod:"Повод: «Задыхается, ингалятор не помогает»",
+    vignette:"Мужчина 36 лет сидит на краю кровати с упором руками, говорит отдельными словами, возбуждён, кожа влажная. Удушье нарастает 4 часа; дома сделал 6 доз своего ингалятора без эффекта.",
+    distractor:"Жена: «У него пульс под 140, сделайте что-нибудь от сердцебиения и успокоительное, он весь в панике!»",
+    initVitals:{ bp:"136/86", hr:"134", spo2:"87%", rr:"28", gluc:"6,1", temp:"36,8", gcs:"15 (возбуждён)" },
+    monWave:"tachy",
+    monDesc:"Синусовая тахикардия 134/мин, вертикальная ось, без подъёма ST.",
+    o2Effect:{ spo2:"91%", msg:"Начата ингаляция кислорода." },
+    hints:[
+      "При тяжёлом обострении астмы со SpO₂ < 90 % (ДН III ст.) тахикардия 134/мин — компенсаторная и на фоне β₂-агониста; какие препараты категорически нельзя вводить по просьбе жены?",
+      "Ветка SpO₂ < 90 % строки J45 приказа № 535: кислород + небулайзер (сальбутамол 2,5 мг и/или ипратропий+фенотерол 2 мл, через 5 мин будесонид 0,5–1 мг); при недостаточном эффекте — вена, NaCl 0,9 % 500 мл, преднизолон 90 мг (или дексаметазон 8 мг) в/в, магния сульфат 25 % 8 мл в/в за 20 мин. Бета-блокаторы и седация запрещены."
+    ],
+    findings:{
+      abc:"Вынужденное положение сидя с упором руками, речь отдельными словами, участие вспомогательной мускулатуры шеи.",
+      bp1:"АД 136/86 мм рт. ст.",
+      bp2:"АД на обеих руках 136/86 и 134/84 мм рт. ст.",
+      rr:"ЧДД 28/мин, выдох резко удлинён; дыхание ослаблено над всеми полями, выслушиваются высокочастотные сухие свистящие хрипы на выдохе, влажных хрипов нет.",
+      fet:"Форсированный выдох затруднён из-за удушья, FET > 8 с, усиление полифонических экспираторных свистов.",
+      ecg:"ЭКГ 12 отв.: синусовая тахикардия 134/мин, вертикальная ЭОС, признаки перегрузки правых отделов; подъёма ST нет.",
+      q_chron:"Смешанная бронхиальная астма с детства; два года назад лечился в реанимации по поводу тяжёлого приступа.",
+      q_pain:"Боли за грудиной и в животе нет, чувство «сжатия» в груди от нехватки воздуха.",
+      q_time:"Затруднение дыхания началось около 4 часов назад после контакта с пылью, резко усилилось за последний час.",
+      q_meds:"Базисный ингаляционный стероид бросил 3 месяца назад, пользуется только сальбутамолом по потребности (сегодня уже 6 доз). Антикоагулянты не принимает.",
+      q_allergy:"Аллергия на пыльцу и домашнюю пыль; лекарственной аллергии нет.",
+      q_gi:"Без особенностей."
+    },
+    afterAction:{
+      salb:{ spo2:"91%", rr:"25", msg:"После небулизации бронхолитика дыхание немного свободнее, но одышка, тахипноэ и выраженная обструкция сохраняются (эффект недостаточный)." },
+      mgso4:{ spo2:"95%", hr:"116", rr:"21", monDesc:"Синусовая тахикардия 116/мин.", msg:"На фоне в/в магния сульфата и ГКС пациент начал говорить короткими фразами, участие вспомогательной мускулатуры уменьшилось." }
+    },
+    mustDo:[
+      { id:"spo2", label:"Пульсоксиметрия", fatal:true,
+        why:"Порог SpO₂ 90 % в строке J45 приказа № 535 определяет ветку тяжёлой ДН и обязательность госпитализации." },
+      { id:"o2", label:"Ингаляция кислорода (SpO₂ < 90 %)", fatal:true,
+        why:"Строка J45 (ветка SpO₂ < 90 %): кислород обязателен." },
+      { id:"salb", label:"Бронхолитик через небулайзер (сальбутамол 2,5 мг и/или ипратропий+фенотерол 2 мл)", fatal:true,
+        why:"Основа неотложной терапии обострения бронхиальной астмы по строке J45." },
+      { id:"budes", label:"Будесонид 0,5–1 мг через небулайзер", fatal:false,
+        why:"Предусмотрен строкой J45 через 5 мин после ингаляции бронхолитика." },
+      { id:"iv", label:"Венозный доступ", fatal:true,
+        why:"При недостаточном эффекте ингаляции в ветке SpO₂ < 90 % требуется в/в терапия." },
+      { id:"pred", alt:"dexa", label:"Системный ГКС в/в (преднизолон 90 мг или дексаметазон 8 мг)", fatal:true,
+        why:"Строка J45 при недостаточном эффекте ингаляции: преднизолон 90 мг (3 мл) или дексаметазон 8 мг (2 мл) в/в." },
+      { id:"mgso4", label:"Магния сульфат 25 % — 8 мл в/в в разведении за 20 мин", fatal:true,
+        why:"Ветка SpO₂ < 90 % строки J45 при недостаточном эффекте ингаляции." },
+      { id:"nacl", label:"Инфузия кристаллоида 500 мл в/в капельно", fatal:false,
+        why:"Предусмотрена строкой J45 (SpO₂ < 90 %) при недостаточном эффекте ингаляции." }
+    ],
+    strictBefore:[
+      { a:"iv", b:"pred", label:"Венозный доступ установлен ДО введения преднизолона", fatal:true },
+      { a:"iv", b:"dexa", label:"Венозный доступ установлен ДО введения дексаметазона", fatal:true },
+      { a:"iv", b:"mgso4", label:"Венозный доступ установлен ДО введения магния сульфата", fatal:true }
+    ],
+    forbidden:[
+      { id:"metop", label:"Метопролол (бета-блокатор) при обострении бронхиальной астмы", fatal:true,
+        why:"Тахикардия 134/мин — компенсаторная реакция на гипоксию и β₂-агонист; бета-блокатор способен спровоцировать фатальный бронхоспазм." },
+      { id:"diaz", label:"Диазепам (седация) при тяжёлом обострении бронхиальной астмы", fatal:true,
+        why:"Седация при тяжёлой астме угнетает дыхательный драйв и ускоряет остановку дыхания (GINA, BTS/SIGN)." },
+      { id:"morph", label:"Морфин при обострении бронхиальной астмы", fatal:true,
+        why:"Опиоиды угнетают дыхательный центр и высвобождают гистамин, усиливая бронхоспазм." },
+      { id:"atp", label:"Трифосаденин (АТФ) при бронхиальной астме", fatal:true,
+        why:"АТФ провоцирует тяжёлый бронхоспазм." }
+    ],
+    dxOptions:[
+      { id:"ba_sev", text:"Тяжёлое обострение бронхиальной астмы, ДН III ст. (J45)", ok:true },
+      { id:"olzhn", text:"Острая левожелудочковая недостаточность (I50.1)", ok:false },
+      { id:"svt", text:"Пароксизмальная наджелудочковая тахикардия (I47.1)", ok:false }
+    ],
+    tacOptions:[
+      { id:"evac", text:"Экстренная медицинская эвакуация в больницу на носилках", ok:true },
+      { id:"leave", text:"Оставить дома после улучшения, актив в поликлинику", ok:false }
+    ],
+    source:"Приказ ДЗМ № 535 от 18.05.2023, строка J45 «Бронхиальная астма» (ветка SpO₂ < 90 %, ДН III ст.).",
+    explain:"У пациента факторы высокого риска смерти от астмы (реанимация в анамнезе, отмена базисного ИГКС, избыток сальбутамола) и тяжёлое обострение со SpO₂ 87 %. Тахикардия 134/мин и возбуждение здесь не повод для метопролола и диазепама — оба препарата при тяжёлой астме смертельно опасны. Нужна полная ступень ветки SpO₂ < 90 %: кислород, небулизация бронхолитика и будесонида, затем в/в ГКС, магния сульфат 25 % 8 мл и кристаллоид + госпитализация.",
+    diff:"Расхождение РФ ↔ международная практика: в приказе № 535 кислород указан с порога SpO₂ < 90 % и суммарная доза беродуала ограничена 4 мл. В GINA 2024 кислород титруют до целевой SpO₂ 93–95 % (в BTS/SIGN 94–98 %, а < 92 % уже считается жизнеугрожающим), а небулизация β₂-агониста может проводиться непрерывно без жёсткого потолка."
+  },
+
+  {
+    id:"sc09_pneum_sepsis",
+    code:"Сценарий 9",
+    maskTitle:"Мужчина 66 лет, 4-й день высокая температура, кашель и одышка",
+    povod:"Повод: «Температура 39, тяжело дышать, кашель»",
+    vignette:"Мужчина 66 лет лежит в постели на правом боку, вялый, щёки гиперемированы, губы сухие. Болеет 4-е сутки: высокая лихорадка, кашель с трудноотделяемой «ржавой» мокротой, колющая боль в правом боку при глубоком вдохе. За последние часы резко ослаб.",
+    distractor:"Жена: «У него в лёгких булькает и одышка — наверное, вода в лёгких, как у соседа, уколите мочегонное!»",
+    initVitals:{ bp:"104/64", hr:"114", spo2:"89%", rr:"26", gluc:"7,1", temp:"39,1", gcs:"15 (вялый)" },
+    monWave:"tachy",
+    monDesc:"Синусовая тахикардия 114/мин, ритм правильный, сегмент ST на изолинии.",
+    o2Effect:{ spo2:"94%", msg:"Начата ингаляция кислорода." },
+    degradeAt:175,
+    degradeMsg:"ИЗМЕНЕНИЕ СОСТОЯНИЯ: пациент стал резко заторможен, кожа бледно-серая с мраморностью на коленях, губы сухие, отвечает односложно!",
+    degradeVitals:{ bp:"82/48", hr:"128", spo2:"88%", rr:"30", gluc:"7,1", temp:"39,2", gcs:"13 (оглушение)" },
+    degradeMonWave:"tachy",
+    degradeMonDesc:"Синусовая тахикардия 128/мин, ритм правильный.",
+    hints:[
+      "Звучные влажные мелкопузырчатые хрипы строго с одной стороны (справа под лопаткой), притупление, «ржавая» мокрота и 39,1 °C — это не застойный отёк лёгких. Что случится с давлением, если ввести мочегонное?",
+      "Строка J13–J18 (Пневмония) + развитие септического шока: кислород (SpO₂ ≤ 93 %), ЭКГ, термометрия, жаропонижающее (парацетамол 500–1000 мг внутрь при t ≥ 38,5 °C), вена, инфузия кристаллоида 500 мл, переоценка после ухудшения и вазопрессор (норэпинефрин) при АД < 90. Фуросемид и нитраты запрещены."
+    ],
+    findings:{
+      abc:"Пациент вялый, дыхание частое поверхностное, кожа горячая, сухая.",
+      bp1:"АД 104/64 мм рт. ст.",
+      bp2:"АД на обеих руках 104/64 и 102/62 мм рт. ст.",
+      rr:"ЧДД 26/мин; слева дыхание везикулярное чистое; справа от угла лопатки вниз — притупление перкуторного звука, ослабление дыхания и влажные мелкопузырчатые звучные хрипы; сухих свистов нет.",
+      fet:"Форсированный выдох ограничен плевральной болью справа; экспираторных свистов нет, FET 4 с.",
+      ecg:"ЭКГ 12 отв.: синусовая тахикардия 114/мин, без элевации и депрессии сегмента ST.",
+      ecg_r:"V3R–V4R и V7–V9: без подъёма сегмента ST.",
+      q_chron:"Гипертоническая болезнь 2 ст.; астмы, ХОБЛ, ХСН и сахарного диабета нет.",
+      q_pain:"Колющая боль в правой половине грудной клетки при глубоком вдохе и кашле; давящей загрудинной боли нет.",
+      q_time:"Заболел 4 дня назад с резкого озноба и температуры 39 °C; с утра сегодняшнего дня наросли одышка и резкая слабость.",
+      q_meds:"Принимал только амлодипин 5 мг и парацетамол вчера вечером; антибиотики не начинал, антикоагулянты не пьёт.",
+      q_allergy:"Аллергий нет.",
+      q_gi:"Рвоты и мелены нет, стул обычный; последние 10 часов почти не пил и мало мочился.",
+      skin_abd:"Живот мягкий, безболезненный; отёков голеней нет."
+    },
+    afterAction:{
+      norepi:{ bp:"102/64", hr:"116", msg:"Начато титрование норэпинефрина." },
+      nacl:{ bp:"96/58", msg:"Начата инфузия кристаллоида 0,9 % NaCl 500 мл в/в капельно." }
+    },
+    mustDo:[
+      { id:"spo2", label:"Пульсоксиметрия", fatal:true,
+        why:"Обязательный шаг строки J13–J18 приказа № 535." },
+      { id:"temp", label:"Термометрия", fatal:false,
+        why:"Подтверждает фебрильную лихорадку ≥ 38,5 °C." },
+      { id:"ecg", label:"ЭКГ 12 отведений", fatal:true,
+        why:"Входит в обязательный объём строки J13–J18 «Пневмония» приказа № 535." },
+      { id:"o2", label:"Ингаляция кислорода (SpO₂ ≤ 93 %)", fatal:true,
+        why:"Строка J13–J18: при SpO₂ ≤ 93 % показана ингаляция кислорода." },
+      { id:"reassess", label:"Переоценка витальных после ухудшения (выявить септическую гипотонию 82/48)", fatal:true,
+        why:"На 3-й минуте развивается септический шок (АД 82/48, мраморность, оглушение) — без повторного замера переход к противошоковой терапии пропускается." },
+      { id:"iv", label:"Венозный доступ", fatal:true,
+        why:"Обязателен при интоксикационном синдроме и шоке (строка J13–J18)." },
+      { id:"nacl", label:"Инфузия кристаллоида 500 мл в/в капельно", fatal:true,
+        why:"Строка J13–J18 (интоксикация) и строка инфекционно-токсического шока." },
+      { id:"parac", alt:"ketorol", label:"Жаропонижающее при t ≥ 38,5 °C (парацетамол 500–1000 мг внутрь или кеторолак)", fatal:false,
+        why:"Строка J13–J18 при температуре ≥ 38,5 °C и/или плевральной боли (при гипотонии и сепсисе безопаснее парацетамол, а не НПВС)." }
+    ],
+    strictBefore:[
+      { a:"iv", b:"nacl", label:"Венозный доступ установлен ДО инфузии", fatal:true },
+      { a:"iv", b:"norepi", label:"Венозный доступ установлен ДО норэпинефрина", fatal:true }
+    ],
+    forbidden:[
+      { id:"furo", label:"Фуросемид при односторонней пневмонии и септической гипотонии", fatal:true,
+        why:"Звучные односторонние хрипы с притуплением и t 39,1 °C — это пневмония, а не застойный отёк лёгких. Фуросемид при дегидратации и сепсисе обрушивает АД в необратимый шок." },
+      { id:"nitro", label:"Нитраты при пневмонии и гипотонии", fatal:true,
+        why:"Вазодилататор усугубит септическую вазоплегию." }
+    ],
+    dxOptions:[
+      { id:"pneum_shock", text:"Внебольничная правосторонняя пневмония, ДН, септический шок (J18 / R57)", ok:true },
+      { id:"olzhn", text:"Острая левожелудочковая недостаточность, отёк лёгких (I50.1)", ok:false },
+      { id:"ba", text:"Обострение бронхиальной астмы (J45)", ok:false }
+    ],
+    tacOptions:[
+      { id:"evac", text:"Экстренная медицинская эвакуация в стационар (ОРИТ / инфекционно-терапевтический профиль) на носилках", ok:true },
+      { id:"leave", text:"Назначить антибиотики дома и передать актив в поликлинику", ok:false }
+    ],
+    source:"Приказ ДЗМ № 535 от 18.05.2023, строка J13–J18 «Пневмония (внебольничная, госпитальная)» и строка «Инфекционно-токсический шок».",
+    explain:"Типичная ловушка на линии — принять односторонние мелкопузырчатые хрипы при пневмонии за «воду в лёгких» (ХСН/ОЛЖН) и ввести фуросемид, о котором просит родственница. Различия чёткие: односторонняя локализация, звучные хрипы, «ржавая» мокрота, отсутствие отёков, t 39,1 °C и падение АД до 82/48 с мраморностью — это тяжёлая пневмония с переходом в септический шок, где нужны кислород, инфузия кристаллоидов и при рефрактерной гипотонии норэпинефрин.",
+    diff:"Расхождение РФ ↔ международная практика: при t ≥ 38,5 °C и плевральной боли строка J13–J18 допускает кеторолак 30 мг в/в. В международных рекомендациях (Surviving Sepsis Campaign 2021) при сепсисе и гипоперфузии НПВС избегают из-за нефротоксичности и риска острого почечного повреждения, отдавая предпочтение парацетамолу и ранней инфузии с норэпинефрином."
+  }
+];
+
+/* =====================================================================
+   СОСТОЯНИЕ И ЛОКАЛЬНАЯ СТАТИСТИКА
+===================================================================== */
+const LS_KEY = "smp_liniya_v2";
+let stats = JSON.parse(localStorage.getItem(LS_KEY) || '{"attempts":[]}');
+let cur = null;
+let st = null;
+let curCat = "anam";
+let timerId = null;
+let runMode = "list";
+let pendingDrugAct = null;
+
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+function saveStats(){ localStorage.setItem(LS_KEY, JSON.stringify(stats)); }
+function fmt(sec){ const m=Math.floor(sec/60), s=sec%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
+
+function setNavActive(which){
+  document.getElementById("btnHome").classList.toggle("active", which==="home");
+  document.getElementById("btnMix").classList.toggle("active", which==="mix");
+  document.getElementById("btnStats").classList.toggle("active", which==="stats");
+}
+
+function showView(id){
+  if(id !== "viewRun") stopTimer();
+  ["viewHome","viewRun","viewDebrief","viewStats"].forEach(v=>{
+    document.getElementById(v).classList.toggle("hide", v!==id);
+  });
+}
+
+/* =====================================================================
+   ЭКРАН 1: КАТАЛОГ
+===================================================================== */
+function renderHome(){
+  showView("viewHome");
+  setNavActive("home");
+  const wrap = document.getElementById("cardsWrap");
+  wrap.innerHTML = "";
+  SCENARIOS.forEach(sc=>{
+    const hist = stats.attempts.filter(a=>a.id===sc.id);
+    const last = hist[hist.length-1];
+    const badge = !last ? `<span class="sc-stat new">Не пройден</span>`
+      : last.pass ? `<span class="sc-stat pass">Зачёт (${hist.length})</span>`
+                  : `<span class="sc-stat fail">Незачёт (${hist.length})</span>`;
+    const div = document.createElement("div");
+    div.className = "sc-card";
+    div.innerHTML = `
+      <div class="sc-head"><span class="sc-tag">${sc.code}</span>${badge}</div>
+      <div class="sc-title">${sc.maskTitle}</div>
+      <div class="sc-povod">${sc.povod}</div>
+      <div class="sc-foot">
+        <span>${hist.length ? "Попыток: " + hist.length : "Новый вызов"}</span>
+        <button class="pill acc">Начать вызов</button>
+      </div>`;
+    div.querySelector("button").onclick = ()=>{ runMode="list"; startScenario(sc); };
+    wrap.appendChild(div);
+  });
+}
+
+/* =====================================================================
+   ЭКРАН 2: ХОД ВЫЗОВА
+===================================================================== */
+function checkDegrade(){
+  if(cur && cur.degradeAt && st && !st.degraded && st.t >= cur.degradeAt){
+    st.degraded = true;
+    st.vitals = {...cur.degradeVitals};
+    if(cur.degradeMonWave) st.monWave = cur.degradeMonWave;
+    if(cur.degradeMonDesc) st.monDesc = cur.degradeMonDesc;
+    // Непрерывный монитор/пульсоксиметр обновляют hr/spo2 сами, если подключены;
+    // разовые измерения (АД, ЧДД, ШКГ) сохраняют старые цифры до повторного замера
+    ["bp","rr","gcs"].forEach(k=>{ if(st.measured[k]) st.stale[k] = true; });
+    if(st.revealed.spo2){ st.measured.spo2 = st.vitals.spo2; st.measured.hr = st.vitals.hr; }
+    if(st.revealed.monitor){ st.measured.hr = st.vitals.hr; }
+    const deg = document.getElementById("runDeg");
+    deg.textContent = cur.degradeMsg;
+    deg.classList.remove("hide");
+    st.logs.unshift({ t:st.t, txt:"⚠ " + cur.degradeMsg, cls:"deg" });
+    return true;
+  }
+  return false;
+}
+
+function updateClock(){
+  const clk = document.getElementById("runClock");
+  if(!clk || !st) return;
+  clk.textContent = fmt(st.t);
+  clk.className = "clock" + (st.t > 900 ? " bad" : st.t > 480 ? " warn" : "");
+}
+
+function startScenario(sc){
+  stopTimer();
+  cur = sc;
+  curCat = "anam";
+  pendingDrugAct = null;
+  setNavActive(runMode==="mix" ? "mix" : "");
+  st = {
+    t: 0,
+    done: [],          // [{id, t, ndeps?}]
+    revealed: {},      // непрерывные датчики и флаг «хоть раз измерялось»
+    measured: {},      // последнее ИЗМЕРЕННОЕ значение (не меняется само у разовых приборов!)
+    measuredAt: {},    // время последнего замера каждого показателя
+    stale: {},         // пометка «замер до вмешательства / до изменения»
+    vitals: {...sc.initVitals},
+    monWave: sc.monWave || "sinus",
+    monDesc: sc.monDesc || "Синусовый ритм.",
+    degraded: false,
+    reassessedAfterDeg: false,
+    reassessedAfterAction: {},
+    hintsUsed: 0,
+    findings: [],
+    logs: [{ t:0, txt:"Бригада прибыла на адрес. Панель приборов пуста — выберите первые действия.", cls:"sys" }]
+  };
+  document.getElementById("runLabel").textContent = sc.code;
+  document.getElementById("runPovod").textContent = sc.povod;
+  document.getElementById("runVig").textContent = sc.vignette;
+  const dist = document.getElementById("runDist");
+  dist.textContent = sc.distractor;
+  dist.classList.add("hide");
+  document.getElementById("runDeg").classList.add("hide");
+  document.getElementById("finishPanel").classList.add("hide");
+  document.getElementById("ndepsBox").classList.add("hide");
+
+  showView("viewRun");
+  renderRun();
+
+  timerId = setInterval(()=>{
+    if(!st) return;
+    st.t += 1;
+    updateClock();
+    if(checkDegrade()) renderRun();
+  }, 1000);
+}
+
+function hasDone(id){ return st.done.some(x=>x.id===id); }
+function firstTime(id){ const f = st.done.find(x=>x.id===id); return f ? f.t : null; }
+function lastEntry(id){ const arr = st.done.filter(x=>x.id===id); return arr.length ? arr[arr.length-1] : null; }
+
+function openNdeps(act){
+  pendingDrugAct = act;
+  document.getElementById("ndepsTitle").textContent = "НДЕПС: " + act.label;
+  document.getElementById("ndDose").value = "";
+  document.getElementById("ndUnit").value = "";
+  document.getElementById("ndRoute").value = "";
+  document.getElementById("ndSpeed").value = "";
+  document.getElementById("ndepsBox").classList.remove("hide");
+  document.getElementById("ndDose").focus();
+}
+
+document.getElementById("btnNdepsCancel").onclick = ()=>{
+  pendingDrugAct = null;
+  document.getElementById("ndepsBox").classList.add("hide");
+};
+
+document.getElementById("btnNdepsOk").onclick = ()=>{
+  if(!pendingDrugAct) return;
+  const doseStr = document.getElementById("ndDose").value.trim().replace(",",".");
+  const doseVal = parseFloat(doseStr);
+  const unit = document.getElementById("ndUnit").value;
+  const route = document.getElementById("ndRoute").value;
+  const speed = document.getElementById("ndSpeed").value;
+  if(!doseStr || isNaN(doseVal) || doseVal <= 0 || !unit || !route || !speed){
+    alert("Заполните полностью НДЕПС: дозу (число), единицу, путь и скорость/способ введения.");
+    return;
+  }
+  const act = pendingDrugAct;
+  pendingDrugAct = null;
+  document.getElementById("ndepsBox").classList.add("hide");
+  executeAction(act, { dose: doseVal, doseRaw: doseStr, unit, route, speed });
+};
+
+function doAction(act){
+  if(act.isDrug){ openNdeps(act); return; }
+  if(!act.repeatable && hasDone(act.id)) return;
+  executeAction(act, null);
+}
+
+function executeAction(act, ndeps){
+  st.t += act.t;
+  st.done.push({ id:act.id, t:st.t, ndeps });
+
+  if(ndeps){
+    const spMap = { болюс:"болюсно/струйно", медл_дробно:"медленно/дробно", капельно:"капельно", титр:"титрование/дозатор", в_бедро:"в/м в бедро", разжевать:"разжевать", per_os:"внутрь", небулайзер:"через небулайзер" };
+    st.logs.unshift({ t:st.t, txt:`Введено: ${act.label} — ${ndeps.doseRaw} ${ndeps.unit}, ${ndeps.route}, ${spMap[ndeps.speed]||ndeps.speed}`, cls:"drug" });
+  } else {
+    st.logs.unshift({ t:st.t, txt:act.label });
+  }
+
+  if(st.done.length === 2) document.getElementById("runDist").classList.remove("hide");
+
+  function recordMeasure(keys){
+    keys.forEach(k=>{
+      st.revealed[k] = true;
+      st.measured[k] = st.vitals[k];
+      st.measuredAt[k] = st.t;
+      st.stale[k] = false;
+    });
+  }
+
+  // Приборы (разовые измерения фиксируют значение на момент замера)
+  if(act.id==="bp1" || act.id==="bp2") recordMeasure(["bp"]);
+  if(act.id==="spo2") recordMeasure(["spo2","hr"]);
+  if(act.id==="monitor"){ st.revealed.monitor = true; recordMeasure(["hr"]); }
+  if(act.id==="rr") recordMeasure(["rr"]);
+  if(act.id==="gluc") recordMeasure(["gluc"]);
+  if(act.id==="temp") recordMeasure(["temp"]);
+  if(act.id==="neuro" || act.id==="abc") recordMeasure(["gcs"]);
+
+  // Эффект кислорода на сатурацию (виден сразу, если пульсоксиметр уже на пальце)
+  if(act.id==="o2" && cur.o2Effect){
+    st.vitals.spo2 = cur.o2Effect.spo2;
+    if(st.revealed.spo2){ st.measured.spo2 = st.vitals.spo2; st.measuredAt.spo2 = st.t; st.stale.spo2 = false; }
+    st.logs.unshift({ t:st.t, txt:cur.o2Effect.msg, cls:"sys" });
+  }
+
+  // Переоценка
+  if(st.degraded && (act.id==="reassess" || act.id==="bp1" || act.id==="bp2")){
+    st.reassessedAfterDeg = true;
+  }
+  if(act.id==="reassess"){
+    if(st.degraded){
+      recordMeasure(["bp","hr","spo2","rr","gcs"]);
+      addFinding("Переоценка", `АД ${st.measured.bp}, ЧСС ${st.measured.hr}, SpO₂ ${st.measured.spo2}, ЧДД ${st.measured.rr}, ШКГ ${st.measured.gcs}.`, false);
+    } else {
+      Object.keys(cur.afterAction||{}).forEach(k=>{ if(hasDone(k)) st.reassessedAfterAction[k] = true; });
+      const keys = ["bp","hr","spo2","rr","gluc","gcs"].filter(k=>st.revealed[k]);
+      recordMeasure(keys);
+      const snap = [];
+      if(st.revealed.bp) snap.push("АД "+st.measured.bp);
+      if(st.revealed.hr) snap.push("ЧСС "+st.measured.hr);
+      if(st.revealed.spo2) snap.push("SpO₂ "+st.measured.spo2);
+      if(st.revealed.gluc) snap.push("Глюкоза "+st.measured.gluc+" ммоль/л");
+      if(st.revealed.gcs) snap.push("ШКГ "+st.measured.gcs);
+      addFinding("Повторная оценка", snap.length ? snap.join(" · ") : "Базовые витальные ещё не открыты — запросите приборы.", false);
+    }
+  }
+  if(act.id==="gluc" && hasDone("dex40")){
+    st.reassessedAfterAction.dex40 = true;
+    addFinding("Повторная глюкометрия", `Глюкоза крови: ${st.measured.gluc} ммоль/л.`, false);
+  }
+  if(act.id==="neuro" && hasDone("dex40")){
+    st.reassessedAfterAction.dex40 = true;
+    addFinding("Повторный невростатус", `ШКГ ${st.measured.gcs}, речь чистая, пареза в левой руке нет.`, false);
+  }
+  const defaultFindings = {
+    abc:      ()=>`Дыхательные пути проходимы, сознание: ШКГ ${st.measured.gcs || st.vitals.gcs}.`,
+    bp1:      ()=>`АД ${st.measured.bp} мм рт. ст.`,
+    bp2:      ()=>`АД на обеих руках симметрично (${st.measured.bp} мм рт. ст.).`,
+    spo2:     ()=>`SpO₂ ${st.measured.spo2}, ЧСС ${st.measured.hr}/мин.`,
+    rr:       ()=>`ЧДД ${st.measured.rr}/мин, дыхание проводится с обеих сторон, патологических хрипов нет.`,
+    fet:      ()=>`Форсированный выдох: свистящих хрипов нет, FET 3,5–4 с (признаков скрытой обструкции нет).`,
+    gluc:     ()=>`Глюкоза крови: ${st.measured.gluc} ммоль/л.`,
+    temp:     ()=>`Температура тела: ${st.measured.temp} °C.`,
+    ecg:      ()=>`ЭКГ 12 отв.: ритм по монитору — ${st.monDesc} Острых ишемических изменений ST-T нет.`,
+    ecg_r:    ()=>`V3R–V4R и V7–V9: без элевации сегмента ST.`,
+    neuro:    ()=>`ШКГ ${st.measured.gcs}, очаговой симптоматики нет, зрачки D=S.`,
+    skin_abd: ()=>`Живот мягкий, безболезненный, перитонеальных симптомов нет.`,
+    rectal:   ()=>`На перчатке кал обычной окраски, примеси крови и мелены нет.`,
+    q_chron:  ()=>`Значимых хронических заболеваний (астма, ХОБЛ, СД) не отмечает.`,
+    q_pain:   ()=>`Острой боли в груди и животе не предъявляет (без особенностей).`,
+    q_time:   ()=>`Точное время начала симптомов соответствует вводной вызова.`,
+    q_meds:   ()=>`Постоянные препараты и антикоагулянты не принимает (без особенностей).`,
+    q_allergy:()=>`Аллергологический анамнез не отягощён.`,
+    q_gi:     ()=>`Тошноты/рвоты с кровью и чёрного стула не отмечает, НПВС не принимает.`,
+    vagal:    ()=>`Вагусные приёмы выполнены: ритм и ЧСС на мониторе не изменились.`,
+    cks:      ()=>`Дистанционная консультация ЦКС / кардиопульта проведена; данные вызова и ЭКГ переданы, тактика согласована.`
+  };
+
+  if(act.id==="bp1" && (st.degraded || Object.keys(cur.afterAction||{}).some(k=>hasDone(k)))){
+    addFinding("Повторное измерение АД", `АД ${st.measured.bp} мм рт. ст.`, false);
+  } else if(act.id==="ecg" && hasDone("eit_sync") && cur.id==="sc03_eit_fp"){
+    addFinding("Контрольная ЭКГ 12 отв.", "Синусовый ритм, ЧСС 84/мин, QRS 0,09 с, сегмент ST на изолинии.", false);
+  } else if(act.id==="ecg" && cur.id==="sc07_svt_atp" && (hasDone("atp") || hasDone("verap"))){
+    addFinding("Контрольная ЭКГ 12 отв.", "Синусовый ритм 78/мин, интервал PQ 0,15 с, QRS 0,08 с, дельта-волны (WPW) нет.", false);
+  } else if(act.id==="ecg" && (cur.id==="sc06_gi_degrade" || cur.id==="sc09_pneum_sepsis") && st.degraded){
+    addFinding("Повторная ЭКГ 12 отв.", "Синусовая тахикардия 128/мин, сегмент ST на изолинии, острых ишемических изменений нет.", false);
+  } else if(!(act.id==="gluc" && hasDone("dex40")) && !(act.id==="neuro" && hasDone("dex40"))){
+    if(cur.findings && cur.findings[act.id]){
+      addFinding(act.label, cur.findings[act.id], false);
+    } else if(defaultFindings[act.id]){
+      addFinding(act.label, defaultFindings[act.id](), false);
+    }
+  }
+
+  // Эффект препарата/ЭИТ на истинную физиологию пациента:
+  // непрерывные датчики (монитор ЧСС и пульсоксиметр SpO₂) обновляются сразу,
+  // а разовые приборы (глюкометр, тонометр, ШКГ) ПОКАЗЫВАЮТ СТАРОЕ ЧИСЛО до повторного замера!
+  if(cur.afterAction && cur.afterAction[act.id]){
+    const ef = cur.afterAction[act.id];
+    ["bp","hr","spo2","rr","gluc","gcs"].forEach(k=>{
+      if(ef[k]){
+        st.vitals[k] = ef[k];
+        const continuous = (k==="spo2" && st.revealed.spo2) || (k==="hr" && (st.revealed.monitor || st.revealed.spo2));
+        if(continuous){
+          st.measured[k] = ef[k];
+          st.measuredAt[k] = st.t;
+          st.stale[k] = false;
+        } else if(st.revealed[k]){
+          st.stale[k] = true;
+        }
+      }
+    });
+    if(ef.monWave) st.monWave = ef.monWave;
+    if(ef.monDesc) st.monDesc = ef.monDesc;
+    st.logs.unshift({ t:st.t, txt:ef.msg, cls:"sys" });
+  }
+
+  checkDegrade();
+  renderRun();
+}
+
+function addFinding(title, text, isHint){
+  if(st.findings.some(x=>x.title===title && x.text===text)) return;
+  st.findings.unshift({ title, text, isHint });
+}
+
+/* Платная подсказка (+120 сек) */
+document.getElementById("btnHint").onclick = ()=>{
+  if(!cur || !st) return;
+  const list = cur.hints || [];
+  if(st.hintsUsed >= list.length){
+    alert("Дополнительных подсказок для этого вызова больше нет.");
+    return;
+  }
+  const h = list[st.hintsUsed];
+  st.hintsUsed += 1;
+  st.t += 120;
+  addFinding(`Подсказка ${st.hintsUsed} (штраф +2 мин)`, h, true);
+  st.logs.unshift({ t:st.t, txt:`Открыта подсказка ${st.hintsUsed} (штраф +02:00)`, cls:"sys" });
+  checkDegrade();
+  renderRun();
+};
+
+function renderRun(){
+  updateClock();
+
+  const hBtn = document.getElementById("btnHint");
+  const rem = (cur.hints||[]).length - st.hintsUsed;
+  hBtn.disabled = rem <= 0;
+  hBtn.textContent = rem > 0 ? `Подсказка (+2 мин · ост. ${rem})` : "Подсказки исчерпаны";
+
+  const tiles = [
+    { k:"bp",   l:"АД, мм рт. ст." },
+    { k:"hr",   l:"ЧСС, /мин" },
+    { k:"spo2", l:"SpO₂" },
+    { k:"rr",   l:"ЧДД, /мин" },
+    { k:"gluc", l:"Глюкоза, ммоль/л" },
+    { k:"temp", l:"Температура, °C" },
+    { k:"gcs",  l:"Сознание (ШКГ)" },
+    { k:"iv",   l:"Доступ / О₂" }
+  ];
+  document.getElementById("monGrid").innerHTML = tiles.map(tl=>{
+    if(tl.k==="iv"){
+      const ivs = (hasDone("iv")?"В/в доступ ✓":"нет доступа") + " · " + (hasDone("o2")?"O₂ ✓":"без O₂");
+      return `<div class="tile ${hasDone("iv")||hasDone("o2")?"":"dark"}"><div class="tl">${tl.l}</div><div class="tv" style="font-size:13px">${ivs}</div><div class="ts">поддержка</div></div>`;
+    }
+    const on = !!st.revealed[tl.k];
+    const val = on ? (st.measured[tl.k] ?? st.vitals[tl.k]) : "—";
+    let cls = "";
+    if(on){
+      if(tl.k==="gluc" && parseFloat(val.replace(",",".")) < 3.9) cls = "bad";
+      if(tl.k==="spo2" && parseInt(val) <= 90) cls = "bad";
+      if(tl.k==="bp" && parseInt(val) < 90) cls = "bad";
+      if(tl.k==="hr" && (parseInt(val) > 120 || parseInt(val) < 50)) cls = "warn";
+    }
+    const sub = !on ? "не запрошено"
+      : st.stale[tl.k] ? `замер в ${fmt(st.measuredAt[tl.k])} (не перемерялось)`
+      : `замер в ${fmt(st.measuredAt[tl.k] || 0)}`;
+    return `<div class="tile ${on?"":"dark"}"><div class="tl">${tl.l}</div><div class="tv ${cls}">${val}</div><div class="ts">${sub}</div></div>`;
+  }).join("");
+
+  // Живая полоса ЭКГ-монитора, если монитор подключён
+  const strip = document.getElementById("ecgStrip");
+  if(st.revealed.monitor){
+    strip.classList.remove("hide");
+    document.getElementById("monHr").textContent = "ЧСС " + st.vitals.hr + " /мин";
+    document.getElementById("monSvg").innerHTML = drawEcgSvg(st.monWave);
+    document.getElementById("monNote").textContent = st.monDesc;
+  } else {
+    strip.classList.add("hide");
+  }
+
+  document.getElementById("findList").innerHTML = st.findings.map(f=>
+    `<div class="find ${f.isHint?"hint":""}"><b>${f.title}:</b> ${f.text}</div>`
+  ).join("");
+
+  // Вкладки
+  const tabsEl = document.getElementById("actTabs");
+  tabsEl.innerHTML = "";
+  CATS.forEach(c=>{
+    const tb = document.createElement("button");
+    tb.className = "tab" + (c.id===curCat ? " on" : "");
+    tb.textContent = c.label;
+    tb.onclick = ()=>{ curCat = c.id; document.getElementById("ndepsBox").classList.add("hide"); renderRun(); };
+    tabsEl.appendChild(tb);
+  });
+
+  // Кнопки
+  const grid = document.getElementById("actGrid");
+  grid.innerHTML = "";
+  ACTIONS.filter(a=>a.cat===curCat).forEach(act=>{
+    const d = hasDone(act.id);
+    const btn = document.createElement("button");
+    const allowRepeat = act.repeatable || act.isDrug;
+    btn.className = "act" + (d ? " done" : "") + (act.id==="reassess" && st.degraded && !st.reassessedAfterDeg ? " recheck" : "");
+    btn.disabled = d && !allowRepeat;
+    btn.innerHTML = `<span>${d ? "✓ " : ""}${act.label}</span><span class="tm">+${act.t} с</span>`;
+    btn.onclick = ()=>doAction(act);
+    grid.appendChild(btn);
+  });
+
+  document.getElementById("logList").innerHTML = st.logs.map(l=>
+    `<div class="log-row ${l.cls||""}"><span class="log-t">${fmt(l.t)}</span><span>${l.txt}</span></div>`
+  ).join("");
+}
+
+/* =====================================================================
+   ПРОВЕРКА НДЕПС И ЗАКРЫТИЕ ВЫЗОВА (без двойного счёта ошибок!)
+===================================================================== */
+function checkNdeps(id, ndeps){
+  const rule = NDEPS_RULES[id];
+  if(!rule || !ndeps) return { ok:true };
+  const errs = [];
+  const doseMatch = rule.doses.some(d => d.u === ndeps.unit && ndeps.dose >= d.min && ndeps.dose <= d.max);
+  if(!doseMatch) errs.push(`доза/единица: введено ${ndeps.doseRaw} ${ndeps.unit}`);
+  if(!rule.routes.includes(ndeps.route)) errs.push(`путь: введено «${ndeps.route}»`);
+  if(!rule.speeds.includes(ndeps.speed)) errs.push(`скорость/способ`);
+  return { ok: errs.length === 0, errs, ref: rule.ref };
+}
+
+document.getElementById("btnToFinish").onclick = ()=>{
+  document.getElementById("ndepsBox").classList.add("hide");
+  const fp = document.getElementById("finishPanel");
+  fp.classList.remove("hide");
+  document.getElementById("dxOpts").innerHTML = cur.dxOptions.map(o=>
+    `<label class="opt"><input type="radio" name="dx" value="${o.id}"><span>${o.text}</span></label>`
+  ).join("");
+  document.getElementById("tacOpts").innerHTML = cur.tacOptions.map(o=>
+    `<label class="opt"><input type="radio" name="tac" value="${o.id}"><span>${o.text}</span></label>`
+  ).join("");
+};
+document.getElementById("btnCancelFin").onclick = ()=>{ document.getElementById("finishPanel").classList.add("hide"); };
+document.getElementById("btnSubmitFin").onclick = ()=>{
+  const dxEl = document.querySelector('input[name="dx"]:checked');
+  const tacEl = document.querySelector('input[name="tac"]:checked');
+  if(!dxEl || !tacEl){ alert("Выберите рабочий диагноз и тактику эвакуации."); return; }
+  evaluate(dxEl.value, tacEl.value);
+};
+
+function evaluate(dxId, tacId){
+  const items = [];
+  const critErrors = [];
+
+  // 1. Обязательные шаги + проверка НДЕПС у введённых препаратов
+  cur.mustDo.forEach(m=>{
+    const ids = [m.id].concat(Array.isArray(m.alt) ? m.alt : (m.alt ? [m.alt] : []));
+    const matchedId = ids.find(id => hasDone(id));
+    let ok = !!matchedId;
+    let tDone = matchedId ? firstTime(matchedId) : null;
+
+    if(m.id==="reassess" && cur.degradeAt){
+      if(!st.degraded){
+        ok = false;
+        items.push({ cls:"bad", title:"Вызов закрыт до оценки динамики: "+m.label,
+          note:"Слишком раннее закрытие без наблюдения: на 3-й минуте состояние резко ухудшается." });
+        if(m.fatal) critErrors.push(m.label);
+        return;
+      }
+      ok = st.reassessedAfterDeg;
+    }
+    if(m.id==="reassess" && cur.id==="sc04_hypo_stroke"){
+      ok = !!st.reassessedAfterAction.dex40;
+    }
+
+    if(!ok){
+      items.push({ cls:m.fatal?"bad":"warn", title:(m.fatal?"Критический пропуск: ":"Пропуск: ")+m.label, note:m.why });
+      if(m.fatal) critErrors.push("Пропуск: "+m.label);
+    } else {
+      // Проверка окна времени
+      if(m.deadline && tDone > m.deadline){
+        items.push({ cls:m.fatal?"bad":"warn", title:`Опоздание (${fmt(tDone)} > ${fmt(m.deadline)}): ${m.label}`, note:m.why });
+        if(m.fatal) critErrors.push("Опоздание: "+m.label);
+      } else {
+        items.push({ cls:"ok", title:"Выполнено: "+m.label + (tDone!==null?` (${fmt(tDone)})`:""), note:m.why });
+      }
+      // Проверка НДЕПС, если это препарат
+      const entry = lastEntry(matchedId);
+      if(entry && entry.ndeps){
+        const custom = cur.customDrugCheck ? cur.customDrugCheck({ id:matchedId, ...entry.ndeps }) : null;
+        if(custom){
+          items.push({ cls:"bad", title:custom.title, note:custom.note });
+          if(custom.fatal) critErrors.push(custom.title);
+        } else {
+          const nd = checkNdeps(matchedId, entry.ndeps);
+          if(!nd.ok){
+            items.push({ cls:"bad", title:`Ошибка НДЕПС (${ACTIONS.find(a=>a.id===matchedId).label})`,
+              note:`Неверно: ${nd.errs.join("; ")}. По приказу: ${nd.ref}.` });
+            critErrors.push("Ошибка НДЕПС: " + ACTIONS.find(a=>a.id===matchedId).label);
+          } else {
+            items.push({ cls:"ok", title:`НДЕПС верно (${ACTIONS.find(a=>a.id===matchedId).label})`,
+              note:`${entry.ndeps.doseRaw} ${entry.ndeps.unit}, ${entry.ndeps.route}` });
+          }
+        }
+      }
+    }
+  });
+
+  // 2. Порядок «А до Б» — проверяем ТОЛЬКО если оба шага реально выполнены (не дублируем пропуск!)
+  (cur.strictBefore||[]).forEach(sb=>{
+    if(sb.a==="dex40" && sb.b==="reassess"){
+      // если декстроза введена, а переоценка была только ДО неё — ловим порядок
+      if(hasDone("dex40") && hasDone("reassess") && !st.reassessedAfterAction.dex40){
+        items.push({ cls:sb.fatal?"bad":"warn", title:"Нарушен порядок: "+sb.label,
+          note:"Переоценка выполнена до введения декстрозы, а не после." });
+        if(sb.fatal) critErrors.push("Порядок: "+sb.label);
+      }
+      return;
+    }
+    const aIds = [sb.a].concat(sb.altA || []);
+    const aDone = aIds.find(id=>hasDone(id));
+    const ta = aDone ? firstTime(aDone) : null;
+    const tb = firstTime(sb.b);
+    // Не дублируем ошибку, если шаг A вообще не выполнялся (он уже засчитан в п. 1 как пропуск)
+    if(tb !== null && ta !== null){
+      if(ta > tb){
+        items.push({ cls:sb.fatal?"bad":"warn", title:"Нарушен порядок: "+sb.label,
+          note:`Сначала выполнено второе действие (${fmt(tb)}), а предшествующее — позже (${fmt(ta)}).` });
+        if(sb.fatal) critErrors.push("Порядок: "+sb.label);
+      } else {
+        items.push({ cls:"ok", title:"Порядок соблюдён: "+sb.label, note:`${fmt(ta)} → ${fmt(tb)}` });
+      }
+    }
+  });
+
+  // 3. Запрещённые действия и лишние препараты с ошибкой НДЕПС
+  (cur.forbidden||[]).forEach(fb=>{
+    if(hasDone(fb.id)){
+      items.push({ cls:"bad", title:"Запрещённое действие: "+fb.label, note:fb.why });
+      if(fb.fatal) critErrors.push("Запрещено: "+fb.label);
+    }
+  });
+
+  // Проверка НДЕПС для дополнительно введённых (необязательных) препаратов
+  st.done.filter(x=>x.ndeps).forEach(entry=>{
+    const inMust = cur.mustDo.some(m=>m.id===entry.id || (Array.isArray(m.alt)?m.alt.includes(entry.id):m.alt===entry.id));
+    const inForb = (cur.forbidden||[]).some(f=>f.id===entry.id);
+    if(!inMust && !inForb){
+      const nd = checkNdeps(entry.id, entry.ndeps);
+      if(!nd.ok){
+        const nm = ACTIONS.find(a=>a.id===entry.id).label;
+        items.push({ cls:"warn", title:`Неточный НДЕПС дополнительного препарата (${nm})`,
+          note:`Неверно: ${nd.errs.join("; ")}. По приказу: ${nd.ref}.` });
+      }
+    }
+  });
+
+  // 4. Диагноз и тактика
+  const dxObj = cur.dxOptions.find(o=>o.id===dxId);
+  const tacObj = cur.tacOptions.find(o=>o.id===tacId);
+  const dxOk = cur.dxOptions.find(o=>o.ok);
+  const tacOk = cur.tacOptions.find(o=>o.ok);
+  if(!dxObj.ok) critErrors.push("Неверный диагноз");
+  if(!tacObj.ok) critErrors.push("Неверная тактика");
+
+  const pass = critErrors.length === 0;
+  stats.attempts.push({ id:cur.id, title:cur.maskTitle, ts:Date.now(), pass, t:st.t, hints:st.hintsUsed, fails:critErrors });
+  saveStats();
+
+  document.getElementById("debVerdict").innerHTML = `
+    <div class="verdict ${pass?"pass":"fail"}">
+      <div>
+        <h2>${pass ? "ЗАЧЁТ · критических ошибок нет" : "НЕЗАЧЁТ · допущены критические ошибки"}</h2>
+        <div style="font-size:13px;color:var(--mut);margin-top:3px">
+          ${cur.code}: ${dxOk.text} · Итоговое время: ${fmt(st.t)}${st.hintsUsed?` (в т. ч. штраф за подсказки: +${st.hintsUsed*2} мин)`:""} · Действий: ${st.done.length}
+        </div>
+      </div>
+      <div style="font-size:13px;font-weight:700">${pass ? "0 критических ошибок" : "Критических ошибок: "+critErrors.length}</div>
+    </div>`;
+
+  document.getElementById("debGate").innerHTML = items.map(g=>
+    `<div class="chk ${g.cls}"><div><b>${g.title}</b><span>${g.note}</span></div></div>`
+  ).join("");
+
+  document.getElementById("debMeta").innerHTML = `
+    <div class="chk ${dxObj.ok?"ok":"bad"}"><div><b>Диагноз: ${dxObj.ok?"верно":"ошибка"}</b><span>Ваш выбор: ${dxObj.text}${dxObj.ok?"":"<br>Верно: "+dxOk.text}</span></div></div>
+    <div class="chk ${tacObj.ok?"ok":"bad"}"><div><b>Тактика: ${tacObj.ok?"верно":"ошибка"}</b><span>Ваш выбор: ${tacObj.text}${tacObj.ok?"":"<br>Верно: "+tacOk.text}</span></div></div>
+    <div class="chk ${st.hintsUsed?"warn":"ok"}"><div><b>Подсказки: ${st.hintsUsed}</b><span>${st.hintsUsed ? "Штрафное время: +"+(st.hintsUsed*2)+" мин" : "Пройдено без подсказок"}</span></div></div>
+    <div class="chk ok"><div><b>Время на адресе: ${fmt(st.t)}</b><span>Выполнено действий: ${st.done.length}</span></div></div>`;
+
+  document.getElementById("debExplain").innerHTML = `
+    <p style="margin:0 0 8px">${cur.explain}</p>
+    <div class="diff-box"><b>${cur.diff}</b></div>
+    <div class="src-line"><b>Источник:</b> ${cur.source}</div>`;
+
+  showView("viewDebrief");
+}
+
+/* =====================================================================
+   СТАТИСТИКА И НАВИГАЦИЯ
+===================================================================== */
+function renderStats(){
+  showView("viewStats");
+  setNavActive("stats");
+  const at = stats.attempts;
+  const passed = at.filter(a=>a.pass).length;
+  const uniqDone = new Set(at.filter(a=>a.pass).map(a=>a.id)).size;
+  document.getElementById("statSummary").innerHTML = `
+    <div class="st-box"><div class="n">${at.length}</div><div class="l">Всего попыток</div></div>
+    <div class="st-box"><div class="n" style="color:#56d364">${passed}</div><div class="l">Зачётов (0 критических ошибок)</div></div>
+    <div class="st-box"><div class="n">${uniqDone} / ${SCENARIOS.length}</div><div class="l">Закрыто сценариев</div></div>`;
+
+  const counts = {};
+  at.forEach(a=>(a.fails||[]).forEach(f=>{ counts[f]=(counts[f]||0)+1; }));
+  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  document.getElementById("statErrors").innerHTML = sorted.length
+    ? sorted.map(([k,v])=>`<div class="chk bad"><div><b>${k}</b><span>повторений: ${v}</span></div></div>`).join("")
+    : "Пока нет зафиксированных критических ошибок.";
+}
+
+function startMix(){
+  runMode = "mix";
+  const prio = SCENARIOS.filter(sc=>{
+    const h = stats.attempts.filter(a=>a.id===sc.id);
+    return (!h.length || !h[h.length-1].pass) && (!cur || sc.id !== cur.id);
+  });
+  const pool = prio.length ? prio : SCENARIOS.filter(sc=>!cur || sc.id !== cur.id);
+  const next = pool[Math.floor(Math.random()*pool.length)] || SCENARIOS[0];
+  startScenario(next);
+}
+
+document.getElementById("btnHome").onclick = renderHome;
+document.getElementById("btnBackHome").onclick = renderHome;
+document.getElementById("btnMix").onclick = startMix;
+document.getElementById("btnNextMix").onclick = startMix;
+document.getElementById("btnRetry").onclick = ()=>startScenario(cur);
+document.getElementById("btnStats").onclick = renderStats;
+document.getElementById("btnResetStats").onclick = ()=>{
+  if(confirm("Сбросить локальную статистику прохождений?")){
+    stats = { attempts:[] }; saveStats(); renderStats();
+  }
+};
+
+renderHome();
+</script>
+</body>
+</html>

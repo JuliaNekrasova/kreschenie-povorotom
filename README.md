@@ -6,13 +6,13 @@
      не обновления версий. При добавлении новой записи последняя
      удаляется: список всегда семь пунктов. -->
 <p class="novoe"><span class="metka">Новое:</span>
+<a href="https://julianekrasova.github.io/kreschenie-povorotom/uchebnye/liniya_trenazher/liniya_trenazher.html">Тренажёр алгоритмов СМП «ЛИНИЯ»</a> — учебные материалы <span class="data">05.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/astma_pod_maskoy_pnevmonii/astma_pod_maskoy_pnevmonii.pdf">Скрытая бронхиальная обструкция у лихорадящего пациента</a> — клинические разборы <span class="data">01.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/chrezvertelnyy_perelom/chrezvertelnyy_perelom.pdf">Чрезвертельный перелом</a> — клинические разборы <span class="data">25.11.2026</span><span class="razdelitel">·</span>
 <a href="razbory/zhizneugrozhayushchaya_astma/zhizneugrozhayushchaya_astma.pdf">Жизнеугрожающая астма</a> — клинические разборы <span class="data">23.11.2026</span><span class="razdelitel">·</span>
 <a href="https://julianekrasova.github.io/kreschenie-povorotom/chtenie/lit_02_idiot/lit_02_idiot.html">Литературная виньетка 2: «Идиот» Ф.М. Достоевского</a> — журнальный клуб <span class="data">20.11.2026</span><span class="razdelitel">·</span>
 <a href="https://julianekrasova.github.io/kreschenie-povorotom/chtenie/lit_01_tsitadel/lit_01_tsitadel.html">Литературная виньетка 1: «Цитадель» А. Кронина</a> — журнальный клуб <span class="data">20.11.2026</span><span class="razdelitel">·</span>
-<a href="uchebnye/predel_prochnosti_plan/predel_prochnosti_plan.pdf">План курса «Предел прочности»</a> — учебные материалы <span class="data">14.11.2026</span><span class="razdelitel">·</span>
-<a href="https://julianekrasova.github.io/kreschenie-povorotom/uchebnye/predel_prochnosti_03_ostraya_serdechnaya_nedostatochnost/predel_prochnosti_03_ostraya_serdechnaya_nedostatochnost.html">Предел прочности, лекция 3: острая сердечная недостаточность и отёк лёгких</a> — учебные материалы <span class="data">07.11.2026</span>
+<a href="uchebnye/predel_prochnosti_plan/predel_prochnosti_plan.pdf">План курса «Предел прочности»</a> — учебные материалы <span class="data">14.11.2026</span>
 </p>
 
 <div class="razdely">
@@ -48,8 +48,8 @@
 </div>
 <div class="razdel">
 <h3><a href="#uchebnye-materialy">Учебные и справочные материалы</a></h3>
-<span class="kolvo">9 материалов</span>
-<p>Конспекты занятий и лекций, курс «Предел прочности», тесты, таблицы доз по массе, энергий и разведений</p>
+<span class="kolvo">10 материалов</span>
+<p>Интерактивный тренажёр алгоритмов «ЛИНИЯ», курс «Предел прочности», конспекты занятий и лекций, тесты, таблицы доз по массе, энергий и разведений</p>
 </div>
 <div class="razdel">
 <h3><a href="#manipulyacii">Манипуляции</a></h3>
@@ -158,6 +158,18 @@
 <a id="uchebnye-materialy"></a>
 <a id="spravochniki"></a>
 ## Учебные и справочные материалы
+
+<a id="liniya"></a>
+### Тренажёр алгоритмов СМП «ЛИНИЯ»
+
+Автономный браузерный тренажёр клинических решений и алгоритмов на догоспитальном этапе, работающий в одном HTML-файле без сети. Сценарии открываются с пустой панелью приборов: показатели, анамнез и ЭКГ появляются только по запросу, время вызова отсчитывается в реальном времени с учётом длительности манипуляций, а состояние части пациентов изменяется по ходу осмотра. Препараты вводятся с ручной проверкой НДЕПС (доза, единица, путь, скорость); в разборе оцениваются критические шаги, жёсткий порядок действий, запрещённые вмешательства и соответствие строкам приказа ДЗМ № 535 в сопоставлении с международными руководствами. Библиотека тренажёра постоянно пополняется новыми клиническими сценариями.
+
+<table width="100%">
+<thead><tr><th width="28%"><img src="assets/spacer.png" width="280" height="1" alt="">Материал</th><th width="44%"><img src="assets/spacer.png" width="440" height="1" alt="">О чём</th><th width="12%"><img src="assets/spacer.png" width="120" height="1" alt="">Версия</th><th width="16%"><img src="assets/spacer.png" width="160" height="1" alt="">Файл</th></tr></thead>
+<tbody>
+<tr><td><strong>ЛИНИЯ — тренажёр алгоритмов СМП</strong></td><td>Интерактивные клинические сценарии с пустой панелью приборов, ручным вводом НДЕПС, живым ЭКГ-монитором, динамикой состояния и разбором по приказу ДЗМ № 535. 9 сценариев (ОИМ правого желудочка, расслоение аорты, ЭИТ при ФП, гипогликемия под маской ОНМК, анафилактический шок, ЖКК, НЖТ с АТФ, тяжёлая астма, пневмония с сепсисом); база постоянно пополняется новыми сценариями</td><td>1.0 · 05.12.2026</td><td><a href="https://julianekrasova.github.io/kreschenie-povorotom/uchebnye/liniya_trenazher/liniya_trenazher.html">открыть онлайн</a> · <a href="uchebnye/liniya_trenazher/liniya_trenazher.html" download="liniya_trenazher.html">скачать, 153 КБ</a></td></tr>
+</tbody>
+</table>
 
 <a id="predel-prochnosti"></a>
 ### Курс «Предел прочности»
