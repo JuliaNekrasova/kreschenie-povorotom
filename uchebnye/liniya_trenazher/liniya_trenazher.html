@@ -164,7 +164,7 @@ button{cursor:pointer}
   <div id="viewHome">
     <div class="intro">
       <b>Как работает тренажёр:</b> вызов открывается с пустой панелью приборов — показателей нет, пока вы их не запросили, а время вызова идёт в реальном времени и дополнительно прирастает на длительность каждой манипуляции.
-      Диагноз заранее неизвестен и в находках не подсказывается: решение принимается по данным анамнеза, осмотра и приборов. Препараты вводятся с ручным указанием <b>НДЕПС</b> (доза, единица, путь, скорость/способ).
+      Диагноз заранее неизвестен и в находках не подсказывается: решение принимается по данным анамнеза, осмотра и приборов. Препараты вводятся с ручным указанием <b>дозировки препарата</b> (доза, единица, путь, скорость/способ).
       Пропуск критического шага, неверная доза или путь введения, нарушенный порядок или запрещённый препарат ведут к незачёту. Запрос подсказки стоит <b>+120 секунд</b> штрафного времени и фиксируется в разборе.
     </div>
     <div class="cards" id="cardsWrap"></div>
@@ -212,7 +212,7 @@ button{cursor:pointer}
 
           <!-- Встроенная форма ручного ввода НДЕПС -->
           <div class="ndeps hide" id="ndepsBox">
-            <div class="ndeps-h"><b id="ndepsTitle">Назначение препарата (НДЕПС)</b><span style="font-size:11px;color:var(--mut)">Введите дозу, единицу, путь и скорость</span></div>
+            <div class="ndeps-h"><b id="ndepsTitle">Дозировка препарата</b><span style="font-size:11px;color:var(--mut)">Введите дозу, единицу, путь и скорость</span></div>
             <div class="ndeps-grid">
               <div>
                 <label for="ndDose">Доза (число)</label>
@@ -286,7 +286,7 @@ button{cursor:pointer}
     <div id="debVerdict"></div>
     <div class="deb-grid">
       <div class="box">
-        <h3>1. Критические требования, порядок, НДЕПС и запреты</h3>
+        <h3>1. Критические требования, порядок, дозировка препаратов и запреты</h3>
         <div id="debGate"></div>
       </div>
       <div class="box">
@@ -329,7 +329,7 @@ const CATS = [
   { id:"anam", label:"Анамнез" },
   { id:"diag", label:"Осмотр и приборы" },
   { id:"sup",  label:"Доступ и О₂" },
-  { id:"drug", label:"Препараты (НДЕПС)" },
+  { id:"drug", label:"Препараты" },
   { id:"proc", label:"ЭИТ / связь" },
 ];
 
@@ -1327,7 +1327,7 @@ function lastEntry(id){ const arr = st.done.filter(x=>x.id===id); return arr.len
 
 function openNdeps(act){
   pendingDrugAct = act;
-  document.getElementById("ndepsTitle").textContent = "НДЕПС: " + act.label;
+  document.getElementById("ndepsTitle").textContent = "Дозировка препарата: " + act.label;
   document.getElementById("ndDose").value = "";
   document.getElementById("ndUnit").value = "";
   document.getElementById("ndRoute").value = "";
@@ -1349,7 +1349,7 @@ document.getElementById("btnNdepsOk").onclick = ()=>{
   const route = document.getElementById("ndRoute").value;
   const speed = document.getElementById("ndSpeed").value;
   if(!doseStr || isNaN(doseVal) || doseVal <= 0 || !unit || !route || !speed){
-    alert("Заполните полностью НДЕПС: дозу (число), единицу, путь и скорость/способ введения.");
+    alert("Заполните полностью параметры введения препарата: дозу (число), единицу, путь и скорость/способ введения.");
     return;
   }
   const act = pendingDrugAct;
@@ -1682,11 +1682,11 @@ function evaluate(dxId, tacId){
         } else {
           const nd = checkNdeps(matchedId, entry.ndeps);
           if(!nd.ok){
-            items.push({ cls:"bad", title:`Ошибка НДЕПС (${ACTIONS.find(a=>a.id===matchedId).label})`,
+            items.push({ cls:"bad", title:`Ошибка дозировки препарата (${ACTIONS.find(a=>a.id===matchedId).label})`,
               note:`Неверно: ${nd.errs.join("; ")}. По приказу: ${nd.ref}.` });
-            critErrors.push("Ошибка НДЕПС: " + ACTIONS.find(a=>a.id===matchedId).label);
+            critErrors.push("Ошибка дозировки препарата: " + ACTIONS.find(a=>a.id===matchedId).label);
           } else {
-            items.push({ cls:"ok", title:`НДЕПС верно (${ACTIONS.find(a=>a.id===matchedId).label})`,
+            items.push({ cls:"ok", title:`Дозировка препарата верна (${ACTIONS.find(a=>a.id===matchedId).label})`,
               note:`${entry.ndeps.doseRaw} ${entry.ndeps.unit}, ${entry.ndeps.route}` });
           }
         }
@@ -1737,7 +1737,7 @@ function evaluate(dxId, tacId){
       const nd = checkNdeps(entry.id, entry.ndeps);
       if(!nd.ok){
         const nm = ACTIONS.find(a=>a.id===entry.id).label;
-        items.push({ cls:"warn", title:`Неточный НДЕПС дополнительного препарата (${nm})`,
+        items.push({ cls:"warn", title:`Неточная дозировка дополнительного препарата (${nm})`,
           note:`Неверно: ${nd.errs.join("; ")}. По приказу: ${nd.ref}.` });
       }
     }
