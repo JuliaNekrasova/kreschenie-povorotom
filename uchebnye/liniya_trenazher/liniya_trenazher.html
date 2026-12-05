@@ -144,6 +144,92 @@ button{cursor:pointer}
 .st-box .n{font-size:22px;font-weight:700;color:var(--txt)}
 .st-box .l{font-size:11.5px;color:var(--mut)}
 .hide{display:none!important}
+
+/* === UX-апгрейд v1.1 === */
+.right-col{position:sticky;top:12px}
+@media(max-width:960px){.right-col{position:static}}
+
+/* Вспышка обновлённой плитки монитора */
+@keyframes tileFlash{
+  0%{box-shadow:0 0 0 2px rgba(59,130,246,.9);border-color:#60a5fa;background:#162536}
+  100%{box-shadow:none}
+}
+.tile.flash{animation:tileFlash .85s ease-out}
+
+/* Чипы «уже на пациенте / введено» */
+.chips-wrap{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:600;
+  padding:3px 8px;border-radius:99px;background:#13202e;border:1px solid #2b4157;color:#c9d8e8}
+.chip.ok{background:rgba(46,160,67,.16);border-color:rgba(46,160,67,.45);color:#7ee787}
+.chip.drug{background:rgba(59,130,246,.15);border-color:rgba(59,130,246,.45);color:#93c5fd}
+.chip.proc{background:rgba(244,122,33,.16);border-color:rgba(244,122,33,.45);color:#fdba74}
+
+/* Живой canvas ЭКГ-монитора */
+.ecg-strip canvas{width:100%;height:50px;display:block;border-radius:4px;background:#04080b}
+
+/* Цветовое разделение находок */
+.find{display:flex;flex-direction:column;gap:2px}
+.find .ftag{font-size:9.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700;opacity:.85}
+.find.c-ecg{border-left-color:#a855f7;background:rgba(168,85,247,.10)}
+.find.c-ecg .ftag,.find.c-ecg b{color:#d8b4fe}
+.find.c-exam{border-left-color:#14b8a6;background:rgba(20,184,166,.09)}
+.find.c-exam .ftag,.find.c-exam b{color:#5eead4}
+.find.c-anam{border-left-color:#60a5fa;background:rgba(96,165,250,.08)}
+.find.c-anam .ftag,.find.c-anam b{color:#93c5fd}
+.find.c-proc{border-left-color:#f47a21;background:rgba(244,122,33,.10)}
+.find.c-proc .ftag,.find.c-proc b{color:#fdba74}
+.find.hint{border-left-color:var(--warn);background:rgba(210,153,34,.13)}
+.find.hint .ftag,.find.hint b{color:#f2cc60}
+
+/* Поиск препаратов и маркировка ISO 26825 */
+.drug-search-wrap{margin-bottom:8px;display:flex;gap:6px;align-items:center}
+.drug-search{flex:1;background:#0f161f;border:1px solid var(--line);color:var(--txt);
+  border-radius:7px;padding:7px 10px;font-size:12.5px}
+.drug-search:focus{outline:none;border-color:var(--acc)}
+.iso-legend{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:10px;color:var(--mut);margin:0 0 8px}
+.iso-dot{display:inline-block;width:9px;height:9px;border-radius:2px;vertical-align:-1px;margin-right:3px}
+.act.iso-bar{position:relative;padding-left:13px;overflow:hidden}
+.act.iso-bar::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--iso,#52657a)}
+.act.iso-stripe::before{background:repeating-linear-gradient(135deg,var(--iso,#52657a) 0 4px,#f8fafc 4px 7px)}
+.act .hi-badge{font-size:9.5px;font-weight:700;color:#fca5a5;margin-left:4px;opacity:.9}
+
+/* Модальное окно (дозировка и завершение вызова) */
+.modal-bg{position:fixed;inset:0;z-index:100;background:rgba(5,9,14,.74);
+  backdrop-filter:blur(3px);display:flex;align-items:center;justify-content:center;padding:14px}
+.modal-card{width:100%;max-width:540px;max-height:90vh;overflow-y:auto;
+  background:#121b25;border:1px solid #355070;border-radius:12px;
+  box-shadow:0 20px 60px rgba(0,0,0,.6);padding:16px 18px}
+.modal-h{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;
+  padding-bottom:10px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.modal-h b{font-size:15.5px;color:#edf2f7}
+.modal-h span{display:block;font-size:11.5px;color:var(--mut);margin-top:2px}
+.modal-x{background:transparent;border:1px solid var(--line);color:var(--mut);
+  border-radius:6px;padding:3px 9px;font-size:14px}
+.modal-x:hover{color:#fff;border-color:#5b8fc7}
+.modal-card .ndeps-grid{margin-bottom:12px}
+.modal-card .ndeps-grid label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:4px;font-weight:600}
+.modal-card .ndeps-grid input,.modal-card .ndeps-grid select{
+  width:100%;background:#0c131b;border:1px solid #2e4257;color:var(--txt);
+  border-radius:7px;padding:8px 10px;font-size:13px}
+.modal-card .ndeps-grid input:focus,.modal-card .ndeps-grid select:focus{outline:none;border-color:var(--acc)}
+
+/* Всплывающие toast-уведомления */
+.toast-wrap{position:fixed;right:16px;bottom:16px;z-index:120;display:flex;flex-direction:column;gap:7px;pointer-events:none;max-width:360px}
+.toast{background:#162331;border:1px solid #33506d;border-left:4px solid var(--acc);color:#edf2f7;
+  border-radius:8px;padding:9px 12px;font-size:12.5px;box-shadow:0 8px 24px rgba(0,0,0,.45);
+  animation:toastIn .2s ease-out}
+.toast.ok{border-left-color:var(--ok)}
+.toast.warn{border-left-color:var(--warn);color:#fef3c7}
+.toast.bad{border-left-color:var(--bad);background:#2a1316;border-color:#7f1d1d;color:#fee2e2;font-weight:600}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Таймлайн в дебрифе */
+.timeline{display:flex;flex-direction:column;gap:5px;margin-top:8px;max-height:230px;overflow-y:auto;padding-right:2px}
+.tl-row{display:flex;gap:8px;align-items:baseline;font-size:12px;padding:4px 7px;background:#0f161f;border-radius:5px;border-left:2.5px solid #334e68}
+.tl-row.drug{border-left-color:#3b82f6}
+.tl-row.deg{border-left-color:var(--bad);color:#ff7b72;font-weight:600}
+.tl-t{color:#79c0ff;font-variant-numeric:tabular-nums;font-weight:600;min-width:38px}
+
 </style>
 </head>
 <body>
@@ -190,9 +276,10 @@ button{cursor:pointer}
         <div class="box">
           <h3><span>Панель приборов</span><span style="font-size:10.5px;color:var(--mut);text-transform:none;letter-spacing:0" id="monHint">данные открываются по запросу</span></h3>
           <div class="monitor" id="monGrid"></div>
+          <div class="chips-wrap" id="chipsWrap"></div>
           <div class="ecg-strip hide" id="ecgStrip">
-            <div class="ecg-strip-h"><span id="monLead">ЭКГ-монитор · отв. II</span><span id="monHr">-- /мин</span></div>
-            <svg id="monSvg" viewBox="0 0 420 44" preserveAspectRatio="none"></svg>
+            <div class="ecg-strip-h"><span id="monLead">ЭКГ-монитор · отв. II · 25 мм/с</span><span id="monHr">-- /мин</span></div>
+            <canvas id="monCanvas" width="560" height="58"></canvas>
             <div class="rhythm-note" id="monNote"></div>
           </div>
           <div class="findings" id="findList"></div>
@@ -204,77 +291,27 @@ button{cursor:pointer}
         </div>
       </div>
 
-      <div>
+      <div class="right-col">
         <div class="box">
           <h3><span>Действия бригады</span><button class="pill warn" id="btnHint" style="padding:3px 9px;font-size:11px">Подсказка (+2 мин)</button></h3>
           <div class="tabs" id="actTabs"></div>
-          <div class="acts" id="actGrid"></div>
-
-          <!-- Встроенная форма ручного ввода НДЕПС -->
-          <div class="ndeps hide" id="ndepsBox">
-            <div class="ndeps-h"><b id="ndepsTitle">Дозировка препарата</b><span style="font-size:11px;color:var(--mut)">Введите дозу, единицу, путь и скорость</span></div>
-            <div class="ndeps-grid">
-              <div>
-                <label for="ndDose">Доза (число)</label>
-                <input id="ndDose" type="text" placeholder="например: 250 или 0,5">
-              </div>
-              <div>
-                <label for="ndUnit">Единица измерения</label>
-                <select id="ndUnit">
-                  <option value="">— выберите —</option>
-                  <option value="мг">мг</option>
-                  <option value="МЕ">МЕ</option>
-                  <option value="мл">мл</option>
-                  <option value="мкг/кг/мин">мкг/кг/мин</option>
-                  <option value="мг/кг">мг/кг</option>
-                </select>
-              </div>
-              <div>
-                <label for="ndRoute">Путь введения</label>
-                <select id="ndRoute">
-                  <option value="">— выберите —</option>
-                  <option value="в/в">внутривенно (в/в)</option>
-                  <option value="в/м">внутримышечно (в/м)</option>
-                  <option value="п/к">подкожно (п/к)</option>
-                  <option value="внутрь">внутрь (разжевать / per os)</option>
-                  <option value="ингал">ингаляционно / небулайзер</option>
-                </select>
-              </div>
-              <div>
-                <label for="ndSpeed">Скорость / способ / разведение</label>
-                <select id="ndSpeed">
-                  <option value="">— выберите —</option>
-                  <option value="болюс">болюсно / струйно</option>
-                  <option value="медл_дробно">медленно / дробно</option>
-                  <option value="капельно">в/в капельно (в разведении)</option>
-                  <option value="титр">через дозатор / титрование</option>
-                  <option value="в_бедро">в переднебоковую поверхность бедра</option>
-                  <option value="разжевать">разжевать / рассосать</option>
-                  <option value="per_os">внутрь (запить водой)</option>
-                  <option value="небулайзер">через небулайзер (в разведении NaCl 0,9 %)</option>
-                </select>
-              </div>
-            </div>
-            <div class="ndeps-act">
-              <button class="pill" id="btnNdepsCancel">Отмена</button>
-              <button class="pill acc" id="btnNdepsOk">Ввести препарат</button>
-            </div>
+          <div class="drug-search-wrap hide" id="drugSearchWrap">
+            <input class="drug-search" id="drugSearch" type="text" placeholder="Поиск препарата по названию...">
+            <button class="pill" id="btnClearSearch" style="padding:5px 9px;font-size:11.5px">✕</button>
           </div>
+          <div class="iso-legend hide" id="isoLegend">
+            <span><i class="iso-dot" style="background:#c49bd6"></i>вазопрессоры</span>
+            <span><i class="iso-dot" style="background:repeating-linear-gradient(135deg,#c49bd6 0 3px,#fff 3px 5px)"></i>гипотензивные</span>
+            <span><i class="iso-dot" style="background:#56b4e9"></i>опиоиды</span>
+            <span><i class="iso-dot" style="background:#f59e0b"></i>седация / индукция</span>
+            <span><i class="iso-dot" style="background:#ef4444"></i>антикоаг. / антиаритм.</span>
+            <span><i class="iso-dot" style="background:#22c55e"></i>дыхательные</span>
+          </div>
+          <div class="acts" id="actGrid"></div>
 
           <div class="finish-bar">
             <span style="font-size:11.5px;color:var(--mut)">Разбор всех действий и доз — после закрытия вызова.</span>
             <button class="pill acc" id="btnToFinish">Принять решение и закрыть вызов →</button>
-          </div>
-
-          <div class="finish-panel hide" id="finishPanel">
-            <label>Рабочий диагноз (основной):</label>
-            <div class="opt-list" id="dxOpts"></div>
-            <label>Тактика / маршрутизация:</label>
-            <div class="opt-list" id="tacOpts"></div>
-            <div style="display:flex;gap:8px;justify-content:flex-end">
-              <button class="pill" id="btnCancelFin">Вернуться к осмотру</button>
-              <button class="pill acc" id="btnSubmitFin">Завершить и разобрать</button>
-            </div>
           </div>
         </div>
       </div>
@@ -289,14 +326,20 @@ button{cursor:pointer}
         <h3>1. Критические требования, порядок, дозировка препаратов и запреты</h3>
         <div id="debGate"></div>
       </div>
-      <div class="box">
-        <h3>2. Диагноз, тактика, тайминг и подсказки</h3>
-        <div id="debMeta"></div>
+      <div>
+        <div class="box">
+          <h3>2. Диагноз, тактика, тайминг и подсказки</h3>
+          <div id="debMeta"></div>
+        </div>
+        <div class="box">
+          <h3>3. Клинический разбор и источник</h3>
+          <div id="debExplain" style="font-size:13px;line-height:1.5"></div>
+        </div>
+        <div class="box">
+          <h3>4. Ваша траектория вызова</h3>
+          <div class="timeline" id="debTimeline"></div>
+        </div>
       </div>
-    </div>
-    <div class="box">
-      <h3>3. Клинический разбор и источник</h3>
-      <div id="debExplain" style="font-size:13px;line-height:1.5"></div>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
       <button class="pill acc" id="btnRetry">Пройти сценарий заново</button>
@@ -317,8 +360,91 @@ button{cursor:pointer}
       </div>
     </div>
   </div>
-</div>
 
+  <!-- Модальное окно ввода дозировки препарата -->
+  <div class="modal-bg hide" id="ndepsModal">
+    <div class="modal-card">
+      <div class="modal-h">
+        <div>
+          <b id="ndepsTitle">Дозировка препарата</b>
+          <span>Укажите дозу, единицу измерения, путь и скорость / способ введения</span>
+        </div>
+        <button class="modal-x" id="btnNdepsX" title="Закрыть">✕</button>
+      </div>
+      <div class="ndeps-grid">
+        <div>
+          <label for="ndDose">Доза (число)</label>
+          <input id="ndDose" type="text" placeholder="например: 250 или 0,5">
+        </div>
+        <div>
+          <label for="ndUnit">Единица измерения</label>
+          <select id="ndUnit">
+            <option value="">— выберите —</option>
+            <option value="мг">мг</option>
+            <option value="МЕ">МЕ</option>
+            <option value="мл">мл</option>
+            <option value="мкг/кг/мин">мкг/кг/мин</option>
+            <option value="мг/кг">мг/кг</option>
+          </select>
+        </div>
+        <div>
+          <label for="ndRoute">Путь введения</label>
+          <select id="ndRoute">
+            <option value="">— выберите —</option>
+            <option value="в/в">внутривенно (в/в)</option>
+            <option value="в/м">внутримышечно (в/м)</option>
+            <option value="п/к">подкожно (п/к)</option>
+            <option value="внутрь">внутрь (разжевать / per os)</option>
+            <option value="ингал">ингаляционно / небулайзер</option>
+          </select>
+        </div>
+        <div>
+          <label for="ndSpeed">Скорость / способ / разведение</label>
+          <select id="ndSpeed">
+            <option value="">— выберите —</option>
+            <option value="болюс">болюсно / струйно</option>
+            <option value="медл_дробно">медленно / дробно</option>
+            <option value="капельно">в/в капельно (в разведении)</option>
+            <option value="титр">через дозатор / титрование</option>
+            <option value="в_бедро">в переднебоковую поверхность бедра</option>
+            <option value="разжевать">разжевать / рассосать</option>
+            <option value="per_os">внутрь (запить водой)</option>
+            <option value="небулайзер">через небулайзер (в разведении NaCl 0,9 %)</option>
+          </select>
+        </div>
+      </div>
+      <div class="ndeps-act">
+        <button class="pill" id="btnNdepsCancel">Отмена</button>
+        <button class="pill acc" id="btnNdepsOk">Ввести препарат</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно завершения вызова -->
+  <div class="modal-bg hide" id="finishModal">
+    <div class="modal-card">
+      <div class="modal-h">
+        <div>
+          <b>Принять решение и закрыть вызов</b>
+          <span>Выберите основной рабочий диагноз и тактику эвакуации</span>
+        </div>
+        <button class="modal-x" id="btnFinX" title="Закрыть">✕</button>
+      </div>
+      <div class="finish-panel" style="margin-top:0;border:0;padding:0;background:transparent">
+        <label>Рабочий диагноз (основной):</label>
+        <div class="opt-list" id="dxOpts"></div>
+        <label>Тактика / маршрутизация:</label>
+        <div class="opt-list" id="tacOpts"></div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">
+          <button class="pill" id="btnCancelFin">Вернуться к осмотру</button>
+          <button class="pill acc" id="btnSubmitFin">Завершить и разобрать</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+</div>
 <script>
 /* =====================================================================
    КАТАЛОГ ДЕЙСТВИЙ (Анамнез стоит первым; все препараты с ручным НДЕПС;
@@ -456,42 +582,167 @@ const NDEPS_RULES = {
             ref:"25 % — 8 мл (2000 мг) в разведении NaCl 0,9 % до 20 мл в/в в течение 20 мин (строка J45 приказа № 535)" },
 };
 
-/* Рисование кривой монитора (SVG) */
-function drawEcgSvg(type){
-  if(type==="af"){
-    // Нерегулярные R-R, отсутствие зубца P, мелкие волны f
-    return `<polyline fill="none" stroke="#39d353" stroke-width="1.6" points="
-      0,28 8,27 14,29 20,28 24,29 27,8 30,33 34,27 42,26 50,28 56,27 61,29 64,7 67,33 72,27 78,28 85,26 92,29 98,27 104,28 110,27 115,29 118,8 121,33 125,27 132,28 139,27 144,29 147,9 150,33 155,27 162,28 168,26 176,29 182,27 188,28 195,27 202,29 208,27 211,7 214,33 219,27 226,28 232,27 239,29 242,8 245,33 250,27 258,28 265,26 272,29 278,27 284,28 290,27 296,29 299,8 302,33 307,27 315,28 322,27 328,29 331,8 334,33 339,27 348,28 356,27 364,29 370,27 377,28 383,27 386,8 389,33 394,27 404,28 412,27 420,28"/>`;
+
+/* Цвета классов препаратов по ISO 26825 + ориентиры для укладки СМП */
+const DRUG_STYLE = {
+  epi:     { color:"#c49bd6", stripe:false, hi:true },   // вазопрессор (ISO 26825 фиолетовый)
+  norepi:  { color:"#c49bd6", stripe:false, hi:true },   // вазопрессор
+  nitro:   { color:"#c49bd6", stripe:true,  hi:false },  // гипотензивное (фиолетовая полоса)
+  metop:   { color:"#c49bd6", stripe:true,  hi:true },   // бета-блокатор / гипотензивное
+  verap:   { color:"#c49bd6", stripe:true,  hi:true },   // БКК / антиаритмик
+  morph:   { color:"#56b4e9", stripe:false, hi:true },   // опиоид (ISO 26825 голубой)
+  fent:    { color:"#56b4e9", stripe:false, hi:true },   // опиоид
+  diaz:    { color:"#f59e0b", stripe:false, hi:false },  // бензодиазепин (ISO 26825 оранжевый)
+  midaz:   { color:"#f59e0b", stripe:false, hi:false },  // бензодиазепин
+  ketam:   { color:"#eab308", stripe:false, hi:true },   // индукция (ISO 26825 жёлтый)
+  hep:     { color:"#ef4444", stripe:false, hi:true },   // антикоагулянт высокого риска
+  asa:     { color:"#f87171", stripe:true,  hi:false },  // антиагрегант
+  atp:     { color:"#ef4444", stripe:false, hi:true },   // антиаритмик
+  tranex:  { color:"#fb7185", stripe:false, hi:false },  // гемостатик
+  salb:    { color:"#22c55e", stripe:false, hi:false },  // бронхолитик
+  budes:   { color:"#22c55e", stripe:false, hi:false },  // ИГКС
+  mgso4:   { color:"#22c55e", stripe:true,  hi:true },   // MgSO4 (высокий риск)
+  pred:    { color:"#38bdf8", stripe:false, hi:false },  // системный ГКС
+  dexa:    { color:"#38bdf8", stripe:false, hi:false },  // системный ГКС
+  chlor:   { color:"#38bdf8", stripe:true,  hi:false },  // антигистаминное
+  furo:    { color:"#94a3b8", stripe:false, hi:false },  // диуретик
+  dex40:   { color:"#94a3b8", stripe:false, hi:true },   // гипертоническая декстроза
+  nacl:    { color:"#64748b", stripe:false, hi:false },  // раствор
+  ketorol: { color:"#94a3b8", stripe:false, hi:false },  // НПВС
+  parac:   { color:"#94a3b8", stripe:false, hi:false },  // антипиретик
+  mexidol: { color:"#64748b", stripe:false, hi:false },  // прочие
+};
+
+function showToast(msg, cls=""){
+  const wrap = document.getElementById("toastWrap");
+  if(!wrap) return;
+  while(wrap.children.length >= 2) wrap.firstElementChild.remove();
+  const el = document.createElement("div");
+  el.className = "toast" + (cls ? " " + cls : "");
+  el.textContent = msg;
+  wrap.appendChild(el);
+  setTimeout(()=>{ el.style.opacity="0"; el.style.transition="opacity .25s"; setTimeout(()=>el.remove(), 260); }, 2400);
+}
+
+/* Живой бегущий луч ЭКГ на canvas */
+let ecgAnimId = null;
+let ecgPhase = 0;
+
+function ecgSample(wave, phase){
+  // phase в [0, 1) — один сердечный цикл
+  if(wave === "af"){
+    const base = 0.04*Math.sin(phase*38) + 0.03*Math.cos(phase*61);
+    if(phase > 0.14 && phase < 0.17) return -0.15;
+    if(phase >= 0.17 && phase < 0.21) return 0.92;
+    if(phase >= 0.21 && phase < 0.24) return -0.25;
+    if(phase > 0.34 && phase < 0.48) return 0.18*Math.sin((phase-0.34)/0.14*Math.PI);
+    return base;
   }
-  if(type==="stemi"){
-    // Регулярный ритм ~56/мин с выраженным куполообразным подъёмом ST в II
-    return `<polyline fill="none" stroke="#39d353" stroke-width="1.6" points="
-      0,28 20,28 26,24 32,28 42,28 45,30 49,7 52,22 60,17 72,17 82,24 90,28
-      135,28 141,24 147,28 157,28 160,30 164,7 167,22 175,17 187,17 197,24 205,28
-      250,28 256,24 262,28 272,28 275,30 279,7 282,22 290,17 302,17 312,24 320,28
-      365,28 371,24 377,28 387,28 390,30 394,7 397,22 405,17 415,18 420,24"/>`;
+  if(wave === "svt"){
+    if(phase > 0.18 && phase < 0.22) return -0.15;
+    if(phase >= 0.22 && phase < 0.28) return 0.95;
+    if(phase >= 0.28 && phase < 0.32) return -0.22;
+    if(phase > 0.42 && phase < 0.62) return 0.16*Math.sin((phase-0.42)/0.20*Math.PI);
+    return 0;
   }
-  if(type==="svt"){
-    let pts = [];
-    for(let x=0; x<420; x+=28){
-      pts.push(`${x},28 ${x+6},28 ${x+9},30 ${x+12},6 ${x+15},33 ${x+18},28 ${x+23},25 ${x+27},28`);
+  if(wave === "stemi"){
+    if(phase > 0.06 && phase < 0.14) return 0.16*Math.sin((phase-0.06)/0.08*Math.PI);
+    if(phase > 0.18 && phase < 0.20) return -0.12;
+    if(phase >= 0.20 && phase < 0.24) return 0.92;
+    if(phase >= 0.24 && phase < 0.44) return 0.42 + 0.14*Math.sin((phase-0.24)/0.20*Math.PI);
+    if(phase >= 0.44 && phase < 0.56) return 0.42*(1 - (phase-0.44)/0.12);
+    return 0;
+  }
+  // sinus / tachy
+  if(phase > 0.06 && phase < 0.15) return 0.16*Math.sin((phase-0.06)/0.09*Math.PI);
+  if(phase > 0.19 && phase < 0.21) return -0.12;
+  if(phase >= 0.21 && phase < 0.25) return 0.94;
+  if(phase >= 0.25 && phase < 0.28) return -0.22;
+  if(phase > 0.36 && phase < 0.54) return 0.24*Math.sin((phase-0.36)/0.18*Math.PI);
+  return 0;
+}
+
+function stopEcgAnim(){
+  if(ecgAnimId){ cancelAnimationFrame(ecgAnimId); ecgAnimId = null; }
+}
+
+function startEcgAnim(){
+  stopEcgAnim();
+  const canvas = document.getElementById("monCanvas");
+  if(!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  let sweepX = 0;
+  let lastTs = performance.now();
+  const pxPerSec = 95;
+  const buf = new Float32Array(W);
+  let cyclePos = 0;
+  let afFactor = 1.0;
+
+  // Сразу заполняем экран первым проходом кривой, чтобы ритм был виден мгновенно
+  const initHr = parseInt(st.vitals.hr) || 80;
+  const initWave = st.monWave || "sinus";
+  for(let x=0; x<W; x++){
+    const bps = (initHr / 60) * (initWave === "af" ? afFactor : 1);
+    cyclePos += (bps / pxPerSec);
+    if(cyclePos >= 1){
+      cyclePos -= 1;
+      if(initWave === "af") afFactor = 0.68 + Math.random() * 0.72;
     }
-    return `<polyline fill="none" stroke="#39d353" stroke-width="1.6" points="${pts.join(' ')}"/>`;
+    buf[x] = H * 0.68 - ecgSample(initWave, cyclePos) * (H * 0.54);
   }
-  if(type==="tachy"){
-    // Синусовая тахикардия 110–130/мин
-    let pts = [];
-    for(let x=0; x<420; x+=52){
-      pts.push(`${x},28 ${x+8},28 ${x+12},24 ${x+16},28 ${x+21},28 ${x+23},31 ${x+26},7 ${x+29},33 ${x+33},28 ${x+40},23 ${x+46},28`);
+
+  function tick(now){
+    if(!st || !st.revealed.monitor){ ecgAnimId = null; return; }
+    const dt = Math.min((now - lastTs) / 1000, 0.08);
+    lastTs = now;
+    const hr = parseInt(st.vitals.hr) || 80;
+    const wave = st.monWave || "sinus";
+    const step = Math.max(1, Math.round(dt * pxPerSec));
+
+    for(let s=0; s<step; s++){
+      const bps = (hr / 60) * (wave === "af" ? afFactor : 1);
+      cyclePos += (bps / pxPerSec);
+      if(cyclePos >= 1){
+        cyclePos -= 1;
+        if(wave === "af") afFactor = 0.68 + Math.random() * 0.72;
+      }
+      const val = ecgSample(wave, cyclePos);
+      buf[sweepX] = H * 0.68 - val * (H * 0.54);
+      sweepX = (sweepX + 1) % W;
     }
-    return `<polyline fill="none" stroke="#39d353" stroke-width="1.6" points="${pts.join(' ')}"/>`;
+
+    // Отрисовка сетки и кривой с пробелом перед лучом
+    ctx.fillStyle = "#04080b";
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "rgba(46, 160, 67, 0.12)";
+    ctx.lineWidth = 1;
+    for(let gx=0; gx<W; gx+=28){ ctx.beginPath(); ctx.moveTo(gx,0); ctx.lineTo(gx,H); ctx.stroke(); }
+    for(let gy=14; gy<H; gy+=14){ ctx.beginPath(); ctx.moveTo(0,gy); ctx.lineTo(W,gy); ctx.stroke(); }
+
+    const gap = 16;
+    ctx.strokeStyle = "#39d353";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    let drawing = false;
+    for(let x=0; x<W; x++){
+      const dist = (x - sweepX + W) % W;
+      if(dist < gap){ drawing = false; continue; }
+      if(!drawing){ ctx.moveTo(x, buf[x]); drawing = true; }
+      else ctx.lineTo(x, buf[x]);
+    }
+    ctx.stroke();
+
+    // Светящаяся точка луча
+    const bx = (sweepX - 1 + W) % W;
+    ctx.fillStyle = "#a7f3d0";
+    ctx.beginPath();
+    ctx.arc(bx, buf[bx], 2.4, 0, Math.PI*2);
+    ctx.fill();
+
+    ecgAnimId = requestAnimationFrame(tick);
   }
-  // Нормальный синусовый ритм
-  let pts = [];
-  for(let x=0; x<420; x+=84){
-    pts.push(`${x},28 ${x+16},28 ${x+22},24 ${x+28},28 ${x+36},28 ${x+39},31 ${x+43},7 ${x+46},33 ${x+51},28 ${x+62},22 ${x+72},28`);
-  }
-  return `<polyline fill="none" stroke="#39d353" stroke-width="1.6" points="${pts.join(' ')}"/>`;
+  ecgAnimId = requestAnimationFrame(tick);
 }
 
 /* =====================================================================
@@ -1200,8 +1451,10 @@ let curCat = "anam";
 let timerId = null;
 let runMode = "list";
 let pendingDrugAct = null;
+let drugQuery = '';
+let flashKeys = new Set();
 
-function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } }
+function stopTimer(){ if(timerId){ clearInterval(timerId); timerId = null; } stopEcgAnim(); }
 function saveStats(){ localStorage.setItem(LS_KEY, JSON.stringify(stats)); }
 function fmt(sec){ const m=Math.floor(sec/60), s=sec%60; return String(m).padStart(2,"0")+":"+String(s).padStart(2,"0"); }
 
@@ -1212,7 +1465,11 @@ function setNavActive(which){
 }
 
 function showView(id){
-  if(id !== "viewRun") stopTimer();
+  if(id !== "viewRun"){
+    stopTimer();
+    const tw = document.getElementById("toastWrap");
+    if(tw) tw.innerHTML = "";
+  }
   ["viewHome","viewRun","viewDebrief","viewStats"].forEach(v=>{
     document.getElementById(v).classList.toggle("hide", v!==id);
   });
@@ -1265,6 +1522,7 @@ function checkDegrade(){
     deg.textContent = cur.degradeMsg;
     deg.classList.remove("hide");
     st.logs.unshift({ t:st.t, txt:"⚠ " + cur.degradeMsg, cls:"deg" });
+    showToast("⚠ Состояние пациента резко ухудшилось! Требуется переоценка.", "bad");
     return true;
   }
   return false;
@@ -1307,8 +1565,9 @@ function startScenario(sc){
   dist.textContent = sc.distractor;
   dist.classList.add("hide");
   document.getElementById("runDeg").classList.add("hide");
-  document.getElementById("finishPanel").classList.add("hide");
-  document.getElementById("ndepsBox").classList.add("hide");
+  document.getElementById("finishModal").classList.add("hide");
+  document.getElementById("ndepsModal").classList.add("hide");
+  drugQuery = ""; document.getElementById("drugSearch").value = "";
 
   showView("viewRun");
   renderRun();
@@ -1325,21 +1584,28 @@ function hasDone(id){ return st.done.some(x=>x.id===id); }
 function firstTime(id){ const f = st.done.find(x=>x.id===id); return f ? f.t : null; }
 function lastEntry(id){ const arr = st.done.filter(x=>x.id===id); return arr.length ? arr[arr.length-1] : null; }
 
+function closeNdepsModal(){
+  pendingDrugAct = null;
+  document.getElementById("ndepsModal").classList.add("hide");
+}
 function openNdeps(act){
   pendingDrugAct = act;
-  document.getElementById("ndepsTitle").textContent = "Дозировка препарата: " + act.label;
+  document.getElementById("ndepsTitle").textContent = "Дозировка: " + act.label;
   document.getElementById("ndDose").value = "";
   document.getElementById("ndUnit").value = "";
   document.getElementById("ndRoute").value = "";
   document.getElementById("ndSpeed").value = "";
-  document.getElementById("ndepsBox").classList.remove("hide");
-  document.getElementById("ndDose").focus();
+  document.getElementById("ndepsModal").classList.remove("hide");
+  setTimeout(()=>document.getElementById("ndDose").focus(), 30);
 }
 
-document.getElementById("btnNdepsCancel").onclick = ()=>{
-  pendingDrugAct = null;
-  document.getElementById("ndepsBox").classList.add("hide");
-};
+document.getElementById("btnNdepsCancel").onclick = closeNdepsModal;
+document.getElementById("btnNdepsX").onclick = closeNdepsModal;
+document.getElementById("ndepsModal").onclick = (e)=>{ if(e.target.id==="ndepsModal") closeNdepsModal(); };
+
+
+document.getElementById("drugSearch").oninput = (e)=>{ drugQuery = e.target.value.trim().toLowerCase(); renderRun(); };
+document.getElementById("btnClearSearch").onclick = ()=>{ drugQuery = ""; document.getElementById("drugSearch").value = ""; renderRun(); };
 
 document.getElementById("btnNdepsOk").onclick = ()=>{
   if(!pendingDrugAct) return;
@@ -1354,7 +1620,7 @@ document.getElementById("btnNdepsOk").onclick = ()=>{
   }
   const act = pendingDrugAct;
   pendingDrugAct = null;
-  document.getElementById("ndepsBox").classList.add("hide");
+  document.getElementById("ndepsModal").classList.add("hide");
   executeAction(act, { dose: doseVal, doseRaw: doseStr, unit, route, speed });
 };
 
@@ -1371,18 +1637,22 @@ function executeAction(act, ndeps){
   if(ndeps){
     const spMap = { болюс:"болюсно/струйно", медл_дробно:"медленно/дробно", капельно:"капельно", титр:"титрование/дозатор", в_бедро:"в/м в бедро", разжевать:"разжевать", per_os:"внутрь", небулайзер:"через небулайзер" };
     st.logs.unshift({ t:st.t, txt:`Введено: ${act.label} — ${ndeps.doseRaw} ${ndeps.unit}, ${ndeps.route}, ${spMap[ndeps.speed]||ndeps.speed}`, cls:"drug" });
+    showToast(`Введено: ${act.label} (${ndeps.doseRaw} ${ndeps.unit})`, "ok");
   } else {
     st.logs.unshift({ t:st.t, txt:act.label });
+    if(act.cat==="sup" || act.cat==="proc") showToast(`${act.label} (+${act.t} с)`, "ok");
   }
 
   if(st.done.length === 2) document.getElementById("runDist").classList.remove("hide");
 
+  flashKeys = new Set();
   function recordMeasure(keys){
     keys.forEach(k=>{
       st.revealed[k] = true;
       st.measured[k] = st.vitals[k];
       st.measuredAt[k] = st.t;
       st.stale[k] = false;
+      flashKeys.add(k);
     });
   }
 
@@ -1455,19 +1725,34 @@ function executeAction(act, ndeps){
     cks:      ()=>`Дистанционная консультация ЦКС / кардиопульта проведена; данные вызова и ЭКГ переданы, тактика согласована.`
   };
 
-  if(act.id==="bp1" && (st.degraded || Object.keys(cur.afterAction||{}).some(k=>hasDone(k)))){
-    addFinding("Повторное измерение АД", `АД ${st.measured.bp} мм рт. ст.`, false);
-  } else if(act.id==="ecg" && hasDone("eit_sync") && cur.id==="sc03_eit_fp"){
-    addFinding("Контрольная ЭКГ 12 отв.", "Синусовый ритм, ЧСС 84/мин, QRS 0,09 с, сегмент ST на изолинии.", false);
+  const kindOf = (id)=>{
+    if(id.startsWith("q_")) return "anam";
+    if(id==="ecg" || id==="ecg_r") return "ecg";
+    if(id==="vagal" || id==="cks") return "proc";
+    return "exam";
+  };
+  const tileOnly = new Set(["bp1","spo2","gluc","temp"]);
+
+  if(act.id==="ecg" && hasDone("eit_sync") && cur.id==="sc03_eit_fp"){
+    addFinding("Контрольная ЭКГ 12 отв.", "Синусовый ритм, ЧСС 84/мин, QRS 0,09 с, сегмент ST на изолинии.", false, "ecg");
   } else if(act.id==="ecg" && cur.id==="sc07_svt_atp" && (hasDone("atp") || hasDone("verap"))){
-    addFinding("Контрольная ЭКГ 12 отв.", "Синусовый ритм 78/мин, интервал PQ 0,15 с, QRS 0,08 с, дельта-волны (WPW) нет.", false);
+    addFinding("Контрольная ЭКГ 12 отв.", "Синусовый ритм 78/мин, интервал PQ 0,15 с, QRS 0,08 с, дельта-волны (WPW) нет.", false, "ecg");
   } else if(act.id==="ecg" && (cur.id==="sc06_gi_degrade" || cur.id==="sc09_pneum_sepsis") && st.degraded){
-    addFinding("Повторная ЭКГ 12 отв.", "Синусовая тахикардия 128/мин, сегмент ST на изолинии, острых ишемических изменений нет.", false);
-  } else if(!(act.id==="gluc" && hasDone("dex40")) && !(act.id==="neuro" && hasDone("dex40"))){
+    addFinding("Повторная ЭКГ 12 отв.", "Синусовая тахикардия 128/мин, сегмент ST на изолинии, острых ишемических изменений нет.", false, "ecg");
+  } else if(tileOnly.has(act.id)){
+    // Показатель уже подсвечен вспышкой на плитке монитора — короткий toast без дублирования ленты
+    const mapToast = {
+      bp1:  ()=>`АД: ${st.measured.bp} мм рт. ст.`,
+      spo2: ()=>`SpO₂ ${st.measured.spo2}, ЧСС ${st.measured.hr}/мин`,
+      gluc: ()=>`Глюкоза крови: ${st.measured.gluc} ммоль/л`,
+      temp: ()=>`Температура: ${st.measured.temp} °C`
+    };
+    showToast(mapToast[act.id]());
+  } else if(!(act.id==="neuro" && hasDone("dex40"))){
     if(cur.findings && cur.findings[act.id]){
-      addFinding(act.label, cur.findings[act.id], false);
+      addFinding(act.label, cur.findings[act.id], false, kindOf(act.id));
     } else if(defaultFindings[act.id]){
-      addFinding(act.label, defaultFindings[act.id](), false);
+      addFinding(act.label, defaultFindings[act.id](), false, kindOf(act.id));
     }
   }
 
@@ -1498,9 +1783,10 @@ function executeAction(act, ndeps){
   renderRun();
 }
 
-function addFinding(title, text, isHint){
+function addFinding(title, text, isHint, kind="exam"){
   if(st.findings.some(x=>x.title===title && x.text===text)) return;
-  st.findings.unshift({ title, text, isHint });
+  const tagMap = { anam:"Анамнез", ecg:"ЭКГ", exam:"Осмотр", proc:"Процедура / связь", hint:"Подсказка" };
+  st.findings.unshift({ title, text, isHint, kind: isHint ? "hint" : kind, tag: tagMap[isHint ? "hint" : kind] || "Данные" });
 }
 
 /* Платная подсказка (+120 сек) */
@@ -1555,22 +1841,41 @@ function renderRun(){
     const sub = !on ? "не запрошено"
       : st.stale[tl.k] ? `замер в ${fmt(st.measuredAt[tl.k])} (не перемерялось)`
       : `замер в ${fmt(st.measuredAt[tl.k] || 0)}`;
-    return `<div class="tile ${on?"":"dark"}"><div class="tl">${tl.l}</div><div class="tv ${cls}">${val}</div><div class="ts">${sub}</div></div>`;
+    const fl = flashKeys.has(tl.k) ? " flash" : "";
+    return `<div class="tile ${on?"":"dark"}${fl}"><div class="tl">${tl.l}</div><div class="tv ${cls}">${val}</div><div class="ts">${sub}</div></div>`;
   }).join("");
 
-  // Живая полоса ЭКГ-монитора, если монитор подключён
+  // Чипы «что уже на пациенте / введено»
+  const chips = [];
+  if(hasDone("iv")) chips.push(`<span class="chip ok">✓ В/в доступ</span>`);
+  if(hasDone("o2")) chips.push(`<span class="chip ok">✓ Кислород</span>`);
+  if(st.revealed.monitor) chips.push(`<span class="chip ok">✓ Монитор</span>`);
+  if(hasDone("ecg")) chips.push(`<span class="chip ok">✓ ЭКГ 12</span>`);
+  if(hasDone("pos_legs")) chips.push(`<span class="chip">Ноги подняты</span>`);
+  if(hasDone("pos_sit")) chips.push(`<span class="chip">Головной конец ↑</span>`);
+  st.done.filter(x=>x.ndeps).forEach(x=>{
+    const nm = ACTIONS.find(a=>a.id===x.id).label.split(" ")[0];
+    chips.push(`<span class="chip drug">${nm} ${x.ndeps.doseRaw} ${x.ndeps.unit}</span>`);
+  });
+  if(hasDone("eit_sync")) chips.push(`<span class="chip proc">ЭИТ 100 Дж</span>`);
+  if(hasDone("vagal")) chips.push(`<span class="chip proc">Вальсальва</span>`);
+  document.getElementById("chipsWrap").innerHTML = chips.join("");
+
+  // Живая бегущая полоса ЭКГ-монитора (canvas)
   const strip = document.getElementById("ecgStrip");
   if(st.revealed.monitor){
     strip.classList.remove("hide");
     document.getElementById("monHr").textContent = "ЧСС " + st.vitals.hr + " /мин";
-    document.getElementById("monSvg").innerHTML = drawEcgSvg(st.monWave);
     document.getElementById("monNote").textContent = st.monDesc;
+    if(!ecgAnimId) startEcgAnim();
   } else {
     strip.classList.add("hide");
+    stopEcgAnim();
   }
 
+  // Находки с цветовой кодировкой
   document.getElementById("findList").innerHTML = st.findings.map(f=>
-    `<div class="find ${f.isHint?"hint":""}"><b>${f.title}:</b> ${f.text}</div>`
+    `<div class="find ${f.isHint?"hint":"c-"+(f.kind||"exam")}"><span class="ftag">${f.tag||""}</span><div><b>${f.title}:</b> ${f.text}</div></div>`
   ).join("");
 
   // Вкладки
@@ -1580,23 +1885,37 @@ function renderRun(){
     const tb = document.createElement("button");
     tb.className = "tab" + (c.id===curCat ? " on" : "");
     tb.textContent = c.label;
-    tb.onclick = ()=>{ curCat = c.id; document.getElementById("ndepsBox").classList.add("hide"); renderRun(); };
+    tb.onclick = ()=>{ curCat = c.id; renderRun(); };
     tabsEl.appendChild(tb);
   });
 
-  // Кнопки
+  // Поиск и легенда ISO 26825 только на вкладке «Препараты»
+  const isDrugTab = curCat === "drug";
+  document.getElementById("drugSearchWrap").classList.toggle("hide", !isDrugTab);
+  document.getElementById("isoLegend").classList.toggle("hide", !isDrugTab);
+
+  // Кнопки действий
   const grid = document.getElementById("actGrid");
   grid.innerHTML = "";
-  ACTIONS.filter(a=>a.cat===curCat).forEach(act=>{
+  ACTIONS.filter(a=>a.cat===curCat && (!isDrugTab || !drugQuery || a.label.toLowerCase().includes(drugQuery))).forEach(act=>{
     const d = hasDone(act.id);
     const btn = document.createElement("button");
     const allowRepeat = act.repeatable || act.isDrug;
-    btn.className = "act" + (d ? " done" : "") + (act.id==="reassess" && st.degraded && !st.reassessedAfterDeg ? " recheck" : "");
+    let cls = "act" + (d ? " done" : "") + (act.id==="reassess" && st.degraded && !st.reassessedAfterDeg ? " recheck" : "");
+    let hiHtml = "";
+    if(act.isDrug && DRUG_STYLE[act.id]){
+      const ds = DRUG_STYLE[act.id];
+      cls += " iso-bar" + (ds.stripe ? " iso-stripe" : "");
+      btn.style.setProperty("--iso", ds.color);
+      if(ds.hi) hiHtml = `<span class="hi-badge" title="Препарат высокого риска">●</span>`;
+    }
+    btn.className = cls;
     btn.disabled = d && !allowRepeat;
-    btn.innerHTML = `<span>${d ? "✓ " : ""}${act.label}</span><span class="tm">+${act.t} с</span>`;
+    btn.innerHTML = `<span>${d ? "✓ " : ""}${act.label}${hiHtml}</span><span class="tm">+${act.t} с</span>`;
     btn.onclick = ()=>doAction(act);
     grid.appendChild(btn);
   });
+  flashKeys.clear();
 
   document.getElementById("logList").innerHTML = st.logs.map(l=>
     `<div class="log-row ${l.cls||""}"><span class="log-t">${fmt(l.t)}</span><span>${l.txt}</span></div>`
@@ -1617,23 +1936,25 @@ function checkNdeps(id, ndeps){
   return { ok: errs.length === 0, errs, ref: rule.ref };
 }
 
+function closeFinishModal(){ document.getElementById("finishModal").classList.add("hide"); }
 document.getElementById("btnToFinish").onclick = ()=>{
-  document.getElementById("ndepsBox").classList.add("hide");
-  const fp = document.getElementById("finishPanel");
-  fp.classList.remove("hide");
+  closeNdepsModal();
   document.getElementById("dxOpts").innerHTML = cur.dxOptions.map(o=>
     `<label class="opt"><input type="radio" name="dx" value="${o.id}"><span>${o.text}</span></label>`
   ).join("");
   document.getElementById("tacOpts").innerHTML = cur.tacOptions.map(o=>
     `<label class="opt"><input type="radio" name="tac" value="${o.id}"><span>${o.text}</span></label>`
   ).join("");
+  document.getElementById("finishModal").classList.remove("hide");
 };
-document.getElementById("btnCancelFin").onclick = ()=>{ document.getElementById("finishPanel").classList.add("hide"); };
+document.getElementById("btnCancelFin").onclick = closeFinishModal;
+document.getElementById("btnFinX").onclick = closeFinishModal;
+document.getElementById("finishModal").onclick = (e)=>{ if(e.target.id==="finishModal") closeFinishModal(); };
 document.getElementById("btnSubmitFin").onclick = ()=>{
   const dxEl = document.querySelector('input[name="dx"]:checked');
   const tacEl = document.querySelector('input[name="tac"]:checked');
   if(!dxEl || !tacEl){ alert("Выберите рабочий диагноз и тактику эвакуации."); return; }
-  evaluate(dxEl.value, tacEl.value);
+  closeFinishModal(); evaluate(dxEl.value, tacEl.value);
 };
 
 function evaluate(dxId, tacId){
@@ -1781,6 +2102,11 @@ function evaluate(dxId, tacId){
     <div class="diff-box"><b>${cur.diff}</b></div>
     <div class="src-line"><b>Источник:</b> ${cur.source}</div>`;
 
+  // Заполняем таймлайн вызова в хронологическом порядке
+  const tlRows = [...st.logs].reverse().map(l=>
+    `<div class="tl-row ${l.cls||""}"><span class="tl-t">${fmt(l.t)}</span><span>${l.txt}</span></div>`
+  ).join("");
+  document.getElementById("debTimeline").innerHTML = tlRows;
   showView("viewDebrief");
 }
 
@@ -1828,6 +2154,11 @@ document.getElementById("btnResetStats").onclick = ()=>{
     stats = { attempts:[] }; saveStats(); renderStats();
   }
 };
+
+
+document.addEventListener("keydown", (e)=>{
+  if(e.key==="Escape"){ closeNdepsModal(); closeFinishModal(); }
+});
 
 renderHome();
 </script>
