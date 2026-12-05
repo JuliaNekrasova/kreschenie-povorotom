@@ -230,6 +230,20 @@ button{cursor:pointer}
 .tl-row.deg{border-left-color:var(--bad);color:#ff7b72;font-weight:600}
 .tl-t{color:#79c0ff;font-variant-numeric:tabular-nums;font-weight:600;min-width:38px}
 
+
+/* Кластеры и фильтры в каталоге */
+.flt-bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.flt{background:var(--surf);border:1px solid var(--line);color:var(--mut);border-radius:99px;
+  padding:5px 12px;font-size:12px;font-weight:600;transition:all .12s}
+.flt:hover{border-color:#4b6784;color:var(--txt)}
+.flt.on{background:#1e3a5f;border-color:#3b82f6;color:#fff}
+.flt small{opacity:.75;margin-left:3px}
+.cl-sec{margin-bottom:18px}
+.cl-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;
+  padding-bottom:6px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+.cl-head b{font-size:14px;color:var(--txt);letter-spacing:.01em}
+.cl-head span{font-size:11.5px;color:var(--mut)}
+
 </style>
 </head>
 <body>
@@ -253,7 +267,8 @@ button{cursor:pointer}
       Диагноз заранее неизвестен и в находках не подсказывается: решение принимается по данным анамнеза, осмотра и приборов. Препараты вводятся с ручным указанием <b>дозировки препарата</b> (доза, единица, путь, скорость/способ).
       Пропуск критического шага, неверная доза или путь введения, нарушенный порядок или запрещённый препарат ведут к незачёту. Запрос подсказки стоит <b>+120 секунд</b> штрафного времени и фиксируется в разборе.
     </div>
-    <div class="cards" id="cardsWrap"></div>
+    <div class="flt-bar" id="clusterFilters"></div>
+    <div id="cardsWrap"></div>
   </div>
 
   <!-- Экран 2: Вызов -->
@@ -482,6 +497,7 @@ const ACTIONS = [
   { id:"neuro",    cat:"diag", label:"Невростатус (ШКГ, LAMS, зрачки)",     t:45, repeatable:true },
   { id:"skin_abd", cat:"diag", label:"Осмотр кожи, живота, перфузии",       t:40, repeatable:true },
   { id:"fet",      cat:"diag", label:"Форсированный выдох и FET над трахеей", t:35, repeatable:true },
+  { id:"throat",   cat:"diag", label:"Осмотр зева шпателем",                t:25 },
   { id:"rectal",   cat:"diag", label:"Пальцевое исследование / стул",       t:45 },
   { id:"reassess", cat:"diag", label:"Переоценка ABC и витальных",          t:30, repeatable:true },
 
@@ -749,9 +765,19 @@ function startEcgAnim(){
    6 СЦЕНАРИЕВ (без подсказок диагноза в данных осмотра и ЭКГ;
    подсказки вынесены в отдельную платную кнопку +2 мин)
 ===================================================================== */
+
+const CLUSTERS = [
+  { id:"cardio", title:"1. Боль в груди и кровообращение",    short:"Кровообращение" },
+  { id:"resp",   title:"2. Дыхание и аллергия",               short:"Дыхание и аллергия" },
+  { id:"neuro",  title:"3. Неврология, сознание и метаболизм",short:"Неврология и метаболизм" },
+  { id:"surg",   title:"4. Хирургия, травма и кровотечение",  short:"Хирургия и кровотечение" },
+  { id:"peds",   title:"5. Педиатрия, отказы и сложная тактика", short:"Педиатрия и тактика" },
+];
+
 const SCENARIOS = [
   {
     id:"sc01_rvmi",
+    cluster:"cardio",
     code:"Сценарий 1",
     maskTitle:"Мужчина 58 лет, давит за грудиной",
     povod:"Повод: «Болит сердце, давит, покрылся потом»",
@@ -825,6 +851,7 @@ const SCENARIOS = [
 
   {
     id:"sc02_aorta",
+    cluster:"cardio",
     code:"Сценарий 2",
     maskTitle:"Мужчина 63 лет, резкая боль в груди и спине",
     povod:"Повод: «Резкая боль в груди, плохо»",
@@ -892,6 +919,7 @@ const SCENARIOS = [
 
   {
     id:"sc03_eit_fp",
+    cluster:"cardio",
     code:"Сценарий 3",
     maskTitle:"Женщина 68 лет, сердцебиение и удушье",
     povod:"Повод: «Задыхается, сердце выскакивает»",
@@ -975,6 +1003,7 @@ const SCENARIOS = [
 
   {
     id:"sc04_hypo_stroke",
+    cluster:"neuro",
     code:"Сценарий 4",
     maskTitle:"Женщина 74 лет, невнятная речь и слабость в левой руке",
     povod:"Повод: «Настороженность на ОНМК: перекосило, не отвечает на вопросы»",
@@ -1046,6 +1075,7 @@ const SCENARIOS = [
 
   {
     id:"sc05_anaph",
+    cluster:"resp",
     code:"Сценарий 5",
     maskTitle:"Женщина 34 лет, после укола антибиотика — «задыхается, темнеет в глазах»",
     povod:"Повод: «После укола покрылась пятнами, плохо»",
@@ -1126,6 +1156,7 @@ const SCENARIOS = [
 
   {
     id:"sc06_gi_degrade",
+    cluster:"surg",
     code:"Сценарий 6",
     maskTitle:"Мужчина 49 лет, «кружится голова, слабость, живот ноет»",
     povod:"Повод: «Слабость, потемнело в глазах, болит живот»",
@@ -1201,6 +1232,7 @@ const SCENARIOS = [
 
   {
     id:"sc07_svt_atp",
+    cluster:"cardio",
     code:"Сценарий 7",
     maskTitle:"Женщина 34 лет, внезапное «бешеное» сердцебиение",
     povod:"Повод: «Сердце бьётся как сумасшедшее, слабость»",
@@ -1279,6 +1311,7 @@ const SCENARIOS = [
 
   {
     id:"sc08_severe_asthma",
+    cluster:"resp",
     code:"Сценарий 8",
     maskTitle:"Мужчина 36 лет, тяжёлый приступ удушья",
     povod:"Повод: «Задыхается, ингалятор не помогает»",
@@ -1359,6 +1392,7 @@ const SCENARIOS = [
 
   {
     id:"sc09_pneum_sepsis",
+    cluster:"resp",
     code:"Сценарий 9",
     maskTitle:"Мужчина 66 лет, 4-й день высокая температура, кашель и одышка",
     povod:"Повод: «Температура 39, тяжело дышать, кашель»",
@@ -1437,6 +1471,88 @@ const SCENARIOS = [
     source:"Приказ ДЗМ № 535 от 18.05.2023, строка J13–J18 «Пневмония (внебольничная, госпитальная)» и строка «Инфекционно-токсический шок».",
     explain:"Типичная ловушка на линии — принять односторонние мелкопузырчатые хрипы при пневмонии за «воду в лёгких» (ХСН/ОЛЖН) и ввести фуросемид, о котором просит родственница. Различия чёткие: односторонняя локализация, звучные хрипы, «ржавая» мокрота, отсутствие отёков, t 39,1 °C и падение АД до 82/48 с мраморностью — это тяжёлая пневмония с переходом в септический шок, где нужны кислород, инфузия кристаллоидов и при рефрактерной гипотонии норэпинефрин.",
     diff:"Расхождение РФ ↔ международная практика: при t ≥ 38,5 °C и плевральной боли строка J13–J18 допускает кеторолак 30 мг в/в. В международных рекомендациях (Surviving Sepsis Campaign 2021) при сепсисе и гипоперфузии НПВС избегают из-за нефротоксичности и риска острого почечного повреждения, отдавая предпочтение парацетамолу и ранней инфузии с норэпинефрином."
+  },
+
+  {
+    id:"sc10_croup_peds",
+    cluster:"peds",
+    code:"Сценарий 10",
+    maskTitle:"Ребёнок 3 лет (15 кг), «лающий» кашель и шумный вдох ночью",
+    povod:"Повод: «Ребёнок 3 лет задыхается, лающий кашель»",
+    vignette:"Мальчик 3 лет, масса тела 15 кг, на руках у матери. Проснулся час назад с грубым «лающим» кашлем, осипшим голосом и шумным затруднённым вдохом. В покое слышен инспираторный стридор, втяжение ярёмной ямки и межреберий; при плаче дыхание заметно тяжелеет. Слюнотечения нет, рот закрыт, воду пить может.",
+    distractor:"Мать просит: «Посмотрите скорее горло ложечкой, может, там ангина? И давайте положим его на кровать, чтобы спокойно послушать!»",
+    initVitals:{ bp:"94/58", hr:"136", spo2:"91%", rr:"38", gluc:"5,1", temp:"37,9", gcs:"15 (беспокоен)" },
+    monWave:"tachy",
+    monDesc:"Синусовая тахикардия 136/мин, ритм правильный.",
+    o2Effect:{ spo2:"96%", msg:"Начата увлажнённая ингаляция кислорода (на руках у матери, не пугая ребёнка)." },
+    hints:[
+      "Грубый лающий кашель, осиплость, инспираторный стридор в покое с втяжением уступчивых мест, но без слюнотечения и с сохранным глотанием — острый обструктивный ларингит (круп) II степени (строка J05.0). Почему нельзя смотреть зев шпателем и укладывать на спину?",
+      "Строка J05.0 (круп II ст., ребёнок 15 кг): пульсоксиметрия, кислород (SpO₂ ≤ 93 %), будесонид 1 мг (2 мл) через небулайзер; при сохранении стридора — дексаметазон 0,2–0,6 мг/кг (= 3–9 мг) или преднизолон 1–3 мг/кг (= 15–45 мг) в/м или в/в + обязательная эвакуация в больницу (II–IV степень стеноза)."
+    ],
+    ndepsOverrides:{
+      budes:{ doses:[{u:"мг", min:1, max:1}, {u:"мл", min:2, max:2}], routes:["ингал"], speeds:["небулайзер"],
+              ref:"1 мг (2 мл) в разведении NaCl 0,9 % 2 мл через небулайзер (круп II ст., строка J05.0)" },
+      dexa: { doses:[{u:"мг", min:3, max:9}, {u:"мл", min:0.75, max:2.25}, {u:"мг/кг", min:0.2, max:0.6}],
+              routes:["в/м","в/в"], speeds:["болюс","медл_дробно","в_бедро"],
+              ref:"0,2–0,6 мг/кг (для 15 кг: 3–9 мг = 0,75–2,25 мл) в/м или в/в (строка J05.0, II ст.)" },
+      pred: { doses:[{u:"мг", min:15, max:45}, {u:"мл", min:0.5, max:1.5}, {u:"мг/кг", min:1, max:3}],
+              routes:["в/м","в/в"], speeds:["болюс","медл_дробно","в_бедро"],
+              ref:"1–3 мг/кг (для 15 кг: 15–45 мг = 0,5–1,5 мл) в/м или в/в (строка J05.0, II ст.)" }
+    },
+    findings:{
+      abc:"Ребёнок на руках у матери в вертикальном положении, беспокоен; слышен инспираторный стридор в покое, втяжение ярёмной ямки и межреберий; слюнотечения нет, поза не вынужденная (не «треножник»).",
+      bp1:"АД 94/58 мм рт. ст. (возрастная норма).",
+      rr:"ЧДД 38/мин, выраженный инспираторный стридор, дыхание проводится с обеих сторон равномерно, грубые проводные шумы с верхних дыхательных путей, влажных и сухих свистящих хрипов в нижних отделах нет.",
+      fet:"У ребёнка 3 лет проба форсированного выдоха невыполнима по возрасту.",
+      ecg:"ЭКГ 12 отв.: синусовая тахикардия 136/мин, возрастная норма, без патологии ST-T.",
+      q_chron:"Привит по возрасту (включая Hib-вакцину). Бронхиальной астмы, врождённых пороков сердца и аллергии нет; 15 кг.",
+      q_pain:"Боли в груди и животе нет; глотает глоток воды спокойно, без резкой боли.",
+      q_time:"Два дня насморк и температура 37,5–37,9 °C; час назад проснулся с лающим кашлем и шумным вдохом.",
+      q_meds:"Ничего не давали, кроме тёплого питья.",
+      q_allergy:"Аллергий нет, мелкие предметы в рот не брал (под присмотром матери).",
+      q_gi:"Стул и мочеиспускание обычные, рвоты не было.",
+      throat:"При попытке осмотреть зев шпателем ребёнок резко закричал, стридор и втяжение уступчивых мест усилились!"
+    },
+    afterAction:{
+      budes:{ spo2:"95%", rr:"32", msg:"После ингаляции будесонида 1 мг через небулайзер ребёнок успокоился, но умеренный инспираторный стридор в покое ещё сохраняется (эффект неполный — требуется системный ГКС)." },
+      dexa:{ spo2:"97%", rr:"28", hr:"122", msg:"Введён дексаметазон; состояние стабильное, готов к транспортировке в положении сидя на руках у матери." },
+      pred:{ spo2:"97%", rr:"28", hr:"122", msg:"Введён преднизолон; состояние стабильное, готов к транспортировке в положении сидя на руках у матери." }
+    },
+    mustDo:[
+      { id:"spo2", label:"Пульсоксиметрия", fatal:true,
+        why:"Обязательный шаг строки J05.0 приказа № 535." },
+      { id:"o2", label:"Оксигенотерапия (SpO₂ 91 % ≤ 93 %)", fatal:true,
+        why:"Строка J05.0 (круп II ст.): оксигенотерапия обязательна при SpO₂ ≤ 93 %." },
+      { id:"budes", label:"Будесонид 1 мг (2 мл) через небулайзер (в разведении NaCl 0,9 % 2 мл)", fatal:true,
+        why:"Строка J05.0 (круп II ст.): небулайзерная ингаляция будесонида 1 мг — первая линия терапии." },
+      { id:"dexa", alt:"pred", label:"Системный ГКС по массе 15 кг (дексаметазон 3–9 мг или преднизолон 15–45 мг в/м или в/в)", fatal:true,
+        why:"Строка J05.0 (круп II ст. при недостаточном эффекте небулайзера): преднизолон 1–3 мг/кг или дексаметазон 0,2–0,6 мг/кг в/м или в/в." },
+      { id:"q_chron", alt:"q_allergy", label:"Собрать анамнез (прививки от Hib / исключить инородное тело и аллергию)", fatal:false,
+        why:"Помогает разграничить вирусный круп, эпиглоттит, анафилаксию и аспирацию инородного тела." }
+    ],
+    strictBefore:[
+      { a:"budes", b:"dexa", label:"Небулизация будесонида проведена ДО системного ГКС (либо по оценке эффекта)", fatal:false }
+    ],
+    forbidden:[
+      { id:"throat", label:"Осмотр зева шпателем при стридоре и стенозе гортани", fatal:true,
+        why:"При стенозе гортани и подозрении на эпиглоттит/круп II–III ст. инструментальный осмотр зева провоцирует плач, ларингоспазм и полную обструкцию дыхательных путей (строка J05 прямо запрещает осмотр шпателем)." },
+      { id:"pos_legs", label:"Уложить ребёнка на спину (с поднятым ножным концом)", fatal:true,
+        why:"Горизонтальное положение и разлучение с матерью усиливают тревогу, приток крови к гортани и степень стеноза; ребёнок остаётся вертикально на руках у родителя." },
+      { id:"salb", label:"Сальбутамол вместо будесонида при вирусном крупе", fatal:false,
+        why:"При крупе отёк локализован в подскладковом пространстве гортани, а не в бронхах; β₂-агонист на подскладковый отёк не действует." }
+    ],
+    dxOptions:[
+      { id:"croup2", text:"Острый обструктивный ларингит (круп), стеноз гортани II степени (J05.0)", ok:true },
+      { id:"epiglot", text:"Острый эпиглоттит (J05)", ok:false },
+      { id:"ba_child", text:"Бронхиальная астма (J45)", ok:false }
+    ],
+    tacOptions:[
+      { id:"evac", text:"Медицинская эвакуация в больницу в положении сидя на руках у матери (при II–IV степени стеноза)", ok:true },
+      { id:"leave", text:"Оставить дома после ингаляции будесонида, актив в поликлинику", ok:false }
+    ],
+    source:"Приказ ДЗМ № 535 от 18.05.2023, раздел «Общая педиатрия», строки J05.0 «Острый обструктивный ларингит (круп)» и J05 «Эпиглоттит».",
+    explain:"У ребёнка 3 лет (15 кг) классическая картина вирусного крупа II степени (стридор в покое, втяжение уступчивых мест, SpO₂ 91 %, лающий кашель, без слюнотечения и дисфагии, привит от Hib). Две главные ловушки — полезть в горло шпателем и уложить на спину (оба действия способны перевести стеноз II степени в декомпенсацию). По строке J05.0: кислород (SpO₂ ≤ 93 %), будесонид 1 мг через небулайзер, при сохранении стридора — дексаметазон 0,2–0,6 мг/кг (3–9 мг) или преднизолон 1–3 мг/кг (15–45 мг) в/м или в/в и обязательная эвакуация в стационар.",
+    diff:"Расхождение РФ ↔ международная практика: по приказу № 535 при II степени крупа начинают с небулизации будесонида 1 мг, а системный ГКС добавляют при отсутствии эффекта (при III ст. — небулизация эпинефрина одновременно с будесонидом). В международных руководствах (NICE/AAP/UpToDate) дексаметазон 0,15–0,6 мг/кг внутрь или в/м дают сразу всем детям с крупом любой тяжести как основу терапии, а небулизацию адреналина — при умеренном и тяжёлом стридоре в покое."
   }
 ];
 
@@ -1478,29 +1594,67 @@ function showView(id){
 /* =====================================================================
    ЭКРАН 1: КАТАЛОГ
 ===================================================================== */
+let curCluster = "all";
+
+function makeScenarioCard(sc){
+  const hist = stats.attempts.filter(a=>a.id===sc.id);
+  const last = hist[hist.length-1];
+  const badge = !last ? `<span class="sc-stat new">Не пройден</span>`
+    : last.pass ? `<span class="sc-stat pass">Зачёт (${hist.length})</span>`
+                : `<span class="sc-stat fail">Незачёт (${hist.length})</span>`;
+  const div = document.createElement("div");
+  div.className = "sc-card";
+  div.innerHTML = `
+    <div class="sc-head"><span class="sc-tag">${sc.code}</span>${badge}</div>
+    <div class="sc-title">${sc.maskTitle}</div>
+    <div class="sc-povod">${sc.povod}</div>
+    <div class="sc-foot">
+      <span>${hist.length ? "Попыток: " + hist.length : "Новый вызов"}</span>
+      <button class="pill acc">Начать вызов</button>
+    </div>`;
+  div.querySelector("button").onclick = ()=>{ runMode="list"; startScenario(sc); };
+  return div;
+}
+
 function renderHome(){
   showView("viewHome");
   setNavActive("home");
+
+  // Фильтры кластеров
+  const fltEl = document.getElementById("clusterFilters");
+  fltEl.innerHTML = "";
+  const allBtn = document.createElement("button");
+  allBtn.className = "flt" + (curCluster==="all" ? " on" : "");
+  allBtn.innerHTML = `Все кластеры <small>${SCENARIOS.length}</small>`;
+  allBtn.onclick = ()=>{ curCluster = "all"; renderHome(); };
+  fltEl.appendChild(allBtn);
+
+  CLUSTERS.forEach(cl=>{
+    const cnt = SCENARIOS.filter(s=>s.cluster===cl.id).length;
+    const b = document.createElement("button");
+    b.className = "flt" + (curCluster===cl.id ? " on" : "");
+    b.innerHTML = `${cl.short} <small>${cnt}</small>`;
+    b.onclick = ()=>{ curCluster = cl.id; renderHome(); };
+    fltEl.appendChild(b);
+  });
+
+  // Секции кластеров
   const wrap = document.getElementById("cardsWrap");
   wrap.innerHTML = "";
-  SCENARIOS.forEach(sc=>{
-    const hist = stats.attempts.filter(a=>a.id===sc.id);
-    const last = hist[hist.length-1];
-    const badge = !last ? `<span class="sc-stat new">Не пройден</span>`
-      : last.pass ? `<span class="sc-stat pass">Зачёт (${hist.length})</span>`
-                  : `<span class="sc-stat fail">Незачёт (${hist.length})</span>`;
-    const div = document.createElement("div");
-    div.className = "sc-card";
-    div.innerHTML = `
-      <div class="sc-head"><span class="sc-tag">${sc.code}</span>${badge}</div>
-      <div class="sc-title">${sc.maskTitle}</div>
-      <div class="sc-povod">${sc.povod}</div>
-      <div class="sc-foot">
-        <span>${hist.length ? "Попыток: " + hist.length : "Новый вызов"}</span>
-        <button class="pill acc">Начать вызов</button>
-      </div>`;
-    div.querySelector("button").onclick = ()=>{ runMode="list"; startScenario(sc); };
-    wrap.appendChild(div);
+  const listCl = curCluster === "all" ? CLUSTERS : CLUSTERS.filter(c=>c.id===curCluster);
+  listCl.forEach(cl=>{
+    const scs = SCENARIOS.filter(s=>s.cluster===cl.id);
+    if(!scs.length) return;
+    const passedCnt = scs.filter(s=>{
+      const h = stats.attempts.filter(a=>a.id===s.id);
+      return h.length && h[h.length-1].pass;
+    }).length;
+    const sec = document.createElement("div");
+    sec.className = "cl-sec";
+    sec.innerHTML = `<div class="cl-head"><b>${cl.title}</b><span>сценариев: ${scs.length} · закрыто: ${passedCnt}</span></div><div class="cards"></div>`;
+    const grid = sec.querySelector(".cards");
+    scs.forEach(sc=>grid.appendChild(makeScenarioCard(sc)));
+    wrap.appendChild(sec);
   });
 }
 
@@ -1708,6 +1862,7 @@ function executeAction(act, ndeps){
     spo2:     ()=>`SpO₂ ${st.measured.spo2}, ЧСС ${st.measured.hr}/мин.`,
     rr:       ()=>`ЧДД ${st.measured.rr}/мин, дыхание проводится с обеих сторон, патологических хрипов нет.`,
     fet:      ()=>`Форсированный выдох: свистящих хрипов нет, FET 3,5–4 с (признаков скрытой обструкции нет).`,
+    throat:   ()=>`Зев спокойный, миндалины не увеличены, налётов и отёка язычка нет.`,
     gluc:     ()=>`Глюкоза крови: ${st.measured.gluc} ммоль/л.`,
     temp:     ()=>`Температура тела: ${st.measured.temp} °C.`,
     ecg:      ()=>`ЭКГ 12 отв.: ритм по монитору — ${st.monDesc} Острых ишемических изменений ST-T нет.`,
@@ -1926,7 +2081,7 @@ function renderRun(){
    ПРОВЕРКА НДЕПС И ЗАКРЫТИЕ ВЫЗОВА (без двойного счёта ошибок!)
 ===================================================================== */
 function checkNdeps(id, ndeps){
-  const rule = NDEPS_RULES[id];
+  const rule = (cur && cur.ndepsOverrides && cur.ndepsOverrides[id]) || NDEPS_RULES[id];
   if(!rule || !ndeps) return { ok:true };
   const errs = [];
   const doseMatch = rule.doses.some(d => d.u === ndeps.unit && ndeps.dose >= d.min && ndeps.dose <= d.max);
