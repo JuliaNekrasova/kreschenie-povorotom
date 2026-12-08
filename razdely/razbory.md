@@ -9,7 +9,7 @@ title: Клинические разборы
 
 Разборы реальных вызовов: презентация случая, предварительные вопросы для размышления, теория по разбираемому вопросу, анализ случая и его исход. Материалы перечислены от новых к более ранним.
 
-Материалов в разделе: 27.
+Материалов в разделе: 26.
 
 <table width="100%">
 <thead><tr><th width="28%"><img src="../assets/spacer.png" width="280" height="1" alt="">Материал</th><th width="44%"><img src="../assets/spacer.png" width="440" height="1" alt="">О чём</th><th width="12%"><img src="../assets/spacer.png" width="120" height="1" alt="">Версия</th><th width="16%"><img src="../assets/spacer.png" width="160" height="1" alt="">Файл</th></tr></thead>
@@ -25,7 +25,6 @@ title: Клинические разборы
 <tr><td><strong>Аллергический отёк верхних дыхательных путей</strong></td><td>Анафилаксия без шока: угроза дыхательная, а не сосудистая. Арифметика доз эпинефрина, доказательность глюкокортикоидов и хлоропирамина, брадикининовый отёк на ингибиторах АПФ</td><td>1.0 · 17.09.2026</td><td><a href="../razbory/allergicheskiy_otek_vdp/allergicheskiy_otek_vdp.pdf">PDF, A4, 18 стр.</a></td></tr>
 <tr><td><strong>Доброкачественное пароксизмальное позиционное головокружение</strong></td><td>Каналолитиаз заднего и горизонтального каналов, пробы Дикса — Холлпайка и roll-тест, маневры Эпли, Семона и barbecue roll, границы применимости HINTS</td><td>1.1 · 08.09.2026</td><td><a href="../razbory/dppg/dppg.pdf">PDF, A4, 25 стр.</a></td></tr>
 <tr><td><strong>Острые тонзиллиты</strong></td><td>Формы ангины, дифтерия, мононуклеоз, тонзиллолиты, синдром Лемьера; случай с лихорадкой 9 дней и односторонней болью в шее</td><td>1.0 · 03.09.2026</td><td><a href="../razbory/ostrye_tonzillity/ostrye_tonzillity.pdf">PDF, A4, 37 стр.</a></td></tr>
-<tr><td><strong>Тахисистолия при фибрилляции предсердий</strong></td><td>Падение давления при частоте 160: диастола, механизм Франка — Старлинга, дефицит пульса; метопролол и отсутствие числового порога гипотонии в приказе</td><td>1.0 · 29.08.2026</td><td><a href="../razbory/fp_tahisistoliya_gipotoniya/fp_tahisistoliya_gipotoniya.pdf">PDF, A4, 14 стр.</a></td></tr>
 <tr><td><strong>Сыпь у беременных</strong></td><td>Дифференциальная диагностика зудящих дерматозов беременности: PUPPP, пемфигоид беременных, холестаз, псориаз, инфекционные сыпи</td><td>1.1 · 29.08.2026</td><td><a href="../razbory/sypy_beremennykh/sypy_beremennykh.pdf">PDF, A4, 13 стр.</a></td></tr>
 <tr><td><strong>Высокоэнергетическая травма</strong></td><td>Механизм как диагностический инструмент, осмотр по ITLS, переломы позвоночника и таза, лёгкая ЧМТ при ШКГ 15, классы кровопотери, damage control</td><td>1.5 · 19.08.2026</td><td><a href="../razbory/vysokoenergeticheskaya_travma/vysokoenergeticheskaya_travma.pdf">PDF, A4, 22 стр.</a></td></tr>
 <tr><td><strong>Боль в груди после инвазивного вмешательства на сердце</strong></td><td>Катетерная аблация, ЧКВ, имплантация устройств: осложнения по срокам от вмешательства, объём осмотра, доступный выездной бригаде</td><td>1.2 · 16.08.2026</td><td><a href="../razbory/bol_v_grudi_posle_invazivnoy_kardiologii/bol_v_grudi_posle_invazivnoy_kardiologii.pdf">PDF, A4, 24 стр.</a></td></tr>

@@ -18,7 +18,7 @@
 <div class="razdely">
 <div class="razdel">
 <h3><a href="https://julianekrasova.github.io/kreschenie-povorotom/razdely/razbory.html">Клинические разборы</a></h3>
-<span class="kolvo">27 материалов</span>
+<span class="kolvo">26 материалов</span>
 <p>Реальные вызовы: случай, вопросы до разбора, теория, исход</p>
 </div>
 <div class="razdel">
@@ -82,7 +82,7 @@
 </tbody>
 </table>
 
-Последние материалы раздела. Полный список — 27 материалов — на странице [«Клинические разборы»](https://julianekrasova.github.io/kreschenie-povorotom/razdely/razbory.html).
+Последние материалы раздела. Полный список — 26 материалов — на странице [«Клинические разборы»](https://julianekrasova.github.io/kreschenie-povorotom/razdely/razbory.html).
 
 <a id="ekg-cases"></a>
 ## ЭКГ кейсы
