@@ -6,13 +6,13 @@
      не обновления версий. При добавлении новой записи последняя
      удаляется: список всегда семь пунктов. -->
 <p class="novoe"><span class="metka">Новое:</span>
+<a href="chtenie/klub_02_golovokruzhenie/klub_02_golovokruzhenie.pdf">Журнальный клуб, выпуск 2: острое головокружение</a> — журнальный клуб <span class="data">08.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/fp_skrytaya_hsn/fp_skrytaya_hsn.pdf">Фибрилляция предсердий на фоне сердечной недостаточности</a> — клинические разборы <span class="data">08.12.2026</span><span class="razdelitel">·</span>
 <a href="https://julianekrasova.github.io/kreschenie-povorotom/uchebnye/liniya_trenazher/liniya_trenazher.html">Тренажёр алгоритмов СМП «ЛИНИЯ»</a> — учебные материалы <span class="data">05.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/astma_pod_maskoy_pnevmonii/astma_pod_maskoy_pnevmonii.pdf">Скрытая бронхиальная обструкция у лихорадящего пациента</a> — клинические разборы <span class="data">01.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/chrezvertelnyy_perelom/chrezvertelnyy_perelom.pdf">Чрезвертельный перелом</a> — клинические разборы <span class="data">25.11.2026</span><span class="razdelitel">·</span>
 <a href="razbory/zhizneugrozhayushchaya_astma/zhizneugrozhayushchaya_astma.pdf">Жизнеугрожающая астма</a> — клинические разборы <span class="data">23.11.2026</span><span class="razdelitel">·</span>
-<a href="https://julianekrasova.github.io/kreschenie-povorotom/chtenie/lit_02_idiot/lit_02_idiot.html">Литературная виньетка 2: «Идиот» Ф.М. Достоевского</a> — журнальный клуб <span class="data">20.11.2026</span><span class="razdelitel">·</span>
-<a href="https://julianekrasova.github.io/kreschenie-povorotom/chtenie/lit_01_tsitadel/lit_01_tsitadel.html">Литературная виньетка 1: «Цитадель» А. Кронина</a> — журнальный клуб <span class="data">20.11.2026</span>
+<a href="https://julianekrasova.github.io/kreschenie-povorotom/chtenie/lit_02_idiot/lit_02_idiot.html">Литературная виньетка 2: «Идиот» Ф.М. Достоевского</a> — журнальный клуб <span class="data">20.11.2026</span>
 </p>
 
 <div class="razdely">
@@ -63,7 +63,7 @@
 </div>
 <div class="razdel">
 <h3><a href="#chtenie">Журнальный клуб</a></h3>
-<span class="kolvo">6 материалов</span>
+<span class="kolvo">7 материалов</span>
 <p>Литература по разделам медицины, книги о профессии, разборы статей и подкастов, литературные виньетки</p>
 </div>
 </div>
@@ -286,6 +286,7 @@
 <table width="100%">
 <thead><tr><th width="28%"><img src="assets/spacer.png" width="280" height="1" alt="">Материал</th><th width="44%"><img src="assets/spacer.png" width="440" height="1" alt="">О чём</th><th width="12%"><img src="assets/spacer.png" width="120" height="1" alt="">Версия</th><th width="16%"><img src="assets/spacer.png" width="160" height="1" alt="">Файл</th></tr></thead>
 <tbody>
+<tr><td><strong>Острое головокружение: четырёхшаговый подход к эпизодическому и постоянному вертиго</strong></td><td>Разбор двух выпусков подкаста Emergency Medicine Cases (224 и 225): красные флаги и «пять D», временной профиль и провокация, проба Дикса — Холлпайка и маневр Эпли, методика HINTS+, ограничения КТ и ранней МРТ, сопоставление с приказом ДЗМ № 535</td><td>1.0 · 08.12.2026</td><td><a href="chtenie/klub_02_golovokruzhenie/klub_02_golovokruzhenie.pdf">PDF, A4, 16 стр.</a></td></tr>
 <tr><td><strong>Литературная виньетка 2. «Идиот» Ф.М. Достоевского: приступ на лестнице</strong></td><td>Фрагмент романа и вопросы к нему; разбор: фокальный приступ с переходом в билатеральный тонико-клонический, экстатическая аура, иктальный крик, оценка больного после приступа с травмой головы</td><td>1.0 · 20.11.2026</td><td><a href="https://julianekrasova.github.io/kreschenie-povorotom/chtenie/lit_02_idiot/lit_02_idiot.html">HTML, со схемой</a></td></tr>
 <tr><td><strong>Литературная виньетка 1. «Цитадель» А. Кронина: сыпь на ладонях</strong></td><td>Фрагмент романа и вопросы к нему; разбор: дифференциальный ряд псориазиформной сыпи ладоней, элиминационная диета А. Роу, ошибка post hoc</td><td>1.0 · 20.11.2026</td><td><a href="https://julianekrasova.github.io/kreschenie-povorotom/chtenie/lit_01_tsitadel/lit_01_tsitadel.html">HTML, с иллюстрациями</a></td></tr>
 <tr><td><strong>Остановка сердца: что изменилось после рекомендаций 2025 года</strong></td><td>Разбор двух выпусков подкаста Emergency Medicine Cases: компрессии, капнометрия, вентиляция, дефибрилляция, препараты, прекращение реанимации, ведение после восстановления кровообращения</td><td>1.1 · 12.09.2026</td><td><a href="chtenie/klub_01_ostanovka_serdtsa/klub_01_ostanovka_serdtsa.pdf">PDF, A4, 13 стр.</a></td></tr>
