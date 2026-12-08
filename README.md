@@ -6,19 +6,19 @@
      не обновления версий. При добавлении новой записи последняя
      удаляется: список всегда семь пунктов. -->
 <p class="novoe"><span class="metka">Новое:</span>
+<a href="razbory/fp_skrytaya_hsn/fp_skrytaya_hsn.pdf">Фибрилляция предсердий на фоне нераспознанной сердечной недостаточности</a> — клинические разборы <span class="data">08.12.2026</span><span class="razdelitel">·</span>
 <a href="https://julianekrasova.github.io/kreschenie-povorotom/uchebnye/liniya_trenazher/liniya_trenazher.html">Тренажёр алгоритмов СМП «ЛИНИЯ»</a> — учебные материалы <span class="data">05.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/astma_pod_maskoy_pnevmonii/astma_pod_maskoy_pnevmonii.pdf">Скрытая бронхиальная обструкция у лихорадящего пациента</a> — клинические разборы <span class="data">01.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/chrezvertelnyy_perelom/chrezvertelnyy_perelom.pdf">Чрезвертельный перелом</a> — клинические разборы <span class="data">25.11.2026</span><span class="razdelitel">·</span>
 <a href="razbory/zhizneugrozhayushchaya_astma/zhizneugrozhayushchaya_astma.pdf">Жизнеугрожающая астма</a> — клинические разборы <span class="data">23.11.2026</span><span class="razdelitel">·</span>
 <a href="https://julianekrasova.github.io/kreschenie-povorotom/chtenie/lit_02_idiot/lit_02_idiot.html">Литературная виньетка 2: «Идиот» Ф.М. Достоевского</a> — журнальный клуб <span class="data">20.11.2026</span><span class="razdelitel">·</span>
-<a href="https://julianekrasova.github.io/kreschenie-povorotom/chtenie/lit_01_tsitadel/lit_01_tsitadel.html">Литературная виньетка 1: «Цитадель» А. Кронина</a> — журнальный клуб <span class="data">20.11.2026</span><span class="razdelitel">·</span>
-<a href="uchebnye/predel_prochnosti_plan/predel_prochnosti_plan.pdf">План курса «Предел прочности»</a> — учебные материалы <span class="data">14.11.2026</span>
+<a href="https://julianekrasova.github.io/kreschenie-povorotom/chtenie/lit_01_tsitadel/lit_01_tsitadel.html">Литературная виньетка 1: «Цитадель» А. Кронина</a> — журнальный клуб <span class="data">20.11.2026</span>
 </p>
 
 <div class="razdely">
 <div class="razdel">
 <h3><a href="https://julianekrasova.github.io/kreschenie-povorotom/razdely/razbory.html">Клинические разборы</a></h3>
-<span class="kolvo">26 материалов</span>
+<span class="kolvo">27 материалов</span>
 <p>Реальные вызовы: случай, вопросы до разбора, теория, исход</p>
 </div>
 <div class="razdel">
@@ -76,13 +76,13 @@
 <table width="100%">
 <thead><tr><th width="28%"><img src="assets/spacer.png" width="280" height="1" alt="">Материал</th><th width="44%"><img src="assets/spacer.png" width="440" height="1" alt="">О чём</th><th width="12%"><img src="assets/spacer.png" width="120" height="1" alt="">Версия</th><th width="16%"><img src="assets/spacer.png" width="160" height="1" alt="">Файл</th></tr></thead>
 <tbody>
+<tr><td><strong>Фибрилляция предсердий на фоне нераспознанной сердечной недостаточности</strong></td><td>Вызов в поликлинику к мужчине 64 лет: фибрилляция предсердий с частотой 150 в минуту, отёк лёгких во время инфузии амиодарона, синхронизированная электроимпульсная терапия 100 Дж, фракция выброса 27 %</td><td>1.0 · 08.12.2026</td><td><a href="razbory/fp_skrytaya_hsn/fp_skrytaya_hsn.pdf">PDF, A4, 15 стр.</a></td></tr>
 <tr><td><strong>Скрытая бронхиальная обструкция у лихорадящего пациента</strong></td><td>Вызов к маломобильному мужчине 74 лет с ожирением на третьи сутки лихорадки: базальная крепитация без свистящих хрипов, диагноз пневмонии на догоспитальном этапе и неуточнённая бронхиальная астма в стационаре</td><td>1.0 · 01.12.2026</td><td><a href="razbory/astma_pod_maskoy_pnevmonii/astma_pod_maskoy_pnevmonii.pdf">PDF, A4, 20 стр.</a></td></tr>
 <tr><td><strong>Чрезвертельный перелом</strong></td><td>Вызов к женщине 100 лет после падения дома: перелом проксимального отдела бедренной кости без укорочения и ротации на фоне декомпенсации сердечной недостаточности, пациентка оставлена на месте; классификация, частота, рентгенонегативные переломы, падение как симптом</td><td>1.5 · 25.11.2026</td><td><a href="razbory/chrezvertelnyy_perelom/chrezvertelnyy_perelom.pdf">PDF, A4, 15 стр.</a></td></tr>
-<tr><td><strong>Жизнеугрожающая астма</strong></td><td>Повторный вызов к женщине 32 лет со смешанной бронхиальной астмой через семь часов после отказа от эвакуации: гипоксемия, динамическая гиперинфляция, масочная вентиляция, электрокардиографические признаки перегрузки правых отделов</td><td>1.1 · 25.11.2026</td><td><a href="razbory/zhizneugrozhayushchaya_astma/zhizneugrozhayushchaya_astma.pdf">PDF, A4, 20 стр.</a></td></tr>
 </tbody>
 </table>
 
-Последние материалы раздела. Полный список — 26 материалов — на странице [«Клинические разборы»](https://julianekrasova.github.io/kreschenie-povorotom/razdely/razbory.html).
+Последние материалы раздела. Полный список — 27 материалов — на странице [«Клинические разборы»](https://julianekrasova.github.io/kreschenie-povorotom/razdely/razbory.html).
 
 <a id="ekg-cases"></a>
 ## ЭКГ кейсы
