@@ -779,6 +779,28 @@ body { padding-right: 34px; }
 .kons-sovet .stroka:last-child { margin-bottom: 0; }
 .kons-sovet .stroka b { display: block; }
 .kons-sovet .istochnik { font-size: 13px; color: #5b6b7c; margin-top: 2px; }
+.kons-ishod { display: flex; gap: 6px; margin-top: 6px; flex-wrap: wrap; }
+.kons-ishod button {
+    flex: 1 1 0; min-width: 96px; padding: 9px 8px; border: 1.5px solid #b9cbdd;
+    border-radius: 8px; background: #fff; color: #14304d; font: 600 13.5px/1.2 -apple-system, "Segoe UI", Roboto, sans-serif;
+    cursor: pointer; text-align: center;
+}
+.kons-ishod button.on { background: #14304d; color: #fff; border-color: #14304d; }
+.kons-ishod button.on[data-ishod="vezem"] { background: #1f5c99; border-color: #1f5c99; }
+.kons-ishod button.on[data-ishod="otkaz"] { background: #8a5a00; border-color: #8a5a00; }
+.kons-ishod button.on[data-ishod="ostavlyaem"] { background: #2e6b4e; border-color: #2e6b4e; }
+.kons-ishod-podskazka { font-size: 12.5px; color: #5b6b7c; margin: 5px 0 6px; line-height: 1.35; }
+.kons-sovet.nuzhno { background: #fff4ec; border: 1.5px solid #d96b27; }
+.kons-sovet.chisto { background: #eef9f2; border: 1.5px solid #2e8b57; }
+.kons-sovet.vopros { background: #f3f8ff; border: 1px solid #b9cbdd; }
+.kons-sovet .verdikt { font-weight: 700; font-size: 15px; margin-bottom: 6px; }
+.kons-sovet.nuzhno .verdikt { color: #a63a00; }
+.kons-sovet.chisto .verdikt { color: #1c643c; }
+.kons-sovet.vopros .verdikt { color: #14304d; }
+.kons-gruppa.skryta { display: none; }
+.kons-punkt.skryt { display: none; }
+.kons-sbros { margin-top: 8px; padding: 6px 12px; font-size: 13px; border: 1px solid #b9cbdd; border-radius: 6px; background: #fff; color: #36506b; cursor: pointer; }
+
 </style>
 </head><body>
 <header>
@@ -798,7 +820,7 @@ body { padding-right: 34px; }
 <details class="shag" data-nomer="3"><summary><span class="nomer">3</span><span class="zag">«Прибытие»</span><span class="strela">›</span><span class="gotovo" onclick="event.preventDefault();event.stopPropagation();otmetit('3',this)">✔</span></summary><div class="telo"><ul><li class="punkt"><input type="checkbox" class="chek" data-shag="3" data-idx="0" onchange="otmetitPunkt(this)"><span>Нажать <b>«Прибытие»</b> и запустить таймер: норматив на вызове <b>30–40 минут</b>.</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="3" data-idx="1" onchange="otmetitPunkt(this)"><span><b>СИЗ</b> — по ситуации.</span></li></ul><div class="kartochki"><button onclick="pokazatKartochku('61')">61 · Отказы и подписи</button></div><div class="taymer-blok"><span class="tablo" id="tablo-vyzov">40:00</span><button id="knopka-vyzov" onclick="pereklyuchitTaymer('vyzov')">Старт</button><span style="font-size:13px;color:#5b6b7c">На вызове · 30/40 мин</span></div></div></details>
 <details class="shag" data-nomer="4"><summary><span class="nomer">4</span><span class="zag">Анамнез и осмотр</span><span class="strela">›</span><span class="gotovo" onclick="event.preventDefault();event.stopPropagation();otmetit('4',this)">✔</span></summary><div class="telo"><div class="krasnoe">Новой находкой — поделиться с напарником сразу.<small>Пока её можно учесть в осмотре и тактике.</small></div><ul><li class="punkt"><input type="checkbox" class="chek" data-shag="4" data-idx="2" onchange="otmetitPunkt(this)"><span><b>Информированное добровольное согласие</b> на медицинское вмешательство — до начала осмотра.</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="4" data-idx="0" onchange="otmetitPunkt(this)"><span>Анамнез — <b>SAMPLE</b>, осмотр — <button type="button" class="ref-karta" onclick="osmOtkryt()">ABCDE</button>, дифференциальный диагноз.</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="4" data-idx="1" onchange="otmetitPunkt(this)"><span>Передача ЭКП.</span></li></ul><ul class="zametki"><li>Ребёнок до года — описать родничок.</li><li><b>ВАШ</b> пишется при: <b>травмах · невралгии · онкологии · ожогах</b> → карточка 05.</li><li>Аллергия: при аллергическом диагнозе «аллергию отрицает» <b>не нажимать</b>.</li><li>Беременность: с 12 недель — ВДМ и выделения; с 22 недель — плюс положение, предлежание, ЧСС плода.</li><li>Сезонный травматизм (гололёд): в карте отметка, адрес места получения травмы, согласие на передачу данных.</li><li>Боль в жалобах: характер, локализация, интенсивность, иррадиация, с чем связана, чем купируется.</li></ul><div class="kartochki"><button onclick="osmOtkryt()">ABCDE · осмотр</button><button onclick="pokazatKartochku('77')">77 · Одышка: не пропустить</button><button onclick="pokazatKartochku('05')">05 · Шкалы боли</button><button onclick="pokazatKartochku('21')">21 · Асцит</button><button onclick="pokazatKartochku('22')">22 · Инсульт</button><button onclick="pokazatKartochku('23')">23 · RASS</button><button onclick="pokazatKartochku('24')">24 · Шкала комы Глазго (взрослые)</button><button onclick="pokazatKartochku('25')">25 · NEWS</button><button onclick="pokazatKartochku('26')">26 · ПДР</button><button onclick="pokazatKartochku('27')">27 · ВДМ</button><button onclick="pokazatKartochku('28')">28 · ИМТ</button><button onclick="pokazatKartochku('29')">29 · Апгар</button><button onclick="pokazatKartochku('30')">30 · Westley</button><button onclick="pokazatKartochku('31')">31 · Женева (ТЭЛА)</button><button onclick="pokazatKartochku('32')">32 · Wells (DVT)</button><button onclick="pokazatKartochku('33')">33 · CRB-65</button><button onclick="pokazatKartochku('34')">34 · Альварадо</button><button onclick="pokazatKartochku('11')">11 · БА · ХОБЛ · пневмония</button><button onclick="pokazatKartochku('35')">35 · ШОКС</button><button onclick="pokazatKartochku('40')">40 · Экспресс-тестирование</button><button onclick="pokazatKartochku('41')">41 · Дегидратация</button><button onclick="pokazatKartochku('51')">51 · Нормы у детей</button><button onclick="pokazatKartochku('54')">54 · ОДН · степени</button><button onclick="pokazatKartochku('60')">60 · СД у детей</button><button onclick="pokazatKartochku('62')">62 · Кровотечение из ВРВП</button></div></div></details>
 <details class="shag" data-nomer="5"><summary><span class="nomer">5</span><span class="zag">Постановка диагноза</span><span class="strela">›</span><span class="gotovo" onclick="event.preventDefault();event.stopPropagation();otmetit('5',this)">✔</span></summary><div class="telo"><div class="krasnoe">Три опасные альтернативы: исключены?<small>Наиболее опасные состояния при данной жалобе рассматриваются и при ясном рабочем диагнозе. Пока альтернатива не исключена, диагноз остаётся рабочим.</small></div><div class="krasnoe">Провоцирующий фактор: почему сейчас?<small>Инфекция, ТЭЛА, ишемия, кровопотеря, отмена или передозировка препарата, алкоголь, электролиты.</small></div><ul><li class="punkt"><input type="checkbox" class="chek" data-shag="5" data-idx="2" onchange="otmetitPunkt(this)"><span>Взять код станции и формулировку из нужной карточки.</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="5" data-idx="1" onchange="otmetitPunkt(this)"><span>Осложнения — в диагноз обязательно. Второй диагноз — только если лечил.</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="5" data-idx="0" onchange="otmetitPunkt(this)"><span>Диагноз с заглавной, диагнозы разделять точкой, код МКБ не копировать.</span></li></ul><ul class="zametki"><li>Повод не совпал с жалобами и осмотром — отметить в карте как «боли в животе отрицает», «ангинозные боли отрицает» и пр.</li></ul><div class="kartochki"><button onclick="pokazatKartochku('04')">04 · Диагноз · повод</button><button onclick="pokazatKartochku('08')">08 · ГБ · коды</button><button onclick="pokazatKartochku('75')">75 · ХСН · тахикардия · гипотония</button><button onclick="pokazatKartochku('11')">11 · БА · ХОБЛ · пневмония</button><button onclick="pokazatKartochku('02')">02 · Акушерство</button><button onclick="pokazatKartochku('06')">06 · Аллергия</button><button onclick="pokazatKartochku('09')">09 · Констатация</button><button onclick="pokazatKartochku('19')">19 · Заболевания периферической нервной системы</button><button onclick="pokazatKartochku('20')">20 · Заболевания кожи</button><button onclick="pokazatKartochku('46')">46 · Травмы: описание</button><button onclick="pokazatKartochku('53')">53 · Ожоги у детей</button><button onclick="pokazatKartochku('60')">60 · СД у детей</button><button onclick="pokazatKartochku('62')">62 · Кровотечение из ВРВП</button><button onclick="pokazatKartochku('64')">64 · Инфекции</button></div></div></details>
-<details class="shag" data-nomer="6" data-vopros="1"><summary><span class="nomer">6</span><span class="zag">Консилиум по диагнозу и тактике?</span><span class="strela">›</span><span class="gotovo" onclick="event.preventDefault();event.stopPropagation();otmetit('6',this)">✔</span></summary><div class="telo"><div class="krasnoe">Есть сомнение — сказать до решения.<small>«Меня беспокоит…» → «Мне некомфортно…» → «Это небезопасно». С опорой на то, что видно и измерено.</small></div><ul><li class="punkt"><input type="checkbox" class="chek" data-shag="6" data-idx="0" onchange="otmetitPunkt(this)"><span>Проверить список показаний к дистанционному консилиуму.</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="6" data-idx="1" onchange="otmetitPunkt(this)"><span>Профильные консультанты: акушер-гинеколог · психиатр · реаниматолог ЦКС · токсиколог.</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="6" data-idx="2" onchange="otmetitPunkt(this)"><span>Отказ от эвакуации — сначала стоп-перечень (карточка 76).</span></li></ul><div class="konsilium" id="konsilium"><label>Возраст, лет<input id="kons-vozrast" type="number" min="0" max="120" inputmode="numeric" oninput="sovetKonsiliuma()"></label><label>Диагноз или повод<input id="kons-diagnoz" type="text" autocomplete="off" oninput="sovetKonsiliuma()"></label><label>Место<select id="kons-mesto" onchange="sovetKonsiliuma()"><option value="">не выбрано</option><option value="dom">Дом</option><option value="ulica">Улица</option><option value="fsin">МВД / ФСИН</option></select></label><div id="kons-gruppy"></div><div id="kons-sovet" class="kons-sovet"></div></div><div class="kartochki"><button onclick="pokazatKartochku('76')">76 · Стоп перед отказом</button><button onclick="vzrTrevogiOtkryt()">Семь тревог · взрослые</button><button onclick="pokazatKartochku('16')">16 · Консилиум: диагноз</button><button onclick="pokazatKartochku('17')">17 · Консилиум: госпитализация</button></div></div></details>
+<details class="shag" data-nomer="6" data-vopros="1"><summary><span class="nomer">6</span><span class="zag">Консилиум по диагнозу и тактике?</span><span class="strela">›</span><span class="gotovo" onclick="event.preventDefault();event.stopPropagation();otmetit('6',this)">✔</span></summary><div class="telo"><div class="krasnoe">Есть сомнение — сказать до решения.<small>«Меня беспокоит…» → «Мне некомфортно…» → «Это небезопасно». С опорой на то, что видно и измерено.</small></div><ul><li class="punkt"><input type="checkbox" class="chek" data-shag="6" data-idx="0" onchange="otmetitPunkt(this)"><span>Проверить список показаний к дистанционному консилиуму.</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="6" data-idx="1" onchange="otmetitPunkt(this)"><span>Профильные консультанты: акушер-гинеколог · психиатр · реаниматолог ЦКС · токсиколог.</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="6" data-idx="2" onchange="otmetitPunkt(this)"><span>Отказ от эвакуации — сначала стоп-перечень (карточка 76).</span></li></ul><div class="konsilium" id="konsilium"><label>1. Тактика по пациенту</label><input type="hidden" id="kons-ishod" value=""><div class="kons-ishod" id="kons-ishod-knopki"><button type="button" data-ishod="vezem" onclick="konsVybratIshod('vezem')">Везём<br><span style="font-weight:400;font-size:11.5px">приказ 1720</span></button><button type="button" data-ishod="otkaz" onclick="konsVybratIshod('otkaz')">Отказ от эвакуации<br><span style="font-weight:400;font-size:11.5px">код 35 / 27</span></button><button type="button" data-ishod="ostavlyaem" onclick="konsVybratIshod('ostavlyaem')">Оставляем дома<br><span style="font-weight:400;font-size:11.5px">код 34 · приказ 830</span></button></div><div id="kons-ishod-podskazka" class="kons-ishod-podskazka">Выберите тактику — ниже останутся только пункты, которые действуют в этой ветке.</div><label>2. Возраст, лет<input id="kons-vozrast" type="number" min="0" max="120" inputmode="numeric" oninput="sovetKonsiliuma()"></label><label>3. Диагноз или повод<input id="kons-diagnoz" type="text" autocomplete="off" placeholder="например: острый синусит, ушиб, К59.9" oninput="sovetKonsiliuma()"></label><label>Место<select id="kons-mesto" onchange="sovetKonsiliuma()"><option value="">не выбрано</option><option value="dom">Дом</option><option value="ulica">Улица</option><option value="fsin">МВД / ФСИН</option></select></label><div id="kons-sovet" class="kons-sovet vopros"></div><div id="kons-gruppy"></div><button type="button" class="kons-sbros" onclick="konsSbros()">Сбросить проверку</button></div><div class="kartochki"><button onclick="pokazatKartochku('76')">76 · Стоп перед отказом</button><button onclick="vzrTrevogiOtkryt()">Семь тревог · взрослые</button><button onclick="pokazatKartochku('16')">16 · Консилиум: диагноз</button><button onclick="pokazatKartochku('17')">17 · Консилиум: госпитализация</button></div></div></details>
 <details class="shag" data-nomer="7" data-vybor="1"><summary><span class="nomer">7</span><span class="zag">Терапия</span><span class="strela">›</span><span class="gotovo" onclick="event.preventDefault();event.stopPropagation();otmetit('7',this)">✔</span></summary><div class="telo"><ul><li class="punkt"><input type="checkbox" class="chek" data-shag="7" data-idx="0" onchange="otmetitPunkt(this)"><span>Сверка с действующими алгоритмами.</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="7" data-idx="1" onchange="otmetitPunkt(this)"><span>При каждом введении: <b>название, доза, единица, путь, скорость, растворитель</b>.</span></li></ul><div class="kartochki"><button onclick="pokazatKartochku('78')">78 · Противопоказания</button><button onclick="pokazatKartochku('44')">44 · Адреналин</button><button onclick="pokazatKartochku('45')">45 · Магнезия</button><button onclick="pokazatKartochku('42')">42 · Кетамин</button><button onclick="pokazatKartochku('63')">63 · Записи: НС и ПВ</button><button onclick="pokazatKartochku('43')">43 · Шприцевой насос</button><button onclick="pokazatKartochku('12')">12 · Морфин внутрь</button><button onclick="pokazatKartochku('55')">55 · Допамин</button><button onclick="pokazatKartochku('56')">56 · Добутамин</button><button onclick="pokazatKartochku('57')">57 · Норэпинефрин</button><button onclick="pokazatKartochku('58')">58 · Эпинефрин</button><button onclick="pokazatKartochku('59')">59 · Диазепам детям</button><button onclick="pokazatKartochku('48')">48 · Проходимость ДП</button><button onclick="pokazatKartochku('49')">49 · Параметры ИВЛ</button><button onclick="pokazatKartochku('47')">47 · Размеры трубок</button><button onclick="pokazatKartochku('50')">50 · Новорожденный</button><button onclick="pokazatKartochku('52')">52 · Промывание желудка</button><button onclick="pokazatKartochku('62')">62 · Кровотечение из ВРВП</button></div></div></details>
 <details class="shag" data-nomer="8"><summary><span class="nomer">8</span><span class="zag">Запрос места, выезд в стационар</span><span class="strela">›</span><span class="gotovo" onclick="event.preventDefault();event.stopPropagation();otmetit('8',this)">✔</span></summary><div class="telo"><ul><li class="punkt"><input type="checkbox" class="chek" data-shag="8" data-idx="0" onchange="otmetitPunkt(this)"><span>Запросить место, сообщить статус «Участник СВО» диспетчеру эвакуации, если он есть.</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="8" data-idx="1" onchange="otmetitPunkt(this)"><span>Заполнить чеклист с сердечком (!).</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="8" data-idx="2" onchange="otmetitPunkt(this)"><span>Нажать кнопку «Выезд в стационар».</span></li></ul><div class="kartochki"><button onclick="pokazatKartochku('13')">13 · Участник СВО</button><button onclick="pokazatKartochku('39')">39 · Безнадзорные в ОВД</button><button onclick="pokazatKartochku('40')">40 · Экспресс-тестирование</button></div></div></details>
 <details class="shag" data-nomer="9" data-vopros="1" data-vybor="1"><summary><span class="nomer">9</span><span class="zag">Транспортировка: кислород и/или ЭКГ-мониторинг?</span><span class="strela">›</span><span class="gotovo" onclick="event.preventDefault();event.stopPropagation();otmetit('9',this)">✔</span></summary><div class="telo"><ul><li class="punkt"><input type="checkbox" class="chek" data-shag="9" data-idx="0" data-odin="1" onchange="otmetitPunkt(this)"><span><b>Показаний нет</b> — ни кислород, ни мониторинг по критериям не показаны.</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="9" data-idx="1" onchange="otmetitPunkt(this)"><span><b>Кислород</b> — при SpO₂ &lt; 92% или по «Алгоритмам» по диагнозу (ОКС, шок, п. АС, обширные ожоги, отравление CO). Цель ≥ 92% (≥ 90% при ХОБЛ/СДЛС).</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="9" data-idx="2" onchange="otmetitPunkt(this)"><span><b>ЭКГ-мониторинг</b> — при 1+ критериям: боль в груди, ЧСС &gt; 120, одышка/SpO₂ &lt; 93%, обморок, слабость/бледность, АД сист. &lt; 90, нарушение ритма/проводимости, ST-сдвиг, «красный поток».</span></li><li class="punkt"><input type="checkbox" class="chek" data-shag="9" data-idx="3" onchange="otmetitPunkt(this)"><span>Печать: 1 критерий — в начале и в конце; 2+ критерия — <b>каждые 5–6 минут</b>.</span></li></ul><div class="kartochki"><button onclick="pokazatKartochku('18')">18 · ЭКГ-мониторинг</button></div></div></details>
@@ -3190,8 +3212,7 @@ function detiRisovat() {
 }
 </script>
 <script>
-/* Совет по консилиуму. Строки — приказ 830 (приложения 2–4), приказ 1720, карточка 17.
-   Диагноз, которого нет в алгоритмах этого возраста, — ситуация 2 приказа 1720 и пункт 3.8 приложения 2. */
+/* Совет по консилиуму (v2.21): ветвление по тактике — Везём (приказ 1720) / Отказ от эвакуации (35, 27) / Оставляем без предложения (34, приказ 830). */
 (function () {
     var SV = 'Старший врач смены подстанции';
     var SMENA = 'Днём — заведующий или старший врач подстанции. Ночью, в выходные и праздники — старший ответственный врач смены.';
@@ -3202,67 +3223,69 @@ function detiRisovat() {
     var P1720 = 'Приказ 1720 от 08.08.2025';
     var RUKA = 'Рукописный пункт на листе приказа 830, приложение 2, после 3.12';
 
+    /* ветки (p[4]): 'vezem', 'otkaz', 'ostavlyaem', 'vse' или строка через запятую */
     var GRUPPY = [
-        { imya: 'Старший врач смены подстанции, приказ 830, приложение 2', punkty: [
-            ['alko', '3.1. Изолированный диагноз «употребление алкоголя» (Z72.1) или «использование наркотиков» (Z72.2), пациент оставлен без предложения медицинской эвакуации', SV, P830A2 + ', п. 3.1'],
-            ['p32', '3.2. Повод о возможном остром нарушении мозгового кровообращения: потеря сознания, судороги, речь, чувствительность, парез. Пациент оставлен без предложения медицинской эвакуации', SV, P830A2 + ', п. 3.2'],
-            ['povtor', '3.3. Повторный вызов, показания к эвакуации не определены: боль в животе, боль в груди, кровотечение, «трудно дышать», «задыхается», «одышка»', SV, P830A2 + ', п. 3.3.1–3.3.4'],
-            ['tahi', '3.4. Синусовая тахикардия в покое чаще 110 в минуту без убедительной причины', SV, P830A2 + ', п. 3.4'],
-            ['tlt', '3.5. Решается вопрос о показаниях и противопоказаниях к тромболитической терапии', SV, P830A2 + ', п. 3.5'],
-            ['rebenok', '3.6. Ребёнку назначена терапия, которой нет в алгоритмах по этому диагнозу', 'ОВС. По приказу 830, приложение 2, п. 3.6 это старший врач смены подстанции; на станции такое вмешательство — через ОВС', P830A2 + ', п. 3.6. Правило станции от 05.11.2026'],
-            ['rebenok-est', 'Ребёнок: всё, что назначено, есть в алгоритмах по выставленному диагнозу', 'Без ОВС', 'Правило станции от 05.11.2026'],
-            ['otkaz', '3.7. Отказ от медицинской эвакуации или от осмотра, пациент или законный представитель не может подтвердить отказ подписью', SV, P830A2 + ', п. 3.7'],
-            ['p38', '3.8. Ситуация не регламентирована алгоритмами, показания к медицинской эвакуации не определены', SV, P830A2 + ', п. 3.8'],
-            ['napravlenie', '3.9. Есть направление врача на эвакуацию, по осмотру показаний к ней нет', SV, P830A2 + ', п. 3.9'],
-            ['smena', '3.10. Диагноз предыдущей бригады изменён на повторном, активном вызове или вызове «на себя», пациент остаётся без предложения эвакуации', SV, P830A2 + ', п. 3.10'],
-            ['konflikt', '3.11. Конфликт с пациентом, родственниками, персоналом или службами', SV, P830A2 + ', п. 3.11'],
-            ['podkontrol', '3.12. Вызов без предложения эвакуации ведёт работник на должности врача СМП под контролем врача', SV, P830A2 + ', п. 3.12'],
-            ['svo', '3.16. Участник СВО или близкий родственник, показания к эвакуации не определены', SV, P830 + ', п. 3.16'],
-            ['gipert', 'Код 1702: гипертонической болезни в анамнезе нет, максимальное артериальное давление неизвестно', SV, P830 + ', чат старших'],
-            ['podpis', '3.7. Пациент отказывается подписать отказ (безрезультатный 1951 или результат 05)', SV, P830A2 + ', п. 3.7'],
-            ['lihoradka', 'Лихорадящий пациент был за пределами РФ или в регионе с неблагополучной обстановкой, показаний к эвакуации нет', SMENA, 'Распоряжение Станции 30-р от 07.10.2026'],
-            ['p313', 'ФСИН, МВД: задержанных (приказ 940)', SV, RUKA + ', пункт 3.13'],
-            ['p314', 'В поводе настороженность на ОКС, ОИМ без медицинской эвакуации', SV, RUKA + ', пункт 3.14'],
-            ['p315', 'Эвакуация с ОРВИ, гриппом, COVID', SV, RUKA + ', пункт 3.15'],
-            ['golova', 'Отказ пациента в опьянении при травме головы', 'Звонок старшему врачу не требуется', 'Правило станции от 04.11.2026']
+        { imya: 'Госпитализация (приказ 1720 — только когда ВЕЗЁМ)', vetki: 'vezem', otkryta: 'vezem', punkty: [
+            ['net', 'Диагноза нет в алгоритмах (например: ушибы мягких тканей, дивертикулит, К59.9)', SMENA, P1720 + ', ситуация 2', 'vezem'],
+            ['sochet', 'Сочетание соматического и инфекционного диагноза при эвакуации', SMENA, P1720 + ', ситуация 3. ' + RUKA + ', п. 3.15', 'vezem'],
+            ['p315', 'Эвакуация с ОРВИ, гриппом или COVID-19', SV, RUKA + ', п. 3.15', 'vezem']
         ]},
-        { imya: 'Госпитализация, приказ 1720', punkty: [
-            ['net', 'Диагноза нет в алгоритмах', SMENA, P1720 + ', ситуация 2. В приказе примеры: ушибы мягких тканей, дивертикулит, функциональное нарушение кишечника'],
-            ['sochet', 'Сочетание соматической патологии с инфекционной', SV + '. По приказу 1720, ситуация 3: ' + SMENA, P1720 + ', ситуация 3. ' + RUKA + ', пункт 3.15']
+        { imya: 'Оставление дома без предложения эвакуации (приказ 830, прил. 2)', vetki: 'ostavlyaem', otkryta: 'ostavlyaem', punkty: [
+            ['alko', '3.1. Изолированный диагноз «употребление алкоголя» (Z72.1) или «использование наркотиков» (Z72.2)', SV, P830A2 + ', п. 3.1', 'ostavlyaem'],
+            ['p32', '3.2. Повод о возможном ОНМК: потеря сознания, судороги, речь, чувствительность, устойчивость, парез', SV, P830A2 + ', п. 3.2', 'ostavlyaem'],
+            ['p314', '3.14. В поводе настороженность на ОКС или ОИМ — эвакуации нет', SV, RUKA + ', п. 3.14', 'ostavlyaem'],
+            ['povtor', '3.3. Повторный вызов (живот, грудь, кровотечение, одышка / «трудно дышать» / «задыхается»)', SV, P830A2 + ', п. 3.3.1–3.3.4', 'ostavlyaem'],
+            ['p38', '3.8. Ситуация не регламентирована алгоритмами, показания к эвакуации не определены', SV, P830A2 + ', п. 3.8', 'ostavlyaem'],
+            ['napravlenie', '3.9. Есть направление врача на эвакуацию, а по осмотру показаний нет', SV, P830A2 + ', п. 3.9', 'ostavlyaem'],
+            ['smena', '3.10. На повторном, активном или «на себя» изменён диагноз предыдущей бригады', SV, P830A2 + ', п. 3.10', 'ostavlyaem'],
+            ['svo', '3.16. Участник СВО или близкий родственник (супруг, дети, родители)', SV, P830 + ', п. 3.16', 'ostavlyaem'],
+            ['lihoradka', 'Лихорадящий пациент был за рубежом или в неблагополучном регионе РФ', SMENA, 'Распоряжение Станции 30-р от 07.10.2026', 'ostavlyaem'],
+            ['gipert', 'Код 1702: в анамнезе нет ГБ и максимальное АД неизвестно', SV, P830 + ', чат старших', 'ostavlyaem'],
+            ['podkontrol', '3.12. Вызов ведёт работник на должности врача СМП под контролем врача', SV, P830A2 + ', п. 3.12', 'ostavlyaem']
         ]},
-        { imya: 'Старший врач акушер-гинеколог, приказ 830, приложение 3', punkty: [
-            ['rody', '3.1. Согласование пособия в родах вне медицинской организации', 'Старший врач акушер-гинеколог', P830A3 + ', п. 3.1'],
-            ['berem-otkaz', '3.2. Отказ беременной от осмотра или от медицинской эвакуации', 'Старший врач акушер-гинеколог', P830A3 + ', п. 3.2'],
-            ['poslerod', '3.3. 42 дня после родов: эвакуации нет или от неё отказ', 'Старший врач акушер-гинеколог', P830A3 + ', п. 3.3'],
-            ['mertvyj', '3.4. Рождение мёртвого плода', 'Старший врач акушер-гинеколог', P830A3 + ', п. 3.4'],
-            ['berem-ter', '3.5. Терапия беременной: ситуации нет в алгоритмах или есть противопоказание к препарату', 'Старший врач акушер-гинеколог', P830A3 + ', п. 3.5']
+        { imya: 'Отказ от эвакуации / осмотра и особые случаи (при любой тактике)', vetki: 'vse', otkryta: 'otkaz', punkty: [
+            ['otkaz', '3.7. Пациент или законный представитель не может или отказывается подписать отказ (в т.ч. 1951 / 05)', SV, P830A2 + ', п. 3.7', 'otkaz,ostavlyaem'],
+            ['tahi', '3.4. Синусовая тахикардия в покое чаще 110 в мин без убедительной причины', SV, P830A2 + ', п. 3.4', 'vse'],
+            ['rebenok', '3.6. Ребёнку назначена терапия, которой НЕТ в алгоритмах по этому диагнозу', 'ОВС (по приказу 830, прил. 2, п. 3.6; правило станции от 05.11.2026 — вмешательство ребёнку вне алгоритма только через ОВС)', P830A2 + ', п. 3.6. Правило станции от 05.11.2026', 'vse'],
+            ['rebenok-est', 'Ребёнок: всё назначенное ЕСТЬ в алгоритмах по выставленному диагнозу', 'Без ОВС', 'Правило станции от 05.11.2026', 'vse'],
+            ['tlt', '3.5. Решается вопрос о показаниях и противопоказаниях к тромболизису', SV, P830A2 + ', п. 3.5', 'vezem,otkaz'],
+            ['konflikt', '3.11. Конфликт с пациентом, родственниками, персоналом или службами', SV, P830A2 + ', п. 3.11', 'vse'],
+            ['p313', '3.13. ФСИН, МВД: задержанные (приказ 940)', SV, RUKA + ', п. 3.13', 'vse'],
+            ['golova', 'Отказ пациента в опьянении при травме головы', 'Звонок старшему врачу не требуется', 'Правило станции от 04.11.2026', 'otkaz']
         ]},
-        { imya: 'Старший врач психиатр, приказ 830, приложение 4', punkty: [
-            ['suic', '4.1. Повод об угрозе суицида не совпадает с состоянием пациента', 'Старший врач психиатр', P830A4 + ', п. 4.1'],
-            ['gruppa-deti', '4.2. Дети: групповое применение лекарственных средств с целью одурманивания или суицида', 'Старший врач психиатр', P830A4 + ', п. 4.2'],
-            ['psih', '5.1. Психические нарушения', 'Старший врач психиатр', P830A4 + ', п. 5.1. Перед звонком: длительность, алкоголь и другие ПАВ, наблюдение в ПНД и психиатрический диагноз'],
-            ['psih-otkaz', '5.2. Отказ пациента с психическими нарушениями от эвакуации при тяжёлой соматической патологии (ОКС, ОНМК и другие жизнеугрожающие состояния)', 'Старший врач психиатр', P830A4 + ', п. 5.2'],
-            ['trevoga', '5.3. Вегетативные расстройства с тревогой, эффекта от терапии нет', 'Старший врач психиатр', P830A4 + ', п. 5.3'],
-            ['profil', 'Нужно решить профиль стационара при эвакуации', 'Старший врач психиатр', P830A4],
-            ['podr', 'Ребёнок или подросток, показания к эвакуации не определены, в том числе демонстративное и суицидальное поведение', 'Старший врач психиатр', P830A4],
-            ['pav', 'Острая неосложнённая интоксикация ПАВ или неосложнённое абстинентное состояние, показания к эвакуации не определены', 'Старший врач психиатр', P830A4]
+        { imya: 'Акушер-гинеколог (приказ 830, прил. 3)', vetki: 'vse', otkryta: '', punkty: [
+            ['berem-otkaz', '3.2. Отказ беременной от осмотра или от медицинской эвакуации', 'Старший врач акушер-гинеколог', P830A3 + ', п. 3.2', 'otkaz'],
+            ['poslerod', '3.3. 42 дня после родов: эвакуации нет или от неё отказ', 'Старший врач акушер-гинеколог', P830A3 + ', п. 3.3', 'otkaz,ostavlyaem'],
+            ['berem-ter', '3.5. Терапия беременной: ситуации нет в алгоритмах или есть противопоказание', 'Старший врач акушер-гинеколог', P830A3 + ', п. 3.5', 'vse'],
+            ['rody', '3.1. Согласование пособия в родах вне медицинской организации', 'Старший врач акушер-гинеколог', P830A3 + ', п. 3.1', 'vse'],
+            ['mertvyj', '3.4. Рождение мёртвого плода', 'Старший врач акушер-гинеколог', P830A3 + ', п. 3.4', 'vse']
         ]},
-        { imya: 'Анестезиолог-реаниматолог ЦКС, приказ 830', punkty: [
-            ['na-sebya', 'Вызов бригады «на себя», алгоритмами он не предусмотрен', 'Старший врач анестезиолог-реаниматолог (ЦКС)', P830],
-            ['reanim', 'Реанимация бригадой с УАК: обратимая причина остановки не установлена, либо сохраняется желудочковая тахикардия без пульса или фибрилляция желудочков', 'Старший врач анестезиолог-реаниматолог (ЦКС)', P830],
-            ['eit', 'Электроимпульсная терапия фельдшерской бригадой', 'Старший врач анестезиолог-реаниматолог (ЦКС)', P830],
-            ['otkaz-rean', 'Отказ приёмного реанимационного отделения принять пациента в клинической смерти', 'Старший врач анестезиолог-реаниматолог (ЦКС)', P830],
-            ['perevod', 'Межбольничный перевод: высокий риск осложнений или расхождение документов с осмотром', 'Старший врач анестезиолог-реаниматолог (ЦКС)', P830]
+        { imya: 'Психиатр (приказ 830, прил. 4)', vetki: 'vse', otkryta: '', punkty: [
+            ['suic', '4.1. Повод об угрозе суицида не совпадает с состоянием пациента', 'Старший врач психиатр', P830A4 + ', п. 4.1', 'vse'],
+            ['gruppa-deti', '4.2. Дети: групповое применение лекарств с целью одурманивания или суицида', 'Старший врач психиатр', P830A4 + ', п. 4.2', 'vse'],
+            ['psih', '5.1. Психические нарушения (перед звонком: длительность, ПАВ, ПНД, диагноз)', 'Старший врач психиатр', P830A4 + ', п. 5.1', 'vse'],
+            ['psih-otkaz', '5.2. Отказ пациента с психическими нарушениями от эвакуации при тяжёлой соматике (ОКС, ОНМК и др.)', 'Старший врач психиатр', P830A4 + ', п. 5.2', 'otkaz'],
+            ['trevoga', '5.3. Вегетативные расстройства с тревогой, эффекта от терапии нет', 'Старший врач психиатр', P830A4 + ', п. 5.3', 'vse'],
+            ['profil', 'Нужно решить профиль стационара при эвакуации', 'Старший врач психиатр', P830A4, 'vezem'],
+            ['podr', 'Ребёнок / подросток без показаний к эвакуации (в т.ч. демонстративное / суицидальное поведение)', 'Старший врач психиатр', P830A4, 'ostavlyaem,otkaz'],
+            ['pav', 'Острая неосложнённая интоксикация ПАВ или абстиненция без показаний к эвакуации', 'Старший врач психиатр', P830A4, 'ostavlyaem']
         ]},
-        { imya: 'Старший врач токсиколог, приказ 830', punkty: [
-            ['tox-profil', 'Отравление химической этиологии вместе с травмой или соматическим диагнозом: профиль при эвакуации', 'Старший врач токсиколог', P830],
-            ['tox-redkoe', 'Отравление малоизвестным или редким веществом, рекомендации в алгоритмах нет', 'Старший врач токсиколог', P830],
-            ['tox-ochered', 'Приоритет направления в токсикологический центр', 'Старший врач токсиколог', P830],
-            ['tox-net', 'Помощь по алгоритмам недостаточна, нужен другой объём', 'Старший врач токсиколог', P830]
+        { imya: 'Реаниматолог ЦКС (приказ 830)', vetki: 'vse', otkryta: '', punkty: [
+            ['na-sebya', 'Вызов бригады «на себя», алгоритмами не предусмотрен', 'Старший врач анестезиолог-реаниматолог (ЦКС)', P830, 'vse'],
+            ['reanim', 'Реанимация бригадой с УАК: причина не установлена либо сохраняется ФЖ / ЖТ без пульса', 'Старший врач анестезиолог-реаниматолог (ЦКС)', P830, 'vse'],
+            ['eit', 'Электроимпульсная терапия фельдшерской бригадой', 'Старший врач анестезиолог-реаниматолог (ЦКС)', P830, 'vse'],
+            ['otkaz-rean', 'Отказ приёмного реанимационного отделения принять пациента в клинической смерти', 'Старший врач анестезиолог-реаниматолог (ЦКС)', P830, 'vezem'],
+            ['perevod', 'Межбольничный перевод: высокий риск осложнений или расхождение документов с осмотром', 'Старший врач анестезиолог-реаниматолог (ЦКС)', P830, 'vezem']
+        ]},
+        { imya: 'Токсиколог (приказ 830)', vetki: 'vse', otkryta: '', punkty: [
+            ['tox-profil', 'Химическое отравление + травма или соматика: профиль при эвакуации', 'Старший врач токсиколог', P830, 'vezem'],
+            ['tox-redkoe', 'Отравление малоизвестным или редким веществом, рекомендации в алгоритмах нет', 'Старший врач токсиколог', P830, 'vse'],
+            ['tox-ochered', 'Приоритет направления в токсикологический центр', 'Старший врач токсиколог', P830, 'vezem'],
+            ['tox-net', 'Помощь по алгоритмам недостаточна, нужен другой объём', 'Старший врач токсиколог', P830, 'vse']
         ]}
     ];
 
-    /* Критерий эвакуации из карточки 17. Совпадение диагноза называет порог, не заменяет его. */
+    /* Критерий эвакуации из карточки 17 (приказ 1720 — действует только когда ВЕЗЁМ). */
     var KRITERII = [
         { k: ['гипогликем'], d: 'Гипогликемическое состояние', c: 'нет эффекта от терапии: ясное сознание после терапии не восстановилось', deti: 'oba' },
         { k: ['анеми'], d: 'Анемия', c: 'Hb 70 г/л и ниже или признаки анемической гипоксии', deti: 'vz' },
@@ -3307,9 +3330,7 @@ function detiRisovat() {
         { k: ['функциональн', 'кишечник'], d: 'Функциональное нарушение кишечника', c: 'пример диагноза, которого нет в алгоритмах', deti: 'oba', situacija: 2, vse: true }
     ];
 
-    function norm(s) {
-        return String(s || '').toLowerCase().replace(/ё/g, 'е');
-    }
+    function norm(s) { return String(s || '').toLowerCase().replace(/ё/g, 'е'); }
     function est(t, slova, vse) {
         if (vse) {
             for (var i = 0; i < slova.length; i++) if (t.indexOf(slova[i]) === -1) return false;
@@ -3327,9 +3348,20 @@ function detiRisovat() {
         var n = Number(el.value);
         return isFinite(n) ? n : null;
     }
+    function ishodKons() {
+        var el = document.getElementById('kons-ishod');
+        return el ? el.value : '';
+    }
+    function podhoditVetke(vetki, ishod) {
+        if (!ishod || vetki === 'vse') return true;
+        return vetki.split(',').indexOf(ishod) !== -1;
+    }
     function otmechen(id) {
         var el = document.getElementById('kons-' + id);
-        return !!(el && el.checked);
+        if (!el || !el.checked) return false;
+        var lab = el.closest ? el.closest('.kons-punkt') : null;
+        if (lab && lab.classList.contains('skryt')) return false;
+        return true;
     }
     function stroka(komu, tekst, istochnik) {
         return '<div class="stroka"><b>' + komu + '</b>' + tekst +
@@ -3342,6 +3374,8 @@ function detiRisovat() {
         GRUPPY.forEach(function (g) {
             var det = document.createElement('details');
             det.className = 'kons-gruppa';
+            det.setAttribute('data-vetki', g.vetki);
+            det.setAttribute('data-otkryta', g.otkryta || '');
             var sum = document.createElement('summary');
             sum.textContent = g.imya;
             det.appendChild(sum);
@@ -3350,6 +3384,7 @@ function detiRisovat() {
             g.punkty.forEach(function (p) {
                 var lab = document.createElement('label');
                 lab.className = 'kons-punkt';
+                lab.setAttribute('data-vetki', p[4] || 'vse');
                 var inp = document.createElement('input');
                 inp.type = 'checkbox';
                 inp.id = 'kons-' + p[0];
@@ -3363,6 +3398,46 @@ function detiRisovat() {
             det.appendChild(v);
             koren.appendChild(det);
         });
+    }
+
+    function obnovitVidimost(ishod, autoOpen) {
+        var knopki = document.querySelectorAll('#kons-ishod-knopki button');
+        knopki.forEach(function (b) {
+            b.classList.toggle('on', b.getAttribute('data-ishod') === ishod);
+        });
+        var pod = document.getElementById('kons-ishod-podskazka');
+        if (pod) {
+            if (ishod === 'vezem') pod.textContent = 'Ветка «Везём»: работает приказ 1720 (диагноза нет в алгоритмах, критерий эвакуации, соматика + инфекция) и профильные консилиумы (ЦКС, токсиколог, акушер, психиатр). Приказ 830 по оставлению скрыт.';
+            else if (ishod === 'otkaz') pod.textContent = 'Ветка «Отказ от эвакуации» (код 35 / 27): приказ 1720 НЕ применяется (пациента не везём). Консилиум нужен, только если отказ без подписи, беременная/послеродовая, психиатрия, терапия ребёнку вне алгоритма, конфликт или тахикардия > 110.';
+            else if (ishod === 'ostavlyaem') pod.textContent = 'Ветка «Оставляем дома без предложения эвакуации» (код 34): работает приказ 830, прил. 2 (опьянение, повод ОНМК/ОКС, повторный вызов, диагноза нет в алгоритмах, направление врача, СВО и др.). Приказ 1720 скрыт.';
+            else pod.textContent = 'Выберите тактику — ниже останутся только пункты, которые действуют в этой ветке.';
+        }
+        document.querySelectorAll('#kons-gruppy .kons-gruppa').forEach(function (det) {
+            var gv = det.getAttribute('data-vetki') || 'vse';
+            var pok = podhoditVetke(gv, ishod);
+            det.classList.toggle('skryta', !pok);
+            if (!pok) return;
+            var estVidimye = false;
+            det.querySelectorAll('.kons-punkt').forEach(function (lab) {
+                var pv = lab.getAttribute('data-vetki') || 'vse';
+                var vp = podhoditVetke(pv, ishod);
+                lab.classList.toggle('skryt', !vp);
+                if (vp) estVidimye = true;
+            });
+            if (!estVidimye) det.classList.add('skryta');
+            if (autoOpen && ishod) {
+                var otk = det.getAttribute('data-otkryta') || '';
+                det.open = (otk === ishod);
+            }
+        });
+    }
+
+    function konsVybratIshod(ishod) {
+        var el = document.getElementById('kons-ishod');
+        if (!el) return;
+        el.value = (el.value === ishod) ? '' : ishod;
+        obnovitVidimost(el.value, true);
+        sovetKonsiliuma();
     }
 
     var NOZ = [["Herpes zoster", "oba"], ["I ст.Термический и химический ожог гортани и трахеи", "vz"], ["Абстинентное состояние (с указанием вещества) с делирием", "vz"], ["Абстинентное состояние с абортивным или люцидным делирием", "vz"], ["Абстинентное состояние, связанное с употреблением ПАВ (с указанием вещества), неосложненное", "vz"], ["Абсцесс, флегмона лица", "oba"], ["Абсцесс, фурункул, карбункул ушной раковины или слухового прохода", "oba"], ["Аллергический отек верхних дыхательных путей", "oba"], ["Альгодисменорея", "oba"], ["Анафилактический шок", "oba"], ["Ангионевротический отек", "oba"], ["Анемия", "vz"], ["Аномальное маточное кровотечение", "vz"], ["Апоплексия яичника Разрыв кисты яичника Перекрут кисты яичника", "oba"], ["Бактериальное пищевое отравление", "vz"], ["Бактериальный менингит неуточненный Менингит, вызванный другими уточненными возбудителями", "oba"], ["Баланопостит", "oba"], ["Бешенство", "oba"], ["Биполярное аффективное расстройство (текущий маниакальный эпизод)", "vz"], ["Болезни внутреннего уха (болезнь Меньера, нарушение вестибулярной функции, доброкачественное пароксизмальное головокружение, вестибулярный нейронит и др.) Лабиринтит, тугоухость", "vz"], ["Болезни костно-мышечной системы и соединительных тканей (артрозы, артриты и т.д.)", "vz"], ["Болезни периферической нервной системы и межпозвонковых дисков Дорсалгия", "vz"], ["Боли «под гипсом»", "oba"], ["Ботулизм", "oba"], ["Брадиаритмии и нарушения проводимости", "oba"], ["Бронхиальная астма", "oba"], ["Брюшной тиф, паратифы", "oba"], ["Варикозно-расширенные вены нижних конечностей", "oba"], ["Ветряная оспа", "oba"], ["Вирусная пневмония неуточненная", "vz"], ["Вирусные лихорадки, передаваемые членистоногими, а также вирусные геморрагические лихорадки", "vz"], ["Вирусный гепатит", "oba"], ["Внематочная беременность", "vz"], ["Воздействие высоких температур (тепловой обморок, тепловые судороги)", "vz"], ["Воспалительные заболевания глаза и его придатков", "oba"], ["Вторичный паркинсонизм (другие формы вторичного паркинсонизма, вызванного лекарственными средствами и др.) Дистония", "vz"], ["Вывих бедренной кости", "oba"], ["Вывих нижней челюсти", "oba"], ["Вывих шейного позвонка", "oba"], ["Вывихи костей верхних и нижних конечностей", "vz"], ["Выпадение женских половых органов", "vz"], ["Гангрена", "vz"], ["Гебефреническая шизофрения", "oba"], ["Геморрагический шок (острая массивная кровопотеря), травматический шок", "oba"], ["Геморрой (неосложненный) Геморрой (осложненный)", "oba"], ["Гемоторакс", "oba"], ["Гемофтальм неотложной офтальмологической помощи", "vz"], ["Генерализованное тревожное расстройство", "oba"], ["Гиперстимуляция яичников", "vz"], ["Гипертоническая болезнь (вне криза)", "oba"], ["Гипогликемическая кома", "oba"], ["Гипогликемическое состояние (содержание глюкозы < 3,9 ммоль/л)", "vz"], ["Головная боль напряжения", "oba"], ["Грыжи брюшной стенки", "oba"], ["Дегидратация, уменьшение объема жидкости, гиповолемический шок", "vz"], ["Делирий, не обусловленный", "oba"], ["Деменция при болезни", "vz"], ["Депрессивный эпизод легкой, средней и тяжелой степени", "oba"], ["Диабетические гипергликемические комы", "vz"], ["Диабетический кетоацидоз (гипергликемическое состояние – прекома)", "vz"], ["Дифтерия", "oba"], ["Другие болезни спинного мозга (острый инфаркт спинного мозга, сосудистая миелопатия, сдавление спинного мозга неуточненное)", "oba"], ["Другие воспалительные полиневропатии Воспалительная полиневропатия неуточненная", "vz"], ["Другие и неуточненные судороги", "oba"], ["Другие формы умственной отсталости Умственная отсталость неуточненная", "vz"], ["Другой уточненный синдром головной боли Головная боль", "oba"], ["Дыхательная недостаточность", "vz"], ["Желудочковая тахикардия. Внезапная сердечная смерть", "vz"], ["Жизнеугрожающая астма (Астматический статус) или ДН III–IV ст", "vz"], ["Зависимость от почечного диализа", "vz"], ["Закрытая травма живота", "oba"], ["Злокачественные новообразования", "vz"], ["Злокачественный нейролептический синдром", "vz"], ["Иерсиниоз", "oba"], ["Инородное тело в дыхательных путях", "oba"], ["Инородное тело в наружной части глаза (роговицы, склеры)", "oba"], ["Инородное тело в носовом ходе", "oba"], ["Инородное тело дыхательных путей", "vz"], ["Инородное тело желудочно- кишечного тракта", "oba"], ["Инородное тело наружного слухового прохода", "oba"], ["Инсульт, не уточненный как кровоизлияние или инфаркт мозга", "vz"], ["Инфаркт мозга", "oba"], ["Инфекционный мононуклеоз", "oba"], ["Использование наркотиков", "oba"], ["Камни почек и мочеточников", "oba"], ["Кардиогенный шок", "vz"], ["Кататоническая шизофрения", "oba"], ["Киста бартолиновой железы Абсцесс бартолиновой железы", "oba"], ["Клещевой энцефалит", "vz"], ["Когнитивные расстройства у лиц пожилого и старческого возраста", "oba"], ["Коклюш", "oba"], ["Кома (в том числе неустановленного генеза)", "vz"], ["Крапивница", "oba"], ["Краснуха", "oba"], ["Кровотечение", "oba"], ["Кровотечение в менопаузном и постменопаузном периоде Другие аномальные кровотечения из матки и влагалища (в том числе: посткоитальные или контактные кровотечения)", "vz"], ["Кровотечение из варикозно- расширенных вен пищевода", "vz"], ["Кровотечение из других отделов верхних дыхательных путей (глотки, гортани). Кровотечение из трахеостомы", "oba"], ["Кровотечение из наружного слухового прохода (посттравматическое)", "vz"], ["Кровотечение после аборта", "vz"], ["Лактостаз", "oba"], ["Легкое когнитивное расстройство", "vz"], ["Легочное кровотечение", "vz"], ["Лептоспироз", "oba"], ["Макрогематурия визуальная, безболевая", "oba"], ["Малярия", "oba"], ["Маниакальный эпизод", "oba"], ["Мастит лактационный", "vz"], ["Мастоидит", "oba"], ["Менингококковая инфекция неуточненная", "vz"], ["Менингококковый менингит Менингококкемия", "vz"], ["Миастенический криз", "oba"], ["Мигрень", "oba"], ["Надпочечниковый криз (Аддисонов)", "vz"], ["Наличие трансплантированной почки", "vz"], ["Наружный отит. Другие болезни наружного уха", "vz"], ["Наследственный дефицит фактора VIII (Гемофилия А) Наследственный дефицит фактора IX (Гемофилия В) Болезнь Виллебранда", "oba"], ["Несостоятельность функции или выпадение (постоянного) нефростомического дренажа (катетера)", "vz"], ["Новая коронавирусная инфекция (COVID-19)", "vz"], ["Носовое кровотечение", "oba"], ["Обморок (синкопе)", "vz"], ["Обсессивно-компульсивные расстройства", "oba"], ["Общее охлаждение организма (гипотермия)", "oba"], ["Общее психиатрическое обследование, не классифицированное в других рубриках", "vz"], ["Ожоги глаз (термические и химические)", "oba"], ["Ожоговый шок, термоингаляционная травма", "oba"], ["Окклюзия сосудов сетчатки", "vz"], ["Органический галлюциноз", "oba"], ["Органическое бредовое (шизофреноподобное) расстройство Органическое аффективное расстройство Расстройство личности органической этиологии", "vz"], ["Органическое кататоническое состояние", "oba"], ["Осложнения механического происхождения, связанное с мочевым (постоянным) уретральным катетером. Уход за цистостомой Несостоятельность функции или выпадение цистостомического дренажа", "vz"], ["Осложнения послеродового периода: эндометрит и др", "vz"], ["Осложнения травм и медицинских манипуляций", "vz"], ["Оспа обезьян", "vz"], ["Остановка сердца неуточненная", "vz"], ["Остаточная шизофрения Шизофрения, детский тип Шизофрения неуточненная Шизотипическое расстройство", "oba"], ["Остеомиелит (исключение: одонтогенный)", "oba"], ["Острая гипертензивная энцефалопатия", "vz"], ["Острая задержка мочеиспускания у женщин", "vz"], ["Острая задержка мочеиспускания у мужчин первичная, неосложненная", "vz"], ["Острая кишечная непроходимость", "vz"], ["Острая левожелудочковая недостаточность (сердечная астма, отек легких)", "vz"], ["Острая окклюзия магистральных артерий верхних и нижних конечностей", "vz"], ["Острая реакция на стресс", "oba"], ["Острая респираторная вирусная инфекция Грипп )", "vz"], ["Острая энцефалопатия Гайе-Вернике", "vz"], ["Острое желудочно-кишечное кровотечение", "oba"], ["Острое нарушение мезентериального кровообращения", "vz"], ["Острое полиморфное психотическое расстройство Шизоаффективное расстройство", "vz"], ["Острые кишечные инфекции", "oba"], ["Острый аппендицит", "oba"], ["Острый инфаркт миокарда с подъемом сегмента ST", "vz"], ["Острый коронарный синдром без подъема сегмента ST", "vz"], ["Острый панкреатит", "oba"], ["Острый приступ глаукомы", "oba"], ["Острый простатит, цистит у мужчин", "oba"], ["Острый сальпингит, оофорит, эндометрит", "oba"], ["Острый синусит", "oba"], ["Острый средний отит (серозный, гнойный и др.)", "vz"], ["Острый тазовый перитонит у женщин, острый параметрит и др", "vz"], ["Острый тонзиллит, фарингит, тонзиллофарингит", "oba"], ["Острый тромбофлебит верхних и нижних конечностей", "vz"], ["Острый холецистит", "oba"], ["Острый цистит у женщин", "oba"], ["Отек головного мозга (всегда является осложнением, объем медицинской помощи оказывается в дополнение к основному заболеванию)", "oba"], ["Отеки, вызванные беременностью", "vz"], ["Открытая рана века и окологлазничной области Травма конъюнктивы и ссадина роговицы", "vz"], ["Открытая травма живота", "oba"], ["Открытые раны (огнестрельные, колотые, резаные, укушенные и т.д.)", "vz"], ["Отморожение", "oba"], ["Отравление анальгезирующими, жаропонижающими и противоревматическими средствами", "vz"], ["Отравление антибиотиками, другими противоинфекционными и противопаразитарными средствами, гормонами, их синтетическими заменителями и антагонистами не классифицированными в других рубриках", "vz"], ["Отравление антихолинергическими, антимускаринными и спазмолитическими средствами (атропин, беллоид) Отравление спазмолитическими средствами (дротаверин, папаверин) Отравление β-адреноблокаторами", "vz"], ["Отравление другими синтетическими наркотиками, кокаином, амфетаминами (экстази), галлюциногенами", "vz"], ["Отравление ингибиторами холинэстеразы (прозерин, нивалин)", "vz"], ["Отравление наркотиками группы опия (опиатами и опиоидами) и лоперамидом гидрохлоридом", "oba"], ["Отравление препаратами, действующими преимущественно на сердечно- сосудистую систему (сердечные гликозиды, противоаритмические, клофелин, адельфан, резерпин, кавинтон, трентал, циннаризин, стугерон)", "vz"], ["Отравление противодиабетическими препаратами", "vz"], ["Отравление цианидами Отравление метгемоглобинобразователями (анилин, нитриты, производные бензола и другие вещества)", "oba"], ["Отслойка сетчатки", "vz"], ["Паническое расстройство", "oba"], ["Параноидная шизофрения, отсутствие ремиссии", "vz"], ["Параноидная шизофрения, ремиссия", "oba"], ["Паратонзиллярный абсцесс, ретро- и парафарингеальный абсцесс, абсцесс глотки (язычной миндалины)", "vz"], ["Парафимоз", "oba"], ["Пароксизмы эктопической тахикардии QRS < 0,12 сек (тахикардии с узким комплексом)", "vz"], ["Пароксизмы эктопической тахикардии QRS < 0,12 секунд (тахикардии с узким комплексом)", "vz"], ["Перекручивание яичка Острый эпидидимоорхит", "vz"], ["Перелом костей носа", "oba"], ["Перелом костей таза", "oba"], ["Перелом позвоночника", "oba"], ["Переломы костей верхних и нижних конечностей, закрытые", "vz"], ["Переломы костей верхних и нижних конечностей, открытые", "vz"], ["Периостит, перекоронит, остеомиелит челюсти Острый лимфаденит лица, головы и шеи (одонтогенный)", "vz"], ["Перитонит распространенный", "oba"], ["Перфоративная язва желудка и 12-перстной кишки", "oba"], ["Пиелонефрит (острый)", "oba"], ["Пневмония (внебольничная, госпитальная)", "oba"], ["Полиомиелит, вызванный диким вирусом", "oba"], ["Поражение электрическим током (в т.ч. поражение молнией)", "oba"], ["Послеродовое кровотечение (до 42 дней после родов)", "vz"], ["Послеродовый сепсис", "vz"], ["Постхолецистэктомический синдром", "vz"], ["Почечная колика неуточненная", "oba"], ["Почечная недостаточность (острая). Острый гломерулонефрит, быстро прогрессирующий гломерулонефрит", "vz"], ["Предлежание плаценты", "vz"], ["Преждевременная отслойка нормально расположенной плаценты", "vz"], ["Преждевременные роды Роды одноплодные Роды многоплодные «Домашние роды» «Роды вне родильного дома»", "vz"], ["Преждевременный разрыв плодных оболочек", "vz"], ["Прерывание беременности в сроке до 22 недель", "vz"], ["Приапизм", "oba"], ["Псевдотуберкулез", "oba"], ["Психические расстройства и расстройства поведения, связанные с послеродовым периодом", "oba"], ["Психотическое расстройство, связанное с употреблением ПАВ (с указанием вещества), (включает алкогольный галлюциноз, бред ревности и паранойю)", "vz"], ["Пульпит, острый пародонтит, синдром прорезывания зубов", "oba"], ["Размозжения и отчленения конечностей (фрагментов конечностей)", "vz"], ["Разрыв матки", "vz"], ["Рассеянный склероз", "oba"], ["Расслаивающая аневризма аорты", "vz"], ["Расстройства приема пищи (с указанием вида расстройства)", "oba"], ["Расстройство адаптации (кратковременное, легкое) Диссоциативные (конверсионные) расстройства Соматоформные расстройства Неврастения", "vz"], ["Рваная рана глаза с выпадением, без выпадения или потерей внутриглазной ткани Проникающая рана глазного яблока с инородным телом и без инородного тела", "vz"], ["Реккурентное депрессивное расстройство (с указанием тяжести текущего эпизода) Биполярное аффективное расстройство (текущий депрессивный эпизод)", "vz"], ["Септический шок, инфекционно-токсический шок", "vz"], ["Серозный менингит и менингоэнцефалит", "vz"], ["Синдром Гийена-Барре", "vz"], ["Синдром длительного сдавления", "oba"], ["Синусовая тахикардия", "oba"], ["Системный клещевой Иксодовый боррелиоз (болезнь Лайма)", "vz"], ["Скарлатина", "oba"], ["Состояние эмоционального шока и стресса неуточненное", "oba"], ["Сотрясение головного мозга", "oba"], ["Специфическое, расстройство личности, компенсация Пограничное расстройство личности (пограничный тип, импульсивный тип) Специфическое расстройство личности, декомпенсация", "oba"], ["Спонтанный пневмоторакс", "oba"], ["Спонтанный разрыв пищевода", "vz"], ["Стабильная ИБС", "vz"], ["Стабильная стенокардия", "vz"], ["Столбняк", "oba"], ["Стоматит, гингивит, глоссит", "oba"], ["Странгуляционная асфиксия (повешение, удушение)", "oba"], ["Субарахноидальное кровоизлияние", "vz"], ["Термические и химические ожоги", "oba"], ["Термические и химические ожоги рта и глотки при ожогах", "vz"], ["Термические и химические ожоги уха (любой части) и перегородки носа", "vz"], ["Тиреотоксический криз", "vz"], ["Токсический эффект, обусловленный контактом с ядовитыми животными", "vz"], ["Токсическое действие алкоголя этанола (этилового спирта)", "oba"], ["Токсическое действие галогенопроизводных алифатических и ароматических углеводородов, в т.ч. дихлорэтан, четыреххлористый углерод, хлороформ и др", "vz"], ["Токсическое действие других и неуточненных веществ", "oba"], ["Токсическое действие других ядовитых веществ, содержащихся в съеденных пищевых продуктах (грибы, ягоды и другие растения)", "vz"], ["Токсическое действие метанола, органических растворителей в т.ч. этиленгликоля (тормозная и охлаждающая жидкости)", "oba"], ["Токсическое действие окиси углерода, других газов, дымов и паров", "oba"], ["Токсическое действие пестицидов, инсектицидов (фосфорорганические и карбаматные соединения)", "oba"], ["Токсическое действие разъедающих веществ: кислот, едких щелочей Токсическое действие мыл и детергентов", "vz"], ["Токсическое действие соединений тяжелых металлов (растворы, пары, аэрозоли) Токсическое действие других неорганических веществ (мышьяк, фосфор и др.)", "vz"], ["Травма грудной клетки: ушиб грудной клетки изолированные переломы менее 3-х ребер", "oba"], ["Травма наружных половых органов", "oba"], ["Травматический пневмоторакс (открытый, закрытый, напряженный)", "vz"], ["Травматический разрыв барабанной перепонки", "vz"], ["Тромбоэмболия легочной артерии", "vz"], ["Трофические язвы", "oba"], ["Тяжелые формы алкогольного делирия (мусситирующий, профессиональный)", "vz"], ["Угрожающие преждевременные роды", "vz"], ["Умственная отсталость легкой степени, умеренная, тяжелая и глубокая", "oba"], ["Употребление алкоголя", "oba"], ["Успешная сердечно- легочная реанимация (постреанимационный период)", "vz"], ["Утопление", "oba"], ["Ушиб глазного яблока и тканей глазницы", "oba"], ["Ушиб, ранение сердца", "oba"], ["Фебрильная шизофрения", "oba"], ["Фибрилляция и трепетание желудочков", "vz"], ["Фибрилляция – трепетание предсердий: Пароксизм давностью менее 48 часов, в том числе впервые возникший", "oba"], ["Фобические и тревожные расстройства", "vz"], ["Холера", "oba"], ["Хроническая болезнь почек (диабетическая нефропатия, нефротический синдром)", "vz"], ["Хроническая обструктивная болезнь легких", "oba"], ["Хроническая сердечная недостаточность", "vz"], ["Хроническое бредовое расстройство", "vz"], ["Цирроз печени", "vz"], ["Черепно-мозговая травма", "oba"], ["Чрезмерная рвота беременных", "vz"], ["Эклампсия (при беременности и послеродовом периоде)", "vz"], ["Экстрасистолия (в том числе желудочковая, частая и парная)", "oba"], ["Электроофтальмия", "oba"], ["Эндометрит после аборта", "vz"], ["Эпидемический паротит", "oba"], ["Эпилепсия", "oba"], ["Эпилептический статус", "oba"], ["Язвенная болезнь желудка и 12-перстной кишки, без осложнений", "oba"], ["MPOX (оспа обезьян)", "det"], ["Абстинентное состояние (с ука- занием вещества) с делирием Тяжелые формы алкогольного делирия (мусситирующий, про- фессиональный)", "det"], ["Абстинентное состояние с абор- тивным или люцидным дели- рием", "det"], ["Абстинентное состояние, свя- занное с употреблением ПАВ (с указанием вещества), неослож- ненное", "det"], ["АВ блокады I–II ст. Состояние средней степени тяжести без нарушений сознания", "det"], ["Анемия «Актив» от бригады СМП Отек легких на фоне почечной недостаточности", "det"], ["Бактериальное пищевое отрав- ление", "det"], ["Бактериальный менингит н еуточненный Менингит, вызванный другими уточненными возбудителями", "det"], ["Биполярное аффективное рас- стройство (текущий маниакаль- ный эпизод)", "det"], ["Болезни внутреннего уха (болезнь Меньера, нарушение вестибулярной функции, доброкачественное парок- сизмальное головокружение, вестибулярный нейронит и др.) Лабиринтит, тугоухость", "det"], ["Болезни костно-мышечной системы и соединительной ткани (артрозы, артриты и т.д.)", "det"], ["Болезни костно-мышечной системы и соединительных тка- ней (артрозы, артриты и т.д.)", "det"], ["Болезни периферической нерв- ной системы и межпозвонковых дисков", "det"], ["Брадисистолические нарушения сердечного ритма (при ЧСС< 60) Синдром слабости синусового узла с приступом МЭС", "det"], ["Бронхиальная астма (в том числе «Актив» от брига- ды СМП)", "det"], ["Бронхиолит (у детей до 2 лет)", "det"], ["Вирусная пневмония, неуточненная", "det"], ["Вирусные лихорадки, передава- емые членистоногими, а также вирусные геморрагические лихорадки", "det"], ["Вирусный менингит и менинго- энцефалит", "det"], ["Воздействие высоких темпера- тур (тепловой обморок, тепло- вые судороги)", "det"], ["Вывихи костей верхних и ниж- них конечностей", "det"], ["Гемолитическая болезнь ново- рожденного", "det"], ["Геморрагическая болезнь ново- рожденного", "det"], ["Гипертонический криз 15", "det"], ["Гипогликемическое состояни е (содержание глюкозы < 3,9 ммоль/л)", "det"], ["Гипогликемическое состояние (содержании глюкозы < 3,9 ммоль/л) Диабетический кетоацидоз (гипергликемическое состоя- ние – прекома)", "det"], ["Дегидратация, уменьшение объема жидкости, гиповолеми- ческий шок", "det"], ["Диабетические гипергликемиче- ские комы", "det"], ["Диабетический кетоаци- доз (гипергликемическое состояние – глюкоза крови > 11 ммоль/л, прекома)", "det"], ["Дисфункциональное маточное кровотечение Аномальное маточное кровоте- чение Другие аномальные кровоте- чения из матки и влагалища (в том числе: посткоитальные или контактные кровотечения)", "det"], ["Дорсалгия", "det"], ["Другие болезни наружного уха", "det"], ["Другие воспалительные поли- невропатии Воспалительная полиневропатия неуточненная", "det"], ["Другие симптомы и признаки, относящиеся к познавательной способности и осознанию Другие симптомы и признаки, относящиеся к общим ощуще- ниям и восприятиям", "det"], ["Другие формы умственной отсталости Умственная отсталость неуточ- ненная", "det"], ["Жизнеугрожающая астма (Астматический статус) или ДН IV ст", "det"], ["Запор", "det"], ["Злокачественные новообразо- вания", "det"], ["Злокачественный нейролептиче- ский синдром", "det"], ["Инсульт, не уточненный как кро- воизлияние или инфаркт мозга", "det"], ["Клещевой боррелиоз (болезнь Лайма, иксодовый клещевой боррелиоз, системный клещевой боррелиоз, лайм-боррелиоз)", "det"], ["Клещевой вирусный энцефалит", "det"], ["Кома (в т.ч. неустановленного генеза)", "det"], ["Кровотечение из наружного слухового прохода (посттравма- тическое)", "det"], ["Мастит", "det"], ["Мастит новорожденного", "det"], ["Менингококкемия", "det"], ["Менингококковая инфекция неуточненная Менингококковый менингит Менингококкемия", "det"], ["Менингококковый менингит", "det"], ["Метеоризм", "det"], ["Наружный отит", "det"], ["Неблагоприятные реакции на бактериальные, другие и неуточненные вакцины и биологические вещества", "det"], ["Неонатальная желтуха", "det"], ["Неонатальный аспирационный синдром Неонатальная аспирационная пневмония", "det"], ["Новая коронавирусная инфек- ция (COVID-19)", "det"], ["Носовое кровотечение «Актив» от бригады СМП", "det"], ["Омфалит", "det"], ["Органическое бредовое (шизофреноподобное) расстройство Органическое аффективное расстройство Расстройство личности органи- ческой этиологии", "det"], ["Осложнения травм и медицин- ских манипуляций", "det"], ["Острая задержка мочеиспускания", "det"], ["Острая кишечная непроходимость Инвагинация кишечника", "det"], ["Острая респираторная вирусная инфекция Грипп", "det"], ["Острое полиморфное психоти- ческое расстройство Шизоаффективное расстрой- ство", "det"], ["Острый бронхит", "det"], ["Острый обструктивный ларингит (круп)", "det"], ["Острый средний отит (негной- ный и гнойный отит)", "det"], ["Острый средний отит (серозный, гнойный и др.). Мастоидит", "det"], ["Острый тазовый перитонит, острый параметрит и др", "det"], ["Острый тубулоинтерстициаль- ный нефрит (пиелонефрит)", "det"], ["Острый цистит Интерстициальный цистит (хронический) Другие болезни мочевыдели- тельной системы", "det"], ["Открытая рана века и около- глазничной области Травма конъюнктивы и ссадина роговицы", "det"], ["Открытые раны (огнестрельные, колотые, реза- ные, укушенные и т.д.)", "det"], ["Отравление анальгезирующими, жаропонижающими и противо- ревматическими средствами", "det"], ["Отравление антибиотиками, другими противоинфекцион- ными и противопаразитарными средствами, гормонами, их синтетическими заменителями и антагонистами не классифи- цированными в других рубриках", "det"], ["Отравление антихолинергическими, анти- мускаринными и спазмолити- ческими средствами (атропин, беллоид) Отравление спазмолитическими средствами (дротаверин, папа- верин) Отравление β-адреноблокаторами", "det"], ["Отравление ингибиторами холи- нэстеразы (прозерин, нивалин)", "det"], ["Отравление калия пермангана- том", "det"], ["Отравление препаратами нафа- золина или ксилометазолина", "det"], ["Отравление противодиабетиче- скими препаратами", "det"], ["Отслойка сетчатки Гемофтальм неотложной офтальмологической помощи", "det"], ["Параноидная шизофре- ния, отсутствие ремиссии", "det"], ["Паратонзиллярный абсцесс, ретро- и парафарингеальный абсцесс, абсцесс глотки (языч- ной миндалины)", "det"], ["Пароксизмы эктопической тахи- кардии QRS < 0,12 сек (тахикар- дии с узким комплексом)", "det"], ["Перекручивание (гидатиды) яичка Острый эпидидимоорхит", "det"], ["Перелом свода и/или основа- ния черепа. Ушиб головного мозга. Травматическое суба- рахноидальное кровоизлияние", "det"], ["Переломы костей верхних и нижних конечностей, костей верхнего плечевого пояса, закрытые", "det"], ["Переломы костей верхних и нижних конечностей, костей верхнего плечевого пояса, открытые", "det"], ["Периостит, остеомиелит челю- сти Острый лимфаденит лица, голо- вы и шеи (одонтогенный)", "det"], ["Пилороспазм Пилоростеноз", "det"], ["Пиодермия", "det"], ["Психотическое расстройство, связанное с употреблением ПАВ (с указанием вещества), (вклю- чает алкогольный галлюциноз, бред ревности и паранойю)", "det"], ["Размозжение и отчленение конечностей", "det"], ["Расстройства вегетативной нервной системы", "det"], ["Расстройства поведения в дет- ском и подростковом возрасте", "det"], ["Расстройства социального функционирования детского и подросткового возраста", "det"], ["Расстройство адаптации (кратковременное, легкое) Диссоциативные (конверсион- ные) расстройства Соматоформные расстрой- ства Неврастения", "det"], ["Рваная рана глаза с выпадени- ем, без выпадения или потерей внутриглазной ткани Проникающая рана глазного яблока с инородным телом и без инородного тела", "det"], ["Реккурентное депрессивное рас- стройство (с указанием тяжести текущего эпизода) Биполярное аффективное рас- стройство (текущий депрессив- ный эпизод)", "det"], ["Септицемия", "det"], ["Септический шок", "det"], ["Симптомы и признаки, отно- сящиеся к эмоциональному состоянию Симптомы и признаки, относя- щиеся к внешнему виду и пове- дению", "det"], ["Синдром Гийена-Барре", "det"], ["Синдром токсического шока", "det"], ["Субарахноидальное кровоизли- яние нетравматического проис- хождения. Внутримозговое кровоизлияние (геморрагический инсульт) Транзиторная ишемическая атака", "det"], ["Тахисистолические нарушения сердечного ритма", "det"], ["Термические и химические ожоги гортани и трахеи", "det"], ["Термические и химические ожоги рта и глотки", "det"], ["Термические и химические ожоги уха (любой части) и пере- городки носа", "det"], ["Токсический эффект, обуслов- ленный контактом с ядовитыми животными", "det"], ["Токсическое действие галоге- нопроизводных алифатических и ароматических углеводоро- дов, в т.ч. дихлорэтан, четырех- хлористый углерод, хлороформ и др", "det"], ["Токсическое действие других ядовитых веществ, содержа- щихся в съеденных пищевых продуктах (грибы, ягоды и дру- гие растения)", "det"], ["Токсическое действие разъеда- ющих веществ: кислот, едких щелочей Токсическое действие мыл и детергентов", "det"], ["Токсическое действие соедине- ний тяжелых металлов (раство- ры, пары, аэрозоли) Токсическое действие других неорганических веществ (мышьяк, фосфор и др.)", "det"], ["Травматический пневмоторакс (открытый, закрытый, напря- женный)", "det"], ["Травматический разрыв бара- банной перепонки", "det"], ["Тромбоэмболия легочной арте- рии", "det"], ["Фобические и тревожные рас- стройства", "det"], ["Хроническая сердечная недо- статочность", "det"], ["Хронический тубулоинтерстици- альный нефрит (пиелонефрит)", "det"], ["Эпиглоттит", "det"]];
@@ -3458,19 +3533,9 @@ function detiRisovat() {
             t.indexOf('парез') !== -1 || t.indexOf('чувствительн') !== -1 ||
             (t.indexOf('нарушен') !== -1 && t.indexOf('речи') !== -1);
     }
-    function idetEvakuaciya(t) {
-        var bez = false;
-        var ot = 0;
-        while (t.indexOf('без ', ot) !== -1) {
-            var mesto = t.indexOf('без ', ot);
-            if (t.slice(mesto, mesto + 40).indexOf('эвакуац') !== -1) bez = true;
-            ot = mesto + 4;
-        }
-        if (t.indexOf('эвакуации нет') !== -1 || t.indexOf('отказ от эвакуац') !== -1 || t.indexOf('не эвакуир') !== -1) bez = true;
-        return { bez: bez, evak: !bez && (t.indexOf('эвакуац') !== -1 || t.indexOf('госпитал') !== -1) };
-    }
+
     var NAIDENA = [];
-    function strokiAlgoritma(t, vozr) {
+    function strokiAlgoritma(t, vozr, ishod) {
         var html = '';
         NAIDENA = [];
         if (t.replace(/\s/g, '').length >= 3) {
@@ -3481,80 +3546,77 @@ function detiRisovat() {
             var svoi = vozr === null ? vz.concat(det) : (vozr < 18 ? det : vz);
             svoi.slice().sort(function (a, b) { return lishnie(t, a) - lishnie(t, b) || a.length - b.length; })
                 .forEach(function (n) { var k = korotkoe([n]); if (NAIDENA.indexOf(k) === -1) NAIDENA.push(k); });
-            if (!otmechen('net') && !otmechen('p38')) {
+
+            if (ishod !== 'otkaz' && !otmechen('net') && !otmechen('p38')) {
+                var tekstNet = '';
                 if (vozr !== null && vozr < 18 && !det.length && vz.length) {
-                    html += stroka(SMENA, 'Строки «' + korotkoe([blizhayshaya(t, vz).imya]) + '» в алгоритмах для детей нет. У взрослых она есть.', P1720 + ', ситуация 2');
-                    html += stroka(SV, 'Пункт 3.8: ситуация не регламентирована алгоритмами, показания к медицинской эвакуации не определены.', P830A2 + ', п. 3.8');
+                    tekstNet = 'Строки «' + korotkoe([blizhayshaya(t, vz).imya]) + '» в алгоритмах для детей нет (у взрослых есть).';
                 } else if (vozr !== null && vozr >= 18 && !vz.length && det.length) {
-                    html += stroka(SMENA, 'Строки «' + korotkoe([blizhayshaya(t, det).imya]) + '» в алгоритмах для взрослых нет. Она есть для детей.', P1720 + ', ситуация 2');
-                    html += stroka(SV, 'Пункт 3.8: ситуация не регламентирована алгоритмами, показания к медицинской эвакуации не определены.', P830A2 + ', п. 3.8');
+                    tekstNet = 'Строки «' + korotkoe([blizhayshaya(t, det).imya]) + '» в алгоритмах для взрослых нет (для детей есть).';
                 } else if (vozr !== null && vozr < 18 && !det.length && !vz.length && !povod32(t) && !sluzhba(t)) {
-                    html += stroka(SMENA, detK.length ? chastichno(t, detK, ' для детей') : 'Такой строки в алгоритмах для детей нет.', P1720 + ', ситуация 2');
-                    html += stroka(SV, 'Пункт 3.8: ситуация не регламентирована алгоритмами, показания к медицинской эвакуации не определены.', P830A2 + ', п. 3.8');
+                    tekstNet = detK.length ? chastichno(t, detK, ' для детей') : 'Такой строки в алгоритмах для детей нет.';
                 } else if (vozr !== null && vozr >= 18 && !vz.length && !det.length && !povod32(t) && !sluzhba(t)) {
-                    html += stroka(SMENA, vzK.length ? chastichno(t, vzK, ' для взрослых') : 'Такой строки в алгоритмах для взрослых нет.', P1720 + ', ситуация 2');
-                    html += stroka(SV, 'Пункт 3.8: ситуация не регламентирована алгоритмами, показания к медицинской эвакуации не определены.', P830A2 + ', п. 3.8');
+                    tekstNet = vzK.length ? chastichno(t, vzK, ' для взрослых') : 'Такой строки в алгоритмах для взрослых нет.';
                 } else if (vozr === null && vz.length && !det.length) {
-                    html += stroka(SMENA, 'Строка «' + korotkoe([blizhayshaya(t, vz).imya]) + '» есть у взрослых и отсутствует у детей. Возраст не введён.', P1720 + ', ситуация 2');
+                    tekstNet = 'Строка «' + korotkoe([blizhayshaya(t, vz).imya]) + '» есть у взрослых и отсутствует у детей. Введите возраст.';
                 } else if (vozr === null && det.length && !vz.length) {
-                    html += stroka(SMENA, 'Строка «' + korotkoe([blizhayshaya(t, det).imya]) + '» есть у детей и отсутствует у взрослых. Возраст не введён.', P1720 + ', ситуация 2');
+                    tekstNet = 'Строка «' + korotkoe([blizhayshaya(t, det).imya]) + '» есть у детей и отсутствует у взрослых. Введите возраст.';
                 } else if (vozr === null && !vz.length && !det.length && !povod32(t) && !sluzhba(t)) {
-                    html += stroka(SMENA, (vzK.length || detK.length ? chastichno(t, vzK.concat(detK), '') : 'Такой строки в алгоритмах нет.') + ' Возраст не введён.', P1720 + ', ситуация 2');
+                    tekstNet = (vzK.length || detK.length ? chastichno(t, vzK.concat(detK), '') : 'Такой строки в алгоритмах нет.') + ' Введите возраст.';
+                }
+                if (tekstNet) {
+                    if (ishod === 'vezem') {
+                        html += stroka(SMENA, tekstNet + ' При эвакуации — консилиум по приказу 1720 (ситуация 2).', P1720 + ', ситуация 2');
+                    } else if (ishod === 'ostavlyaem') {
+                        html += stroka(SV, tekstNet + ' Пациент остаётся дома (код 34) — консилиум по п. 3.8 приказа 830.', P830A2 + ', п. 3.8');
+                    } else {
+                        html += stroka(SMENA, tekstNet + ' Если везёте — приказ 1720 (ситуация 2); если оставляете без предложения эвакуации — приказ 830 (п. 3.8).', P1720 + ' / ' + P830A2 + ', п. 3.8');
+                    }
                 }
             }
         }
-        var hod = idetEvakuaciya(t);
-        if (povod32(t) && !hod.evak && !otmechen('p32')) {
-            html += stroka(SV, 'Пункт 3.2: повод о возможном остром нарушении мозгового кровообращения (потеря сознания, судороги, речь, чувствительность, устойчивость, парез), если пациент оставлен без предложения медицинской эвакуации.', P830A2 + ', п. 3.2');
+        if (povod32(t) && (ishod === 'ostavlyaem' || ishod === '') && !otmechen('p32')) {
+            html += stroka(SV, 'Пункт 3.2: повод о возможном ОНМК (потеря сознания, судороги, речь, чувствительность, устойчивость, парез) при оставлении без предложения эвакуации.', P830A2 + ', п. 3.2');
         }
         return html;
     }
 
-    function poDiagnozu(t, vozr) {
+    function poDiagnozu(t, vozr, ishod) {
         var html = '';
-        html += strokiAlgoritma(t, vozr);
+        html += strokiAlgoritma(t, vozr, ishod);
         var uzhe = {};
-        KRITERII.forEach(function (r) {
-            if (!est(t, r.k, r.vse)) return;
-            if (r.deti === 'det' && vozr !== null && vozr >= 18) return;
-            if (r.deti === 'vz' && vozr !== null && vozr < 18) return;
-            var klyuch = r.d + r.c;
-            if (uzhe[klyuch]) return;
-            uzhe[klyuch] = true;
-            var voz = '';
-            if (r.deti === 'det' && vozr === null) voz = ' Строка карточки 17 — для возраста до 18 лет.';
-            if (r.deti === 'vz' && vozr === null) voz = ' Строка для взрослых; до 18 лет порог может быть другим.';
-            if (r.situacija === 2) {
-                html += stroka(SMENA, 'Диагноз «' + r.d + '» в приказе 1720 приведён как пример ситуации 2: такого диагноза в алгоритмах нет.' + voz, P1720 + ', ситуация 2');
-            } else {
-                html += stroka(SMENA, 'По строке «' + r.d + '» консилиум, если выполнено: ' + r.c + '.' + voz, P1720 + ', ситуация 1. Карточка 17');
-            }
-        });
+        if (ishod === 'vezem' || ishod === '') {
+            KRITERII.forEach(function (r) {
+                if (!est(t, r.k, r.vse)) return;
+                if (r.deti === 'det' && vozr !== null && vozr >= 18) return;
+                if (r.deti === 'vz' && vozr !== null && vozr < 18) return;
+                var klyuch = r.d + r.c;
+                if (uzhe[klyuch]) return;
+                uzhe[klyuch] = true;
+                var voz = '';
+                if (r.deti === 'det' && vozr === null) voz = ' (строка для детей до 18 лет)';
+                if (r.deti === 'vz' && vozr === null) voz = ' (строка для взрослых)';
+                if (r.situacija === 2) {
+                    html += stroka(SMENA, 'Диагноз «' + r.d + '» в приказе 1720 приведён как пример ситуации 2 (нет в алгоритмах)' + voz + '.', P1720 + ', ситуация 2');
+                } else {
+                    html += stroka(SMENA, 'При госпитализации по строке «' + r.d + '» консилиум нужен, если выполнен критерий: ' + r.c + voz + '.', P1720 + ', ситуация 1. Карточка 17');
+                }
+            });
+        }
         if (!otmechen('p313') && sluzhba(t)) {
-            html += stroka(SV, 'ФСИН, МВД: задержанных (приказ 940).', RUKA + ', пункт 3.13');
+            html += stroka(SV, 'ФСИН, МВД: задержанные (приказ 940).', RUKA + ', пункт 3.13');
         }
         var oks = slovo(t, 'окс') || slovo(t, 'оим') || t.indexOf('инфаркт миокарда') !== -1 ||
                   t.indexOf('острый коронар') !== -1;
-        var bez = false;
-        var ot = 0;
-        while (t.indexOf('без ', ot) !== -1) {
-            var mesto = t.indexOf('без ', ot);
-            if (t.slice(mesto, mesto + 40).indexOf('эвакуац') !== -1) bez = true;
-            ot = mesto + 4;
-        }
-        if (t.indexOf('эвакуации нет') !== -1 || t.indexOf('отказ от эвакуац') !== -1 || t.indexOf('не эвакуир') !== -1) bez = true;
-        var evak = !bez && (t.indexOf('эвакуац') !== -1 || t.indexOf('госпитал') !== -1);
-        var nastor = t.indexOf('насторожен') !== -1;
-        if (((nastor && oks && !evak) || (oks && bez)) && !otmechen('p314')) {
-            html += stroka(SV, 'В поводе настороженность на ОКС, ОИМ без медицинской эвакуации.', RUKA + ', пункт 3.14');
+        if (oks && ishod === 'ostavlyaem' && !otmechen('p314')) {
+            html += stroka(SV, 'В поводе настороженность на ОКС / ОИМ при оставлении без медицинской эвакуации.', RUKA + ', пункт 3.14');
         }
         var inf = slovo(t, 'орви') || t.indexOf('грипп') !== -1 || t.indexOf('ковид') !== -1 || t.indexOf('covid') !== -1;
-        if (inf && evak && !otmechen('p315')) {
-            html += stroka(SV, 'Эвакуация с ОРВИ, гриппом, COVID.', RUKA + ', пункт 3.15');
+        if (inf && ishod === 'vezem' && !otmechen('p315')) {
+            html += stroka(SV, 'Эвакуация с ОРВИ, гриппом или COVID-19.', RUKA + ', пункт 3.15');
         }
-        if (!otmechen('sochet') && t.indexOf('сочетани') !== -1 && (inf || t.indexOf('инфекц') !== -1)) {
-            html += stroka(SV, 'Сочетание соматической патологии с инфекционной.', RUKA + ', пункт 3.15');
-            html += stroka(SMENA, 'Та же ситуация указана в приказе 1720.', P1720 + ', ситуация 3');
+        if (!otmechen('sochet') && ishod === 'vezem' && t.indexOf('сочетани') !== -1 && (inf || t.indexOf('инфекц') !== -1)) {
+            html += stroka(SMENA, 'Сочетание соматической и инфекционной патологии при госпитализации.', P1720 + ', ситуация 3. ' + RUKA + ', п. 3.15');
         }
         return html;
     }
@@ -3563,15 +3625,20 @@ function detiRisovat() {
         postroitGruppy();
         var sovet = document.getElementById('kons-sovet');
         if (!sovet) return;
+        var ishod = ishodKons();
+        obnovitVidimost(ishod, false);
         var vozr = vozrast();
         var t = norm(document.getElementById('kons-diagnoz').value).replace(/фк\s*[-–]?\s*(iv|4)\b/g, 'фк4');
         var html = '';
+        var tolkoNet = true;
         var golova = otmechen('golova');
         var obeDetskie = otmechen('rebenok') && otmechen('rebenok-est');
         if (obeDetskie) {
             html += stroka('Не определено', 'Отмечены сразу обе детские строки: терапия по алгоритму и терапия вне алгоритма. Вместе они не применяются.', 'Правило станции от 05.11.2026');
+            tolkoNet = false;
         }
         GRUPPY.forEach(function (g) {
+            if (!podhoditVetke(g.vetki, ishod)) return;
             g.punkty.forEach(function (p) {
                 if (!otmechen(p[0])) return;
                 if (p[0] === 'alko' && golova) return;
@@ -3585,15 +3652,33 @@ function detiRisovat() {
                     return;
                 }
                 html += stroka(p[2], p[1] + '.', p[3]);
+                if (p[0] !== 'golova' && p[0] !== 'rebenok-est') tolkoNet = false;
             });
         });
-        html += poDiagnozu(t, vozr);
-        if (!html) {
-            html = '<div class="pusto">' + (NAIDENA.length ? (NAIDENA.length > 1 ? 'Строки в алгоритмах есть: «' : 'Строка в алгоритмах есть: «') + NAIDENA.join('», «') + '». ' : '') +
-                (t.trim() ? 'По карточкам 16 и 17 и рукописным пунктам 3.13–3.15 оснований для консилиума не найдено.' :
-                'Диагноз не введён. По карточкам 16 и 17 и рукописным пунктам 3.13–3.15 не определено.') + '</div>';
+        var diagHtml = poDiagnozu(t, vozr, ishod);
+        if (diagHtml) { html += diagHtml; tolkoNet = false; }
+
+        sovet.classList.remove('nuzhno', 'chisto', 'vopros');
+        if (html && !tolkoNet) {
+            sovet.classList.add('nuzhno');
+            sovet.innerHTML = '<div class="verdikt">Консилиум нужен</div>' + html;
+        } else if (html && tolkoNet) {
+            sovet.classList.add('chisto');
+            sovet.innerHTML = '<div class="verdikt">Консилиум не требуется</div>' + html;
+        } else if (ishod) {
+            sovet.classList.add('chisto');
+            var info = NAIDENA.length ? ((NAIDENA.length > 1 ? 'Строки в алгоритмах есть: «' : 'Строка в алгоритмах есть: «') + NAIDENA.join('», «') + '». ') : '';
+            var txt = info + (ishod === 'otkaz'
+                ? 'При отказе от предложенной эвакуации с подписью (код 35/27) приказ 1720 не действует; проверьте только особые случаи ниже (беременная, психиатрия, терапия ребёнку вне алгоритма, конфликт, тахикардия > 110).'
+                : (t.trim()
+                    ? 'По выбранной тактике и введённому диагнозу оснований для консилиума не найдено.'
+                    : 'По выбранной тактике галочки не отмечены. Введите диагноз для проверки по строкам алгоритмов.'));
+            sovet.innerHTML = '<div class="verdikt">По выбранным данным консилиум не требуется</div><div class="pusto">' + txt + '</div>';
+        } else {
+            sovet.classList.add('vopros');
+            var info0 = NAIDENA.length ? ((NAIDENA.length > 1 ? 'Строки в алгоритмах есть: «' : 'Строка в алгоритмах есть: «') + NAIDENA.join('», «') + '». ') : '';
+            sovet.innerHTML = '<div class="verdikt">Выберите тактику выше</div><div class="pusto">' + info0 + 'Сначала нажмите «Везём», «Отказ» или «Оставляем дома» — иначе правила приказов 1720 и 830 смешиваются.</div>';
         }
-        sovet.innerHTML = html;
         konsSohranit();
     }
 
@@ -3615,6 +3700,7 @@ function detiRisovat() {
             if (el.type === 'checkbox') el.checked = !!box[id];
             else el.value = box[id];
         });
+        obnovitVidimost(ishodKons(), true);
         sovetKonsiliuma();
     }
     function konsSbros() {
@@ -3623,15 +3709,15 @@ function detiRisovat() {
             else el.value = '';
         });
         try { localStorage.removeItem('marshrut_konsilium'); } catch (e) {}
-        var sovet = document.getElementById('kons-sovet');
-        if (sovet) sovet.innerHTML = '<div class="pusto">По карточкам 16 и 17 и рукописным пунктам 3.13–3.15 не определено.</div>';
+        obnovitVidimost('', false);
+        sovetKonsiliuma();
     }
     window.sovetKonsiliuma = sovetKonsiliuma;
+    window.konsVybratIshod = konsVybratIshod;
     window.konsSbros = konsSbros;
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', konsVosstanovit);
     else konsVosstanovit();
 })();
-
 </script>
 
 <script>
