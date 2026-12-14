@@ -140,19 +140,19 @@ def ris1_omega_somatotopiya() -> None:
     med_el = Ellipse((3.05, 5.15), width=2.55, height=1.60,
                      facecolor=SVETLO_KRASNYY, edgecolor=KRASNYY, lw=1.4, alpha=0.92, zorder=4)
     ax2.add_patch(med_el)
-    ax2.text(3.05, 5.15, "Медиальный край\n(IV–V пальцы,\nмежкостные)", ha="center", va="center",
+    ax2.text(3.05, 5.15, "Медиальный край\n(III–V или\nIV–V пальцы)", ha="center", va="center",
              fontsize=7.0, fontweight="bold", color="#7b241c", zorder=5)
 
     cen_el = Ellipse((5.0, 3.40), width=2.15, height=1.25,
                      facecolor="#d6eaf8", edgecolor=SINIY, lw=1.2, alpha=0.95, zorder=4)
     ax2.add_patch(cen_el)
-    ax2.text(5.0, 3.40, "Центр\n(II–IV пальцы)", ha="center", va="center",
+    ax2.text(5.0, 3.40, "Центр\n(все пальцы)", ha="center", va="center",
              fontsize=7.0, fontweight="bold", color=SINIY, zorder=5)
 
     lat_el = Ellipse((6.95, 5.15), width=2.55, height=1.60,
                      facecolor=SVETLO_ZELENYY, edgecolor=ZELENYY, lw=1.4, alpha=0.92, zorder=4)
     ax2.add_patch(lat_el)
-    ax2.text(6.95, 5.15, "Латеральный край\n(I–II пальцы,\nразгибатели)", ha="center", va="center",
+    ax2.text(6.95, 5.15, "Латеральный край\n(I–II пальцы)", ha="center", va="center",
              fontsize=7.0, fontweight="bold", color=ZELENYY, zorder=5)
 
     ax2.text(5.0, 7.25, "Прецентральная извилина (первичная моторная кора M1)",
@@ -160,10 +160,10 @@ def ris1_omega_somatotopiya() -> None:
     ax2.text(0.8, 8.25, "← Медиальнее\n(к межполушарной щели)", ha="left", va="center", fontsize=7.3, color=SERYY)
     ax2.text(9.2, 8.25, "Латеральнее →\n(к сильвиевой щели)", ha="right", va="center", fontsize=7.3, color=SERYY)
 
-    ax2.annotate("Псевдолоктевой\nпарез", xy=(2.45, 5.75), xytext=(1.55, 6.55),
+    ax2.annotate("Локтевой\nпаттерн", xy=(2.45, 5.75), xytext=(1.55, 6.55),
                  fontsize=7.4, fontweight="bold", color=KRASNYY, ha="center",
                  arrowprops=dict(arrowstyle="->", color=KRASNYY, lw=1.0))
-    ax2.annotate("Псевдолучевой\nпарез", xy=(7.55, 5.75), xytext=(8.45, 6.55),
+    ax2.annotate("Лучевой\nпаттерн", xy=(7.55, 5.75), xytext=(8.45, 6.55),
                  fontsize=7.4, fontweight="bold", color=ZELENYY, ha="center",
                  arrowprops=dict(arrowstyle="->", color=ZELENYY, lw=1.0))
 
@@ -248,7 +248,7 @@ def ris2_chuvstvitelnost() -> None:
                  bbox=dict(boxstyle="round,pad=0.25", facecolor="#fdedec", edgecolor=KRASNYY, lw=0.8),
                  arrowprops=dict(arrowstyle="->", color=KRASNYY, lw=1.1, connectionstyle="arc3,rad=-0.18"))
 
-    ax1.text(0.0, -1.20, "Гипестезия строго в пределах зоны n. ulnaris\n(при высоком поражении — и тыл ульнарного края кисти)",
+    ax1.text(0.0, -1.20, "Гипестезия в пределах зоны n. ulnaris (типичная анатомия;\nпри поражении на уровне локтя — и тыл ульнарного края кисти)",
              ha="center", va="center", fontsize=7.4, color=TEMNYY)
     ax1.set_title("А. Поражение локтевого нерва", fontsize=9.5, pad=6)
 
@@ -293,7 +293,7 @@ def ris3_etiologiya_toast() -> None:
     """Этиологическая структура инфаркта области омеги по TOAST (сводный обзор, n = 150)."""
     kategorii = [
         "Атеросклероз крупных артерий\n(в т. ч. стеноз ВСА)",
-        "Неуточнённая этиология\n(в т. ч. невыявленная ФП / ESUS)",
+        "Неуточнённая этиология\n(в т. ч. ESUS)",
         "Другая установленная\nэтиология (диссекция и др.)",
         "Кардиоэмболия\n(ФП, тромбы полостей)",
         "Болезнь мелких сосудов\n(лакунарный механизм)",
@@ -308,7 +308,7 @@ def ris3_etiologiya_toast() -> None:
 
     for bar, n, p in zip(bars, n_pac, procenty):
         ax.text(bar.get_width() + 0.9, bar.get_y() + bar.get_height() / 2,
-                f"{p:.1f} %  (n = {n})", va="center", ha="left", fontsize=8.3, color=TEMNYY, fontweight="bold")
+                f"{p:.1f} %  (n = {n})".replace(".", ","), va="center", ha="left", fontsize=8.3, color=TEMNYY, fontweight="bold")
 
     ax.set_yticks(y)
     ax.set_yticklabels(kategorii, fontsize=8.2)
@@ -319,7 +319,7 @@ def ris3_etiologiya_toast() -> None:
     ax.spines["right"].set_visible(False)
 
     ax.text(51.2, 0.25,
-            "Эмболический механизм\n(артерио-артериальный\nи кардиоэмболический)\nсоставляет ведущую\nпричину очагов в омеге",
+            "Доли зависят от выборки:\nв серии Zhang et al. (2022)\nболезнь мелких сосудов\nи атеросклероз крупных\nартерий — по 35,3 %",
             ha="right", va="bottom", fontsize=7.6, color=TEMNYY,
             bbox=dict(boxstyle="round,pad=0.45", facecolor="#f8f9f9", edgecolor="#d5dbdb", lw=0.8))
 
@@ -360,18 +360,19 @@ def ris4_marshrut_wake_up() -> None:
         SVETLO_SINIY, SINIY, TEMNYY, fs=7.6, bold=True)
 
     # Уровень 2
-    box(0.25, 3.70, 4.75, 1.15,
+    box(0.25, 3.62, 4.75, 1.30,
         "Признаки в пользу коркового очага:\n"
         "• сосудистые факторы риска (ФП, АГ, атеросклероз)\n"
         "• неанатомическая граница гипестезии / градиент\n"
-        "• пронация кисти, неловкость мелкой моторики,\n"
-        "  сохранный синкинез разгибания при сжатии кулака",
+        "• слабость мышц разных нервов; асимметрия кистей (Барре)\n"
+        "• свисание кисти с синкинетическим разгибанием\n"
+        "  при сжатии кулака",
         SVETLO_KRASNYY, KRASNYY, TEMNYY, fs=7.1)
 
     box(5.60, 3.70, 4.75, 1.15,
         "Сомнительная картина («похоже на периферический нерв»):\n"
         "• изолированная слабость после сна без боли в локте\n"
-        "• низкий балл по LAMS (1–2) и частичный регресс в пути\n"
+        "• низкий балл по LAMS (0–1) и частичный регресс в пути\n"
         "• без нейровизуализации корковый инфаркт\n"
         "  на догоспитальном этапе исключить невозможно",
         SVETLO_ORANZH, ORANZH, TEMNYY, fs=7.1)
@@ -380,20 +381,21 @@ def ris4_marshrut_wake_up() -> None:
     arrow(6.6, 5.45, 8.0, 4.90, col=ORANZH)
 
     # Уровень 3
-    box(0.85, 2.18, 8.9, 0.94,
+    box(0.55, 1.98, 9.5, 1.22,
         "Единая догоспитальная тактика: ведение по строке ОНМК (приказ ДЗМ № 535)\n"
-        "Экстренная эвакуация на носилках в стационар с КТ / МРТ и неврологическим отделением\n"
+        "Эвакуация на носилках по Приложению 19: LAMS ≥ 4 и ≤ 4 ч — «Инсультная сеть»;\n"
+        "LAMS < 4 или > 4 ч — ближайший стационар с отделением для больных с ОНМК\n"
         "Фиксация времени «последний раз видели здоровым» (до сна) и времени пробуждения",
         "#ebf5fb", SINIY, TEMNYY, fs=7.4, bold=True)
 
-    arrow(2.6, 3.70, 4.0, 3.16, col=SINIY)
-    arrow(8.0, 3.70, 6.6, 3.16, col=SINIY)
+    arrow(2.6, 3.70, 4.0, 3.30, col=SINIY)
+    arrow(8.0, 3.70, 6.6, 3.30, col=SINIY)
 
     # Уровень 4
     box(0.25, 0.25, 4.45, 1.32,
         "Нативная КТ головного мозга\n"
         "• Исключает внутричерепное кровоизлияние\n"
-        "• Микроочаг в «омеге» (0,5–10 мм) на КТ\n"
+        "• Очаг в «омеге» (до 1–1,5 см) на КТ\n"
         "  в первые часы часто не визуализируется\n"
         "• Отрицательная КТ ≠ периферический нерв",
         SVETLO_SERYY, SERYY, TEMNYY, fs=7.1)
@@ -402,12 +404,12 @@ def ris4_marshrut_wake_up() -> None:
         "МРТ головного мозга (DWI + FLAIR)\n"
         "• Метод выбора: выявляет очаг в «омеге»\n"
         "• При wake-up stroke несоответствие DWI+ / FLAIR−\n"
-        "  открывает окно для ТЛТ (WAKE-UP, 2018)\n"
+        "  открывает окно для ТЛТ при инвалидизирующем дефиците\n"
         "• Поиск источника эмболии (ВСА, ФП), профилактика",
         SVETLO_ZELENYY, ZELENYY, TEMNYY, fs=7.1)
 
-    arrow(4.0, 2.18, 2.5, 1.62, col=TEMNYY)
-    arrow(6.6, 2.18, 8.1, 1.62, col=ZELENYY)
+    arrow(4.0, 1.98, 2.5, 1.62, col=TEMNYY)
+    arrow(6.6, 1.98, 8.1, 1.62, col=ZELENYY)
     arrow(4.78, 0.91, 5.82, 0.91, lbl="КТ норм.", ly=1.18, col=ZELENYY)
 
     fig.tight_layout()
