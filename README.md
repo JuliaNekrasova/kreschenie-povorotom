@@ -6,7 +6,7 @@
      не обновления версий. При добавлении новой записи последняя
      удаляется: список всегда семь пунктов. -->
 <p class="novoe"><span class="metka">Новое:</span>
-<a href="ekg/oimpst_blnpg_sgarbossa_v4r/oimpst_blnpg_sgarbossa_v4r.pdf">ОИМпST на фоне БЛНПГ и правые грудные отведения</a> — ЭКГ кейсы <span class="data">14.12.2026</span><span class="razdelitel">·</span>
+<a href="ekg/oimpst_blnpg_sgarbossa_v4r/oimpst_blnpg_sgarbossa_v4r.pdf">Что скрывает полная блокада левой ножки: отношение ST/|S| как критерий окклюзии</a> — ЭКГ кейсы <span class="data">14.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/infarkt_omega_kisti/infarkt_omega_kisti.pdf">Изолированный корковый парез кисти при инфаркте области «омеги»</a> — клинические разборы <span class="data">13.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/fzh_pri_brigade_oimpst/fzh_pri_brigade_oimpst.pdf">Фибрилляция желудочков при бригаде в остром периоде инфаркта миокарда</a> — клинические разборы <span class="data">13.12.2026</span><span class="razdelitel">·</span>
 <a href="chtenie/klub_02_golovokruzhenie/klub_02_golovokruzhenie.pdf">Журнальный клуб, выпуск 2: острое головокружение</a> — журнальный клуб <span class="data">08.12.2026</span><span class="razdelitel">·</span>
@@ -91,7 +91,7 @@
 <table width="100%">
 <thead><tr><th width="28%"><img src="assets/spacer.png" width="280" height="1" alt="">Материал</th><th width="44%"><img src="assets/spacer.png" width="440" height="1" alt="">О чём</th><th width="12%"><img src="assets/spacer.png" width="120" height="1" alt="">Версия</th><th width="16%"><img src="assets/spacer.png" width="160" height="1" alt="">Файл</th></tr></thead>
 <tbody>
-<tr><td><strong>ОИМпST на фоне БЛНПГ и правые грудные отведения</strong></td><td>Модифицированные критерии Смита — Сгарбосса, техническая ценность масштаба 5 мм/мВ при наложении каналов, почему подъём ST в V4R при БЛНПГ не доказывает инфаркт правого желудочка (исключён по ЭхоКГ) и обоснование отказа от нитратов</td><td>1.0 · 14.12.2026</td><td><a href="ekg/oimpst_blnpg_sgarbossa_v4r/oimpst_blnpg_sgarbossa_v4r.pdf">PDF, A4, 10 стр.</a></td></tr>
+<tr><td><strong>Что скрывает полная блокада левой ножки: отношение ST/|S| как критерий окклюзии</strong></td><td>Критерии Смита — Сгарбосса на границе порога, измерение зубца S при наложении каналов, масштаб 5 мм/мВ и положение электродов, подъём ST в V3R–V4R без поражения правого желудочка, инфаркт нижней и боковой стенок и отведения V7–V9</td><td>1.1 · 14.12.2026</td><td><a href="ekg/oimpst_blnpg_sgarbossa_v4r/oimpst_blnpg_sgarbossa_v4r.pdf">PDF, A4, 13 стр.</a></td></tr>
 <tr><td><strong>Пароксизмальная наджелудочковая тахикардия</strong></td><td>АВУРТ у молодой женщины: двойные пути АВ-узла, рвота как вагусный манёвр, постконверсионная Т-память и ложная ишемия</td><td>1.0 · 30.08.2026</td><td><a href="razbory/paroksizmalnaya_nzht/paroksizmalnaya_nzht.pdf">PDF, A4, 14 стр.</a></td></tr>
 <tr><td><strong>Трепетание и аллапинин</strong></td><td>Регулярный широкий желудочковый комплекс, антиаритмики класса IC и риск проведения 1:1</td><td>1.2 · 16.08.2026</td><td><a href="ekg/trepetanie_allapinin/trepetanie_allapinin.pdf">PDF, A4, 6 стр.</a></td></tr>
 <tr><td><strong>Гипертрофия левого желудочка и strain</strong></td><td>Дискордантные подъёмы и депрессии ST при гипертрофии, ожидаемая дискордантность при глубоком S, когда за strain прячется инфаркт</td><td>1.1 · 25.08.2026</td><td><a href="ekg/glzh_strain/glzh_strain.pdf">PDF, A4, 7 стр.</a></td></tr>
