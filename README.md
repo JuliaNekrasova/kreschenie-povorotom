@@ -6,13 +6,13 @@
      не обновления версий. При добавлении новой записи последняя
      удаляется: список всегда семь пунктов. -->
 <p class="novoe"><span class="metka">Новое:</span>
+<a href="cheklisty/osmotr_appendicit/osmotr_appendicit.pdf">Подозрение на острый аппендицит</a> — чек-листы <span class="data">16.12.2026</span><span class="razdelitel">·</span>
 <a href="ekg/oimpst_blnpg_sgarbossa_v4r/oimpst_blnpg_sgarbossa_v4r.pdf">Что скрывает полная блокада левой ножки: отношение ST/|S| как критерий окклюзии</a> — ЭКГ кейсы <span class="data">14.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/infarkt_omega_kisti/infarkt_omega_kisti.pdf">Изолированный корковый парез кисти при инфаркте области «омеги»</a> — клинические разборы <span class="data">13.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/fzh_pri_brigade_oimpst/fzh_pri_brigade_oimpst.pdf">Фибрилляция желудочков при бригаде в остром периоде инфаркта миокарда</a> — клинические разборы <span class="data">13.12.2026</span><span class="razdelitel">·</span>
 <a href="chtenie/klub_02_golovokruzhenie/klub_02_golovokruzhenie.pdf">Журнальный клуб, выпуск 2: острое головокружение</a> — журнальный клуб <span class="data">08.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/fp_skrytaya_hsn/fp_skrytaya_hsn.pdf">Фибрилляция предсердий на фоне сердечной недостаточности</a> — клинические разборы <span class="data">08.12.2026</span><span class="razdelitel">·</span>
-<a href="https://julianekrasova.github.io/kreschenie-povorotom/uchebnye/liniya_trenazher/liniya_trenazher.html">Тренажёр алгоритмов СМП «ЛИНИЯ»</a> — учебные материалы <span class="data">05.12.2026</span><span class="razdelitel">·</span>
-<a href="razbory/astma_pod_maskoy_pnevmonii/astma_pod_maskoy_pnevmonii.pdf">Скрытая бронхиальная обструкция у лихорадящего пациента</a> — клинические разборы <span class="data">01.12.2026</span>
+<a href="https://julianekrasova.github.io/kreschenie-povorotom/uchebnye/liniya_trenazher/liniya_trenazher.html">Тренажёр алгоритмов СМП «ЛИНИЯ»</a> — учебные материалы <span class="data">05.12.2026</span>
 </p>
 
 <div class="razdely">
@@ -38,7 +38,7 @@
 </div>
 <div class="razdel">
 <h3><a href="#cheklisty">Чек-листы и алгоритмы</a></h3>
-<span class="kolvo">7 материалов</span>
+<span class="kolvo">8 материалов</span>
 <p>Последовательность осмотра и маршрутизация. «Маршрут вызова» — интерактивный, для телефона</p>
 </div>
 <div class="razdel">
@@ -150,6 +150,7 @@
 <tr><td><strong>Интерактивный чек-лист «Маршрут вызова»</strong></td><td>Шаги вызова от «Выезда» до закрытия карты: таймеры норматива, справочные карточки, протокол СЛР с метрономом и таймерами адреналина, оборудование и лист приёма смены, проверка с планшета бригады. Постоянно пополняется</td><td>2.21 · 10.12.2026</td><td><a href="https://julianekrasova.github.io/kreschenie-povorotom/cheklisty/marshrut_vyzova/marshrut_vyzova.html">открыть онлайн</a> · <a href="cheklisty/marshrut_vyzova/marshrut_vyzova.html" download="marshrut_vyzova.html">скачать файл</a></td></tr>
 <tr><td><strong>Ургентный осмотр: лидер и адъютор</strong></td><td>Распределение работы лидера и адъютора при осмотре пациента в критическом состоянии: подготовка в дороге, AVPU, ABCDE с ветвлениями по находкам</td><td>1.0 · 27.09.2026</td><td><a href="cheklisty/urgentnyy_osmotr_roli/urgentnyy_osmotr_roli.pdf">PDF, A4, 7 стр.</a></td></tr>
 <tr><td><strong>Боль в грудной клетке</strong></td><td>Ступени диагностики боли в груди: характеристика с отношениями правдоподобия, ЭКГ, дифференциальный ряд, шкалы Wells и Женевская, маршрутизация. Рабочая страница для печати</td><td>1.2 · 12.09.2026</td><td><a href="cheklisty/bol_v_grudi/bol_v_grudi.pdf">PDF, A4, 20 стр.</a></td></tr>
+<tr><td><strong>Подозрение на острый аппендицит</strong></td><td>Осмотр взрослого с болью в животе на догоспитальном этапе: точки Мак-Бурнея и Ланца, клинические пробы с чувствительностью и специфичностью, клиническая часть шкалы Альварадо, положения отростка, особые группы и тактика по приказу № 535. Рабочая страница для печати</td><td>1.1 · 16.12.2026</td><td><a href="cheklisty/osmotr_appendicit/osmotr_appendicit.pdf">PDF, A4, 9 стр.</a></td></tr>
 <tr><td><strong>Осмотр горла</strong></td><td>Угроза дыхательным путям, анамнез, описание наложений, шкала Centor/McIsaac, показания к эвакуации. Рабочая страница для печати</td><td>1.1 · 12.09.2026</td><td><a href="cheklisty/osmotr_gorla/osmotr_gorla.pdf">PDF, A4, 8 стр.</a></td></tr>
 <tr><td><strong>Неврологический осмотр</strong></td><td>Время начала, глюкоза, сознание, черепные нервы, MRC, координация, LAMS и маршрутизация. Рабочая страница для печати</td><td>1.1 · 12.09.2026</td><td><a href="cheklisty/nevrologicheskiy_osmotr/nevrologicheskiy_osmotr.pdf">PDF, A4, 7 стр.</a></td></tr>
 <tr><td><strong>Осмотр ребёнка</strong></td><td>Pediatric Assessment Triangle, ABCDE, возрастные нормы, дегидратация, осмотр от головы к пяткам. Рабочая страница для печати</td><td>1.1 · 12.09.2026</td><td><a href="cheklisty/osmotr_rebenka/osmotr_rebenka.pdf">PDF, A4, 6 стр.</a></td></tr>

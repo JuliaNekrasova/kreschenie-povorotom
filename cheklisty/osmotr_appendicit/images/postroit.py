@@ -4,13 +4,10 @@
     python postroit.py
 
 Строит две схемы (DejaVu Sans, палитра серии «Крещение поворотом»):
-  1. ris1_tochki_i_polozheniya.png — топографические ориентиры (точка
-     Мак-Бурнея, точка Ланца, точка Кера для разграничения) и атипичные
-     положения червеобразного отростка (тазовое, ретроцекальное,
-     подпечёночное, медиальное).
-  2. ris2_diagnostika_i_proby.png — сопоставление диагностической
-     чувствительности и специфичности клинических проб (лежачие полицейские,
-     пятки Маркла, кашель, Щёткин, псоас, запирательный симптом Коупа).
+  1. ris1_tochki_i_polozheniya.png — точки Мак-Бурнея и Ланца; положения
+     червеобразного отростка относительно слепой и восходящей ободочной кишки.
+  2. ris2_diagnostika_i_proby.png — чувствительность и специфичность клинических
+     признаков (Golledge 1996, Ashdown 2012, Menteş 2010, Ahn 2016).
 """
 
 from __future__ import annotations
@@ -55,138 +52,146 @@ SERYY = "#7f8c8d"
 
 def ris1_tochki_i_polozheniya() -> None:
     """Панель А: точки Мак-Бурнея и Ланца. Панель Б: варианты положения отростка."""
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(8.4, 4.3), gridspec_kw={"width_ratios": [1.05, 1.0]})
+    from matplotlib.patches import FancyBboxPatch
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(9.6, 4.6), gridspec_kw={"width_ratios": [8.1, 6.8]})
 
-    # === Панель А: передняя брюшная стенка (вид спереди: справа на рисунке левая сторона пациента) ===
-    ax1.set_xlim(-3.2, 3.2)
-    ax1.set_ylim(-3.2, 3.3)
+    # === Панель А: передняя брюшная стенка, вид спереди (правая сторона пациента — слева) ===
+    ax1.set_xlim(-4.7, 3.4)
+    ax1.set_ylim(-3.6, 3.0)
     ax1.set_aspect("equal")
     ax1.axis("off")
 
-    # Контур торса / живота
-    torso_x = [-2.2, -2.05, -2.15, -2.25, -1.75, 0.0, 1.75, 2.25, 2.15, 2.05, 2.2]
-    torso_y = [2.6, 1.2, 0.0, -1.1, -2.4, -2.85, -2.4, -1.1, 0.0, 1.2, 2.6]
-    ax1.plot(torso_x, torso_y, color=SERYY, lw=1.4, zorder=1)
-
-    # Рёберные дуги
-    rx = np.linspace(0, 2.05, 60)
-    ry = 2.45 - 0.52 * (rx ** 1.35)
-    ax1.plot(-rx, ry, color="#566573", lw=1.5, zorder=2)
-    ax1.plot(rx, ry, color="#566573", lw=1.5, zorder=2)
-
-    # Срединная линия и пупок
-    ax1.plot([0, 0], [2.45, -2.75], color="#d5dbdb", lw=1.0, ls=":", zorder=1)
-    pupok = (0.0, 0.15)
-    ax1.scatter([pupok[0]], [pupok[1]], s=36, color=TEMNYY, zorder=5)
-    ax1.text(0.18, 0.30, "Пупок", fontsize=7.6, color=TEMNYY)
-
-    # Правая и левая передние верхние ости подвздошной кости (ASIS)
-    # Вид спереди: правая сторона пациента — слева на схеме (x < 0)
+    t = np.linspace(0, 1, 80)
+    bok_x = -2.05 - 0.25 * np.sin(np.pi * t)
+    bok_y = 2.5 - 3.6 * t
+    ax1.plot(bok_x, bok_y, color=SERYY, lw=1.5)
+    ax1.plot(-bok_x, bok_y, color=SERYY, lw=1.5)
     asis_r = (-1.85, -1.25)
     asis_l = (1.85, -1.25)
-    ax1.scatter([asis_r[0], asis_l[0]], [asis_r[1], asis_l[1]], s=34, color=SINIY, marker="D", zorder=5)
-    ax1.text(-1.95, -1.62, "Правая\nподвзд. ость", ha="center", va="top", fontsize=7.1, color=SINIY)
-    ax1.text(1.95, -1.62, "Левая\nподвзд. ость", ha="center", va="top", fontsize=7.1, color=SINIY)
+    ax1.plot([-2.05, asis_r[0]], [-1.1, asis_r[1]], color=SERYY, lw=1.5)
+    ax1.plot([2.05, asis_l[0]], [-1.1, asis_l[1]], color=SERYY, lw=1.5)
+    ax1.plot([asis_r[0], -0.35], [asis_r[1], -2.55], color=SERYY, lw=1.3)
+    ax1.plot([asis_l[0], 0.35], [asis_l[1], -2.55], color=SERYY, lw=1.3)
+    ax1.plot([-0.35, 0.35], [-2.55, -2.55], color=SERYY, lw=1.3)
+    rx = np.linspace(0, 2.05, 60)
+    ry = 2.35 - 0.48 * (rx ** 1.35)
+    ax1.plot(-rx, ry, color="#566573", lw=1.5)
+    ax1.plot(rx, ry, color="#566573", lw=1.5)
+    ax1.plot([0, 0], [2.35, -2.55], color="#d5dbdb", lw=1.0, ls=":")
 
-    # Линия пупок — правая ASIS (для Мак-Бурнея)
+    pupok = (0.0, 0.15)
+    ax1.scatter([pupok[0]], [pupok[1]], s=34, color=TEMNYY, zorder=5)
+    ax1.text(0.2, 0.28, "Пупок", fontsize=7.6, color=TEMNYY)
+    ax1.scatter([asis_r[0], asis_l[0]], [asis_r[1], asis_l[1]], s=32, color=SINIY, marker="D", zorder=5)
+    ax1.text(asis_l[0] - 0.1, asis_l[1] + 0.25, "Передняя верхняя\nподвздошная ость", ha="right", va="bottom",
+             fontsize=6.9, color=SINIY)
+
     ax1.plot([pupok[0], asis_r[0]], [pupok[1], asis_r[1]], color=KRASNYY, lw=1.2, ls="--", zorder=3)
-    # Точка Мак-Бурнея: граница наружной 1/3 и средних 2/3 от пупка к правой ASIS
-    mb = (pupok[0] + 2/3 * (asis_r[0] - pupok[0]), pupok[1] + 2/3 * (asis_r[1] - pupok[1]))
-    ax1.scatter([mb[0]], [mb[1]], s=65, color=KRASNYY, edgecolor="white", lw=1.2, zorder=6)
-    ax1.annotate("Точка Мак-Бурнея\n(граница наружной\nи средней 1/3)",
-                 xy=mb, xytext=(-2.95, 0.45), fontsize=7.4, fontweight="bold", color=KRASNYY,
+    mb = (pupok[0] + 2 / 3 * (asis_r[0] - pupok[0]), pupok[1] + 2 / 3 * (asis_r[1] - pupok[1]))
+    ax1.scatter([mb[0]], [mb[1]], s=60, color=KRASNYY, edgecolor="white", lw=1.2, zorder=6)
+    ax1.annotate("Точка Мак-Бурнея:\nграница наружной\nи средней трети\nлинии пупок — ость",
+                 xy=mb, xytext=(-4.65, -0.4), fontsize=7.0, fontweight="bold", color=KRASNYY,
                  bbox=dict(boxstyle="round,pad=0.22", facecolor="#fdedec", edgecolor=KRASNYY, lw=0.8),
                  arrowprops=dict(arrowstyle="->", color=KRASNYY, lw=1.0), zorder=7)
 
-    # Межостистая линия (linea bispinalis) для точки Ланца
     ax1.plot([asis_r[0], asis_l[0]], [asis_r[1], asis_l[1]], color=ORANZH, lw=1.2, ls="--", zorder=3)
-    # Точка Ланца: граница правой наружной 1/3 и средней 1/3 межостистой линии
     lanz = (asis_r[0] + (asis_l[0] - asis_r[0]) / 3.0, asis_r[1])
-    ax1.scatter([lanz[0]], [lanz[1]], s=65, color=ORANZH, edgecolor="white", lw=1.2, zorder=6)
-    ax1.annotate("Точка Ланца\n(граница правой и средней\n1/3 межостистой линии)",
-                 xy=lanz, xytext=(-0.35, -2.55), ha="center", fontsize=7.3, fontweight="bold", color=ORANZH,
+    ax1.scatter([lanz[0]], [lanz[1]], s=60, color=ORANZH, edgecolor="white", lw=1.2, zorder=6)
+    ax1.annotate("Точка Ланца: граница правой и средней\nтрети межостистой линии",
+                 xy=lanz, xytext=(0.0, -3.25), ha="center", fontsize=7.0, fontweight="bold", color=ORANZH,
                  bbox=dict(boxstyle="round,pad=0.22", facecolor="#fef5e7", edgecolor=ORANZH, lw=0.8),
                  arrowprops=dict(arrowstyle="->", color=ORANZH, lw=1.0), zorder=7)
 
-    # Подписи сторон пациента
-    ax1.text(-2.65, 2.85, "ПРАВО", fontsize=7.8, fontweight="bold", color=SERYY, ha="center")
-    ax1.text(2.65, 2.85, "ЛЕВО", fontsize=7.8, fontweight="bold", color=SERYY, ha="center")
-
+    ax1.text(-3.3, 2.65, "Правая сторона\nпациента", fontsize=7.2, color=SERYY, ha="center")
+    ax1.text(2.4, 2.65, "Левая сторона\nпациента", fontsize=7.2, color=SERYY, ha="center")
     ax1.set_title("А. Ориентиры передней брюшной стенки", fontsize=9.2, pad=4)
 
-    # === Панель Б: расположение отростка и проекция боли ===
-    ax2.set_xlim(-3.0, 3.2)
-    ax2.set_ylim(-3.1, 3.1)
+    # === Панель Б: слепая и восходящая кишка, терминальный отдел подвздошной кишки ===
+    ax2.set_xlim(-3.4, 3.4)
+    ax2.set_ylim(-3.6, 3.0)
     ax2.set_aspect("equal")
     ax2.axis("off")
 
-    # Слепая кишка в центре (схема)
-    cecum = Ellipse((0.0, 0.0), 1.35, 1.85, facecolor=SVETLO_SINIY, edgecolor=SINIY, lw=1.6, zorder=3)
-    ax2.add_patch(cecum)
-    ax2.text(0.0, 0.05, "Слепая\nкишка", ha="center", va="center", fontsize=8.0, fontweight="bold", color=SINIY, zorder=4)
+    lx = np.linspace(-3.3, -0.2, 50)
+    ly = 2.7 - 0.35 * np.exp(-((lx + 1.6) / 1.2) ** 2)
+    ax2.fill_between(lx, ly, 3.0, color="#f6ddcc", zorder=1)
+    ax2.text(-2.9, 2.75, "Печень", fontsize=7.2, color="#a04000", zorder=2)
+    ax2.add_patch(FancyBboxPatch((-1.85, -0.6), 1.1, 2.6, boxstyle="round,pad=0.02,rounding_size=0.5",
+                                 facecolor=SVETLO_SINIY, edgecolor=SINIY, lw=1.4, zorder=3))
+    ax2.add_patch(Ellipse((-1.3, -0.75), 1.5, 1.25, facecolor=SVETLO_SINIY, edgecolor=SINIY, lw=1.4, zorder=3))
+    ax2.text(-2.0, 1.1, "Восходящая\nободочная\nкишка", ha="right", va="center", fontsize=6.8, color=SINIY, zorder=6)
+    ax2.text(-1.3, -0.7, "Слепая\nкишка", ha="center", va="center", fontsize=7.2, fontweight="bold", color=SINIY, zorder=6)
+    ix = np.linspace(-0.6, 2.9, 60)
+    iy = -0.45 + 0.35 * np.sin((ix + 0.6) * 1.1)
+    ax2.plot(ix, iy, color="#aed6f1", lw=9, solid_capstyle="round", zorder=2)
+    ax2.plot(ix, iy, color=SINIY, lw=0.8, zorder=2)
+    ax2.text(2.4, 0.15, "Подвздошная\nкишка", ha="center", fontsize=6.8, color=SINIY)
 
-    # 4 вектора положения отростка
-    polozh = [
-        # (dx, dy, label, sub, color, box_xy)
-        (-0.35, 1.65, "Ретроцекальное\n(и подпечёночное)", "Мягкий живот, боль в боку/\nпояснице, псоас-симптом", ORANZH, (-0.25, 2.55)),
-        (0.15, -1.75, "Тазовое", "Боль по центру над лобком,\nдизурия, симптом Коупа", KRASNYY, (0.05, -2.55)),
-        (1.65, 0.25, "Медиальное\n(межкишечное)", "Ранний парез, вздутие,\nсходство с ОКН", SINIY, (2.15, 0.95)),
-        (-1.60, -0.55, "Нисходящее\n(типичное, ППО)", "Классическая точка\nМак-Бурнея / Ланца", ZELENYY, (-1.95, -1.35)),
+    osn = (-1.05, -1.3)
+
+    def otrostok(xs, ys, col, ls="-"):
+        ax2.plot(xs, ys, color=col, lw=4.2, ls=ls, solid_capstyle="round", dash_capstyle="round", zorder=5)
+
+    otrostok([osn[0], -0.75, -0.55], [osn[1], -1.9, -2.35], ZELENYY)
+    otrostok([osn[0], -0.3, 0.55], [osn[1], -2.0, -2.9], KRASNYY)
+    otrostok([osn[0], -0.2, 0.55], [osn[1], -1.25, -1.15], "#7d3c98")
+    otrostok([osn[0], -1.9, -2.55], [osn[1], -1.6, -1.45], "#566573")
+    otrostok([osn[0], -1.25, -1.35], [osn[1], -0.2, 0.75], ORANZH, ls=(0, (1.4, 1.2)))
+    otrostok([-1.35, -1.45, -1.55], [0.75, 1.7, 2.35], "#b9770e", ls=(0, (1.4, 1.2)))
+
+    podpisi = [
+        ("Нисходящее: точки\nМак-Бурнея и Ланца", (-0.55, -2.35), (-2.3, -2.85), ZELENYY),
+        ("Тазовое: боль над лобком,\nдизурия, тенезмы", (0.55, -2.9), (1.95, -3.2), KRASNYY),
+        ("Медиальное: вздутие,\nрвота, сходство с ОКН", (0.55, -1.15), (2.2, -1.85), "#7d3c98"),
+        ("Латеральное:\nболь в правом фланге", (-2.55, -1.45), (-2.65, -0.1), "#566573"),
+        ("Ретроцекальное (позади\nслепой кишки): мягкий живот,\nпоясница, псоас-симптом", (-1.3, 0.4), (1.25, 1.2), ORANZH),
+        ("Подпечёночное:\nправое подреберье", (-1.5, 2.2), (1.05, 2.4), "#b9770e"),
     ]
-    for dx, dy, ttl, sub, col, bxy in polozh:
-        arr = FancyArrowPatch((0.25 * dx, 0.25 * dy), (dx, dy),
-                              arrowstyle="-|>", mutation_scale=13, color=col, lw=2.2, zorder=5)
-        ax2.add_patch(arr)
-        ax2.text(bxy[0], bxy[1], f"{ttl}\n{sub}", ha="center", va="center", fontsize=7.0,
-                 color=TEMNYY,
-                 bbox=dict(boxstyle="round,pad=0.25", facecolor="white", edgecolor=col, lw=1.0), zorder=6)
+    for txt, xy, xyt, col in podpisi:
+        ax2.annotate(txt, xy=xy, xytext=xyt, ha="center", va="center", fontsize=6.7, color=TEMNYY,
+                     bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor=col, lw=0.9),
+                     arrowprops=dict(arrowstyle="-", color=col, lw=0.8), zorder=7)
 
-    ax2.set_title("Б. Варианты положения отростка и «маски»", fontsize=9.2, pad=4)
+    ax2.set_title("Б. Положения червеобразного отростка", fontsize=9.2, pad=4)
 
-    fig.tight_layout(w_pad=0.8)
+    fig.tight_layout(w_pad=0.6)
     fig.savefig(os.path.join(OUT_DIR, "ris1_tochki_i_polozheniya.png"))
     plt.close(fig)
 
 
 def ris2_diagnostika_i_proby() -> None:
-    """Чувствительность и специфичность основных клинических проб при аппендиците."""
+    """Чувствительность и специфичность клинических признаков острого аппендицита."""
     proby = [
-        "Запирательный (Коупа)\n[тазовое положение]",
-        "Псоас-симптом (Образцова)\n[ретроцекальное]",
         "Перкуторная болезненность\n(Golledge, 1996)",
         "Симптом Щёткина — Блюмберга\n(Golledge, 1996)",
         "Кашлевой толчок (Данфи)\n(Golledge, 1996)",
-        "Проба с пятками (Маркла)\n(Menteş, 2010)",
-        "«Лежачие полицейские»\n(Ashdown, BMJ 2012)",
+        "Опускание на пятки (Маркла)\n(Ahn, 2016)",
+        "Опускание на пятки (Маркла)\n(Menteş, 2010)",
+        "Боль на неровностях дороги\n(Golledge, 1996)",
+        "Боль на неровностях дороги\n(Ashdown, 2012)",
     ]
-    sens = [15, 20, 57, 82, 82, 85, 97]
-    spec = [92, 86, 86, 89, 50, 30, 30]
+    sens = [57, 82, 82, 69, 85, 80, 97]
+    spec = [86, 89, 50, 65, 30, 52, 30]
 
-    fig, ax = plt.subplots(figsize=(7.8, 3.9))
+    fig, ax = plt.subplots(figsize=(7.8, 4.0))
     y = np.arange(len(proby))
     h = 0.35
-
-    b1 = ax.barh(y + h / 2, sens, height=h, color=KRASNYY, label="Чувствительность, % (выше — лучше для исключения)", zorder=3)
-    b2 = ax.barh(y - h / 2, spec, height=h, color=SINIY, label="Специфичность, % (выше — лучше для подтверждения)", zorder=3)
-
+    b1 = ax.barh(y + h / 2, sens, height=h, color=KRASNYY, label="Чувствительность, %", zorder=3)
+    b2 = ax.barh(y - h / 2, spec, height=h, color=SINIY, label="Специфичность, %", zorder=3)
     for b, v in zip(b1, sens):
-        txt = f"~{v} %" if v <= 20 else f"{v} %"
-        ax.text(b.get_width() + 1.2, b.get_y() + b.get_height() / 2, txt,
+        ax.text(b.get_width() + 1.2, b.get_y() + b.get_height() / 2, f"{v} %",
                 va="center", ha="left", fontsize=7.6, fontweight="bold", color=KRASNYY)
-    for idx, (b, v) in enumerate(zip(b2, spec)):
-        txt = f"~{v} %" if idx < 2 else f"{v} %"
-        ax.text(b.get_width() + 1.2, b.get_y() + b.get_height() / 2, txt,
+    for b, v in zip(b2, spec):
+        ax.text(b.get_width() + 1.2, b.get_y() + b.get_height() / 2, f"{v} %",
                 va="center", ha="left", fontsize=7.6, fontweight="bold", color=SINIY)
-
     ax.set_yticks(y)
     ax.set_yticklabels(proby, fontsize=7.7)
-    ax.set_xlim(0, 112)
-    ax.set_xlabel("Диагностический показатель по данным клинических исследований, %")
+    ax.set_xlim(0, 110)
+    ax.set_xlabel("Диагностический показатель, %")
     ax.grid(axis="x", color="#dfe4e6", lw=0.6, zorder=0)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.46, 1.15), frameon=False, fontsize=7.7, ncol=1)
-
+    ax.legend(loc="upper center", bbox_to_anchor=(0.46, 1.10), frameon=False, fontsize=7.8, ncol=2)
     fig.tight_layout()
     fig.savefig(os.path.join(OUT_DIR, "ris2_diagnostika_i_proby.png"))
     plt.close(fig)
