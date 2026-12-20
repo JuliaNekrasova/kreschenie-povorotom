@@ -6,13 +6,13 @@
      не обновления версий. При добавлении новой записи последняя
      удаляется: список всегда семь пунктов. -->
 <p class="novoe"><span class="metka">Новое:</span>
+<a href="razbory/koma_vnezapnoe_probuzhdenie/koma_vnezapnoe_probuzhdenie.pdf">Глубокая кома с внезапным пробуждением при приёме неизвестного психоактивного вещества</a> — клинические разборы <span class="data">20.12.2026</span><span class="razdelitel">·</span>
 <a href="cheklisty/osmotr_appendicit/osmotr_appendicit.pdf">Подозрение на острый аппендицит</a> — чек-листы <span class="data">16.12.2026</span><span class="razdelitel">·</span>
 <a href="ekg/oimpst_blnpg_sgarbossa_v4r/oimpst_blnpg_sgarbossa_v4r.pdf">Что скрывает полная блокада левой ножки: отношение ST/|S| как критерий окклюзии</a> — ЭКГ кейсы <span class="data">14.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/infarkt_omega_kisti/infarkt_omega_kisti.pdf">Изолированный корковый парез кисти при инфаркте области «омеги»</a> — клинические разборы <span class="data">13.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/fzh_pri_brigade_oimpst/fzh_pri_brigade_oimpst.pdf">Фибрилляция желудочков при бригаде в остром периоде инфаркта миокарда</a> — клинические разборы <span class="data">13.12.2026</span><span class="razdelitel">·</span>
 <a href="chtenie/klub_02_golovokruzhenie/klub_02_golovokruzhenie.pdf">Журнальный клуб, выпуск 2: острое головокружение</a> — журнальный клуб <span class="data">08.12.2026</span><span class="razdelitel">·</span>
-<a href="razbory/fp_skrytaya_hsn/fp_skrytaya_hsn.pdf">Фибрилляция предсердий на фоне сердечной недостаточности</a> — клинические разборы <span class="data">08.12.2026</span><span class="razdelitel">·</span>
-<a href="https://julianekrasova.github.io/kreschenie-povorotom/uchebnye/liniya_trenazher/liniya_trenazher.html">Тренажёр алгоритмов СМП «ЛИНИЯ»</a> — учебные материалы <span class="data">05.12.2026</span>
+<a href="razbory/fp_skrytaya_hsn/fp_skrytaya_hsn.pdf">Фибрилляция предсердий на фоне сердечной недостаточности</a> — клинические разборы <span class="data">08.12.2026</span>
 </p>
 
 <div class="razdely">
@@ -76,6 +76,7 @@
 <table width="100%">
 <thead><tr><th width="28%"><img src="assets/spacer.png" width="280" height="1" alt="">Материал</th><th width="44%"><img src="assets/spacer.png" width="440" height="1" alt="">О чём</th><th width="12%"><img src="assets/spacer.png" width="120" height="1" alt="">Версия</th><th width="16%"><img src="assets/spacer.png" width="160" height="1" alt="">Файл</th></tr></thead>
 <tbody>
+<tr><td><strong>Глубокая кома с внезапным пробуждением при приёме неизвестного психоактивного вещества</strong></td><td>Мужчина, обнаруженный без реакции на улице: возбуждение с мидриазом, затем кома с миозом и выпадением роговичного рефлекса и внезапное пробуждение. Токсидром ГОМК, дифференциальный диагноз с опиоидами, синтетическими каннабиноидами, баклофеном и психогенной ареактивностью, пределы токсичности габапентина, оценка комы по шкале Глазго</td><td>1.0 · 20.12.2026</td><td><a href="razbory/koma_vnezapnoe_probuzhdenie/koma_vnezapnoe_probuzhdenie.pdf">PDF, A4, 10 стр.</a></td></tr>
 <tr><td><strong>Изолированный корковый парез кисти при инфаркте области «омеги»</strong></td><td>Мужчина 55 лет с фибрилляцией предсердий и утренним псевдолоктевым парезом кисти: анатомия и соматотопия прецентрального узла кисти, разграничение с мононевропатией, ограничения LAMS и КТ, протокол DWI/FLAIR при инсульте пробуждения</td><td>1.2 · 16.12.2026</td><td><a href="razbory/infarkt_omega_kisti/infarkt_omega_kisti.pdf">PDF, A4, 18 стр.</a></td></tr>
 <tr><td><strong>Фибрилляция желудочков при бригаде в остром периоде инфаркта миокарда</strong></td><td>Женщина 59 лет с подъёмом сегмента ST в aVL: фибрилляция желудочков на мониторе, два разряда 200 и 170 Дж без компрессий, восстановление ритма и сознания; в стационаре гипокинез и фракция выброса 50 %</td><td>1.0 · 07.12.2026</td><td><a href="razbory/fzh_pri_brigade_oimpst/fzh_pri_brigade_oimpst.pdf">PDF, A4, 23 стр.</a></td></tr>
 <tr><td><strong>Фибрилляция предсердий на фоне сердечной недостаточности</strong></td><td>Вызов в поликлинику к мужчине 64 лет: фибрилляция предсердий с частотой 150 в минуту, отёк лёгких во время инфузии амиодарона, синхронизированная электроимпульсная терапия 100 Дж, фракция выброса 27 %</td><td>1.0 · 08.12.2026</td><td><a href="razbory/fp_skrytaya_hsn/fp_skrytaya_hsn.pdf">PDF, A4, 15 стр.</a></td></tr>
