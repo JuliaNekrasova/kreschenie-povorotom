@@ -6,13 +6,13 @@
      не обновления версий. При добавлении новой записи последняя
      удаляется: список всегда семь пунктов. -->
 <p class="novoe"><span class="metka">Новое:</span>
+<a href="cheklisty/ocenka_krovopoteri/ocenka_krovopoteri.pdf">Оценка кровопотери и геморрагический шок</a> — чек-листы <span class="data">23.12.2026</span><span class="razdelitel">·</span>
 <a href="ekg/eks_slivnoy_kompleks/eks_slivnoy_kompleks.pdf">Желудочковая и предсердная электрокардиостимуляция: сливной комплекс, память сердца, режим AAI</a> — ЭКГ кейсы, обновлено: добавлен раздел о предсердной стимуляции <span class="data">23.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/koma_vnezapnoe_probuzhdenie/koma_vnezapnoe_probuzhdenie.pdf">Глубокая кома с внезапным пробуждением при приёме неизвестного психоактивного вещества</a> — клинические разборы <span class="data">20.12.2026</span><span class="razdelitel">·</span>
 <a href="cheklisty/osmotr_appendicit/osmotr_appendicit.pdf">Подозрение на острый аппендицит</a> — чек-листы <span class="data">16.12.2026</span><span class="razdelitel">·</span>
 <a href="ekg/oimpst_blnpg_sgarbossa_v4r/oimpst_blnpg_sgarbossa_v4r.pdf">Что скрывает полная блокада левой ножки: отношение ST/|S| как критерий окклюзии</a> — ЭКГ кейсы <span class="data">14.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/infarkt_omega_kisti/infarkt_omega_kisti.pdf">Изолированный корковый парез кисти при инфаркте области «омеги»</a> — клинические разборы <span class="data">13.12.2026</span><span class="razdelitel">·</span>
-<a href="razbory/fzh_pri_brigade_oimpst/fzh_pri_brigade_oimpst.pdf">Фибрилляция желудочков при бригаде в остром периоде инфаркта миокарда</a> — клинические разборы <span class="data">13.12.2026</span><span class="razdelitel">·</span>
-<a href="chtenie/klub_02_golovokruzhenie/klub_02_golovokruzhenie.pdf">Журнальный клуб, выпуск 2: острое головокружение</a> — журнальный клуб <span class="data">08.12.2026</span>
+<a href="razbory/fzh_pri_brigade_oimpst/fzh_pri_brigade_oimpst.pdf">Фибрилляция желудочков при бригаде в остром периоде инфаркта миокарда</a> — клинические разборы <span class="data">13.12.2026</span>
 </p>
 
 <div class="razdely">
@@ -38,7 +38,7 @@
 </div>
 <div class="razdel">
 <h3><a href="#cheklisty">Чек-листы и алгоритмы</a></h3>
-<span class="kolvo">8 материалов</span>
+<span class="kolvo">9 материалов</span>
 <p>Последовательность осмотра и маршрутизация. «Маршрут вызова» — интерактивный, для телефона</p>
 </div>
 <div class="razdel">
@@ -155,6 +155,7 @@
 <tr><td><strong>Осмотр горла</strong></td><td>Угроза дыхательным путям, анамнез, описание наложений, шкала Centor/McIsaac, показания к эвакуации. Карточка A5 для печати</td><td>2.0 · 23.12.2026</td><td><a href="cheklisty/osmotr_gorla/osmotr_gorla.pdf">PDF, A4, 8 стр.</a> · <a href="cheklisty/osmotr_gorla/kartochka_a5.pdf">карточка A5</a></td></tr>
 <tr><td><strong>Неврологический осмотр</strong></td><td>Время начала, глюкоза, сознание, черепные нервы, MRC, координация, LAMS и маршрутизация. Карточка A5 для печати</td><td>2.0 · 23.12.2026</td><td><a href="cheklisty/nevrologicheskiy_osmotr/nevrologicheskiy_osmotr.pdf">PDF, A4, 7 стр.</a> · <a href="cheklisty/nevrologicheskiy_osmotr/kartochka_a5.pdf">карточка A5</a></td></tr>
 <tr><td><strong>Осмотр ребёнка</strong></td><td>Pediatric Assessment Triangle, ABCDE, возрастные нормы, дегидратация, осмотр от головы к пяткам. Карточка A5 для печати</td><td>2.0 · 23.12.2026</td><td><a href="cheklisty/osmotr_rebenka/osmotr_rebenka.pdf">PDF, A4, 6 стр.</a> · <a href="cheklisty/osmotr_rebenka/kartochka_a5.pdf">карточка A5</a></td></tr>
+<tr><td><strong>Оценка кровопотери и геморрагический шок</strong></td><td>Ранние признаки гипоперфузии, классы ATLS (10-е изд.) и отечественные степени шока, шоковый индекс и поправки у пожилых и на β-блокаторах, скрытая кровопотеря при закрытой травме, тактика по приказу № 535. Карточка A5 для печати</td><td>1.0 · 23.12.2026</td><td><a href="cheklisty/ocenka_krovopoteri/ocenka_krovopoteri.pdf">PDF, A4, 8 стр.</a> · <a href="cheklisty/ocenka_krovopoteri/kartochka_a5.pdf">карточка A5</a></td></tr>
 <tr><td><strong>Алгоритм чтения ЭКГ "ПРИВЕТ, ДОКТОР"</strong></td><td>Систематическое чтение ЭКГ по мнемонике с порогами: ритм, интервалы, вольтаж, ось, ST–T, дополнительные отведения. Карточка A5 для печати</td><td>2.0 · 23.12.2026</td><td><a href="cheklisty/privet_doktor/privet_doktor.pdf">PDF, A4, 6 стр.</a> · <a href="cheklisty/privet_doktor/kartochka_a5.pdf">карточка A5</a></td></tr>
 </tbody>
 </table>
