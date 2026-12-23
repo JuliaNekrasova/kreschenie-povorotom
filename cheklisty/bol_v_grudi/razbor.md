@@ -8,7 +8,7 @@
 </div>
 
 ::: {.na-kartochku}
-**Карточка для печати и работы на вызове** — A5, две стороны: [kartochka_a5.pdf](https://julianekrasova.github.io/kreschenie-povorotom/cheklisty/bol_v_grudi/kartochka_a5.pdf). Все карточки чек-листов одним файлом: [kartochki_a5.pdf](https://julianekrasova.github.io/kreschenie-povorotom/cheklisty/kartochki_a5.pdf). Ниже — обоснование пунктов карточки.
+**Карточка для печати и работы на вызове** — A5, две стороны: [kartochka_a5.pdf](https://julianekrasova.github.io/kreschenie-povorotom/cheklisty/bol_v_grudi/kartochka_a5.pdf). Ниже — обоснование пунктов карточки.
 :::
 
 Чек-лист описывает последовательность сбора данных при жалобе на боль или дискомфорт в грудной клетке у взрослого пациента и диагностическое значение отдельных находок. Объём лечебных мероприятий и дозы препаратов не приводятся: они определяются установленным ведущим диагнозом и изложены в Алгоритмах оказания скорой медицинской помощи (Москва, 2025) и в отдельных материалах серии.

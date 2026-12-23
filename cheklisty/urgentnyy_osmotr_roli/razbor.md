@@ -8,7 +8,7 @@
 </div>
 
 ::: {.na-kartochku}
-**Карточка для печати и работы на вызове** — A5, две стороны: [kartochka_a5.pdf](https://julianekrasova.github.io/kreschenie-povorotom/cheklisty/urgentnyy_osmotr_roli/kartochka_a5.pdf). Все карточки чек-листов одним файлом: [kartochki_a5.pdf](https://julianekrasova.github.io/kreschenie-povorotom/cheklisty/kartochki_a5.pdf). Ниже — обоснование пунктов карточки.
+**Карточка для печати и работы на вызове** — A5, две стороны: [kartochka_a5.pdf](https://julianekrasova.github.io/kreschenie-povorotom/cheklisty/urgentnyy_osmotr_roli/kartochka_a5.pdf). Ниже — обоснование пунктов карточки.
 :::
 
 # Роли

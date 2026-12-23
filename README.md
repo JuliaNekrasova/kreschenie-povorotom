@@ -38,7 +38,7 @@
 </div>
 <div class="razdel">
 <h3><a href="#cheklisty">Чек-листы и алгоритмы</a></h3>
-<span class="kolvo">9 материалов</span>
+<span class="kolvo">8 материалов</span>
 <p>Последовательность осмотра и маршрутизация. «Маршрут вызова» — интерактивный, для телефона</p>
 </div>
 <div class="razdel">
@@ -149,7 +149,6 @@
 <thead><tr><th width="28%"><img src="assets/spacer.png" width="280" height="1" alt="">Материал</th><th width="44%"><img src="assets/spacer.png" width="440" height="1" alt="">О чём</th><th width="12%"><img src="assets/spacer.png" width="120" height="1" alt="">Версия</th><th width="16%"><img src="assets/spacer.png" width="160" height="1" alt="">Файл</th></tr></thead>
 <tbody>
 <tr><td><strong>Интерактивный чек-лист «Маршрут вызова»</strong></td><td>Шаги вызова от «Выезда» до закрытия карты: таймеры норматива, справочные карточки, протокол СЛР с метрономом и таймерами адреналина, оборудование и лист приёма смены, проверка с планшета бригады. Постоянно пополняется</td><td>2.21 · 10.12.2026</td><td><a href="https://julianekrasova.github.io/kreschenie-povorotom/cheklisty/marshrut_vyzova/marshrut_vyzova.html">открыть онлайн</a> · <a href="cheklisty/marshrut_vyzova/marshrut_vyzova.html" download="marshrut_vyzova.html">скачать файл</a></td></tr>
-<tr><td><strong>Карточки чек-листов для печати</strong></td><td>Все карманные карточки одним файлом: A5, по две стороны на карточку — осмотр и тактика. Боль в грудной клетке, неврологический осмотр, острый аппендицит, осмотр горла, осмотр ребёнка, «ПРИВЕТ, ДОКТОР», ургентный осмотр по ролям</td><td>1.0 · 23.12.2026</td><td><a href="cheklisty/kartochki_a5.pdf">PDF, A5, 14 стр.</a></td></tr>
 <tr><td><strong>Ургентный осмотр: лидер и адъютор</strong></td><td>Распределение работы лидера и адъютора при осмотре пациента в критическом состоянии: подготовка в дороге, AVPU, ABCDE с ветвлениями по находкам. Карточка A5 для печати</td><td>1.1 · 23.12.2026</td><td><a href="cheklisty/urgentnyy_osmotr_roli/urgentnyy_osmotr_roli.pdf">PDF, A4, 7 стр.</a> · <a href="cheklisty/urgentnyy_osmotr_roli/kartochka_a5.pdf">карточка A5</a></td></tr>
 <tr><td><strong>Боль в грудной клетке</strong></td><td>Ступени диагностики боли в груди: характеристика с отношениями правдоподобия, ЭКГ, дифференциальный ряд, шкалы Wells и Женевская, маршрутизация. Карточка A5 для печати</td><td>1.3 · 23.12.2026</td><td><a href="cheklisty/bol_v_grudi/bol_v_grudi.pdf">PDF, A4, 19 стр.</a> · <a href="cheklisty/bol_v_grudi/kartochka_a5.pdf">карточка A5</a></td></tr>
 <tr><td><strong>Подозрение на острый аппендицит</strong></td><td>Осмотр взрослого с болью в животе на догоспитальном этапе: точки Мак-Бурнея и Ланца, клинические пробы с чувствительностью и специфичностью, клиническая часть шкалы Альварадо, положения отростка, особые группы и тактика по приказу № 535. Карточка A5 для печати</td><td>1.3 · 23.12.2026</td><td><a href="cheklisty/osmotr_appendicit/osmotr_appendicit.pdf">PDF, A4, 8 стр.</a> · <a href="cheklisty/osmotr_appendicit/kartochka_a5.pdf">карточка A5</a></td></tr>
