@@ -6,13 +6,13 @@
      не обновления версий. При добавлении новой записи последняя
      удаляется: список всегда семь пунктов. -->
 <p class="novoe"><span class="metka">Новое:</span>
+<a href="ekg/eks_slivnoy_kompleks/eks_slivnoy_kompleks.pdf">Желудочковая и предсердная электрокардиостимуляция: сливной комплекс, память сердца, режим AAI</a> — ЭКГ кейсы, обновлено: добавлен раздел о предсердной стимуляции <span class="data">23.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/koma_vnezapnoe_probuzhdenie/koma_vnezapnoe_probuzhdenie.pdf">Глубокая кома с внезапным пробуждением при приёме неизвестного психоактивного вещества</a> — клинические разборы <span class="data">20.12.2026</span><span class="razdelitel">·</span>
 <a href="cheklisty/osmotr_appendicit/osmotr_appendicit.pdf">Подозрение на острый аппендицит</a> — чек-листы <span class="data">16.12.2026</span><span class="razdelitel">·</span>
 <a href="ekg/oimpst_blnpg_sgarbossa_v4r/oimpst_blnpg_sgarbossa_v4r.pdf">Что скрывает полная блокада левой ножки: отношение ST/|S| как критерий окклюзии</a> — ЭКГ кейсы <span class="data">14.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/infarkt_omega_kisti/infarkt_omega_kisti.pdf">Изолированный корковый парез кисти при инфаркте области «омеги»</a> — клинические разборы <span class="data">13.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/fzh_pri_brigade_oimpst/fzh_pri_brigade_oimpst.pdf">Фибрилляция желудочков при бригаде в остром периоде инфаркта миокарда</a> — клинические разборы <span class="data">13.12.2026</span><span class="razdelitel">·</span>
-<a href="chtenie/klub_02_golovokruzhenie/klub_02_golovokruzhenie.pdf">Журнальный клуб, выпуск 2: острое головокружение</a> — журнальный клуб <span class="data">08.12.2026</span><span class="razdelitel">·</span>
-<a href="razbory/fp_skrytaya_hsn/fp_skrytaya_hsn.pdf">Фибрилляция предсердий на фоне сердечной недостаточности</a> — клинические разборы <span class="data">08.12.2026</span>
+<a href="chtenie/klub_02_golovokruzhenie/klub_02_golovokruzhenie.pdf">Журнальный клуб, выпуск 2: острое головокружение</a> — журнальный клуб <span class="data">08.12.2026</span>
 </p>
 
 <div class="razdely">
@@ -96,7 +96,7 @@
 <tr><td><strong>Пароксизмальная наджелудочковая тахикардия</strong></td><td>АВУРТ у молодой женщины: двойные пути АВ-узла, рвота как вагусный манёвр, постконверсионная Т-память и ложная ишемия</td><td>1.0 · 30.08.2026</td><td><a href="razbory/paroksizmalnaya_nzht/paroksizmalnaya_nzht.pdf">PDF, A4, 14 стр.</a></td></tr>
 <tr><td><strong>Трепетание и аллапинин</strong></td><td>Регулярный широкий желудочковый комплекс, антиаритмики класса IC и риск проведения 1:1</td><td>1.2 · 16.08.2026</td><td><a href="ekg/trepetanie_allapinin/trepetanie_allapinin.pdf">PDF, A4, 6 стр.</a></td></tr>
 <tr><td><strong>Гипертрофия левого желудочка и strain</strong></td><td>Дискордантные подъёмы и депрессии ST при гипертрофии, ожидаемая дискордантность при глубоком S, когда за strain прячется инфаркт</td><td>1.1 · 25.08.2026</td><td><a href="ekg/glzh_strain/glzh_strain.pdf">PDF, A4, 7 стр.</a></td></tr>
-<tr><td><strong>ЭКС: сливной комплекс и память сердца</strong></td><td>Чтение плёнки со стимулятором, захват и восприятие, слияние против псевдослияния, инверсия зубца T после стимуляции и критерии её отличия от ишемии</td><td>1.1 · 24.08.2026</td><td><a href="ekg/eks_slivnoy_kompleks/eks_slivnoy_kompleks.pdf">PDF, A4, 9 стр.</a></td></tr>
+<tr><td><strong>Желудочковая и предсердная электрокардиостимуляция: сливной комплекс, память сердца, режим AAI</strong></td><td>Чтение плёнки со стимулятором, захват и восприятие, слияние против псевдослияния, инверсия зубца T после стимуляции; второе наблюдение — предсердная стимуляция в режиме AAI с узким QRS, сходство с фибрилляцией предсердий и пределы защиты однокамерного предсердного режима</td><td>2.0 · 23.12.2026</td><td><a href="ekg/eks_slivnoy_kompleks/eks_slivnoy_kompleks.pdf">PDF, A4, 13 стр.</a></td></tr>
  <tr><td><strong>Удлинённый QT и АВ-блокада 2:1 у ребёнка</strong></td><td>Почему очередной зубец P не проводится: реполяризация желудочков длиннее предсердного цикла. Измерение QT на плёнке 50 мм/с, функциональная блокада 2:1, синдром Тимоти</td><td>1.0 · 22.08.2026</td><td><a href="ekg/lqts_deti_av_blok/lqts_deti_av_blok.pdf">PDF, A4, 15 стр.</a></td></tr>
 </tbody>
 </table>
