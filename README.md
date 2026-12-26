@@ -6,19 +6,19 @@
      не обновления версий. При добавлении новой записи последняя
      удаляется: список всегда семь пунктов. -->
 <p class="novoe"><span class="metka">Новое:</span>
+<a href="razbory/anafilakticheskiy_shok_amiodaron/anafilakticheskiy_shok_amiodaron.pdf">Анафилактический шок при внутривенном введении амиодарона</a> — клинические разборы <span class="data">26.12.2026</span><span class="razdelitel">·</span>
 <a href="cheklisty/bol_v_zhivote_pozhilye/bol_v_zhivote_pozhilye.pdf">Острая боль в животе у пожилых пациентов</a> — чек-листы <span class="data">23.12.2026</span><span class="razdelitel">·</span>
 <a href="cheklisty/ocenka_krovopoteri/ocenka_krovopoteri.pdf">Оценка кровопотери и геморрагический шок</a> — чек-листы <span class="data">23.12.2026</span><span class="razdelitel">·</span>
 <a href="ekg/eks_slivnoy_kompleks/eks_slivnoy_kompleks.pdf">Желудочковая и предсердная электрокардиостимуляция: сливной комплекс, память сердца, режим AAI</a> — ЭКГ кейсы, обновлено: добавлен раздел о предсердной стимуляции <span class="data">23.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/koma_vnezapnoe_probuzhdenie/koma_vnezapnoe_probuzhdenie.pdf">Глубокая кома с внезапным пробуждением при приёме неизвестного психоактивного вещества</a> — клинические разборы <span class="data">20.12.2026</span><span class="razdelitel">·</span>
 <a href="cheklisty/osmotr_appendicit/osmotr_appendicit.pdf">Подозрение на острый аппендицит</a> — чек-листы <span class="data">16.12.2026</span><span class="razdelitel">·</span>
-<a href="ekg/oimpst_blnpg_sgarbossa_v4r/oimpst_blnpg_sgarbossa_v4r.pdf">Что скрывает полная блокада левой ножки: отношение ST/|S| как критерий окклюзии</a> — ЭКГ кейсы <span class="data">14.12.2026</span><span class="razdelitel">·</span>
-<a href="razbory/infarkt_omega_kisti/infarkt_omega_kisti.pdf">Изолированный корковый парез кисти при инфаркте области «омеги»</a> — клинические разборы <span class="data">13.12.2026</span>
+<a href="ekg/oimpst_blnpg_sgarbossa_v4r/oimpst_blnpg_sgarbossa_v4r.pdf">Что скрывает полная блокада левой ножки: отношение ST/|S| как критерий окклюзии</a> — ЭКГ кейсы <span class="data">14.12.2026</span>
 </p>
 
 <div class="razdely">
 <div class="razdel">
 <h3><a href="https://julianekrasova.github.io/kreschenie-povorotom/razdely/razbory.html">Клинические разборы</a></h3>
-<span class="kolvo">28 материалов</span>
+<span class="kolvo">29 материалов</span>
 <p>Реальные вызовы: случай, вопросы до разбора, теория, исход</p>
 </div>
 <div class="razdel">
@@ -76,15 +76,15 @@
 <table width="100%">
 <thead><tr><th width="28%"><img src="assets/spacer.png" width="280" height="1" alt="">Материал</th><th width="44%"><img src="assets/spacer.png" width="440" height="1" alt="">О чём</th><th width="12%"><img src="assets/spacer.png" width="120" height="1" alt="">Версия</th><th width="16%"><img src="assets/spacer.png" width="160" height="1" alt="">Файл</th></tr></thead>
 <tbody>
+<tr><td><strong>Анафилактический шок при внутривенном введении амиодарона</strong></td><td>Женщина с повторным пароксизмом тахиаритмии на фоне аллапинина: на четвёртом миллилитре амиодарона бронхоспазм, SpO₂ 65 % и ЧСС 40 без сыпи. Ятрогенная анафилаксия, растворитель амиодарона, полисорбат-80, окно ложной стабилизации и вертикализация</td><td>1.0 · 26.12.2026</td><td><a href="razbory/anafilakticheskiy_shok_amiodaron/anafilakticheskiy_shok_amiodaron.pdf">PDF, A4, 14 стр.</a></td></tr>
 <tr><td><strong>Глубокая кома с внезапным пробуждением при приёме неизвестного психоактивного вещества</strong></td><td>Мужчина, обнаруженный без реакции на улице: возбуждение с мидриазом, затем кома с миозом и выпадением роговичного рефлекса и внезапное пробуждение. Токсидром ГОМК, дифференциальный диагноз с опиоидами, синтетическими каннабиноидами, баклофеном и психогенной ареактивностью, пределы токсичности габапентина, оценка комы по шкале Глазго</td><td>1.1 · 22.12.2026</td><td><a href="razbory/koma_vnezapnoe_probuzhdenie/koma_vnezapnoe_probuzhdenie.pdf">PDF, A4, 11 стр.</a></td></tr>
 <tr><td><strong>Изолированный корковый парез кисти при инфаркте области «омеги»</strong></td><td>Мужчина 55 лет с фибрилляцией предсердий и утренним псевдолоктевым парезом кисти: анатомия и соматотопия прецентрального узла кисти, разграничение с мононевропатией, ограничения LAMS и КТ, протокол DWI/FLAIR при инсульте пробуждения</td><td>1.2 · 16.12.2026</td><td><a href="razbory/infarkt_omega_kisti/infarkt_omega_kisti.pdf">PDF, A4, 18 стр.</a></td></tr>
 <tr><td><strong>Фибрилляция желудочков при бригаде в остром периоде инфаркта миокарда</strong></td><td>Женщина 59 лет с подъёмом сегмента ST в aVL: фибрилляция желудочков на мониторе, два разряда 200 и 170 Дж без компрессий, восстановление ритма и сознания; в стационаре гипокинез и фракция выброса 50 %</td><td>1.0 · 07.12.2026</td><td><a href="razbory/fzh_pri_brigade_oimpst/fzh_pri_brigade_oimpst.pdf">PDF, A4, 23 стр.</a></td></tr>
 <tr><td><strong>Фибрилляция предсердий на фоне сердечной недостаточности</strong></td><td>Вызов в поликлинику к мужчине 64 лет: фибрилляция предсердий с частотой 150 в минуту, отёк лёгких во время инфузии амиодарона, синхронизированная электроимпульсная терапия 100 Дж, фракция выброса 27 %</td><td>1.0 · 08.12.2026</td><td><a href="razbory/fp_skrytaya_hsn/fp_skrytaya_hsn.pdf">PDF, A4, 15 стр.</a></td></tr>
-<tr><td><strong>Скрытая бронхиальная обструкция у лихорадящего пациента</strong></td><td>Вызов к маломобильному мужчине 74 лет с ожирением на третьи сутки лихорадки: базальная крепитация без свистящих хрипов, диагноз пневмонии на догоспитальном этапе и неуточнённая бронхиальная астма в стационаре</td><td>1.0 · 01.12.2026</td><td><a href="razbory/astma_pod_maskoy_pnevmonii/astma_pod_maskoy_pnevmonii.pdf">PDF, A4, 20 стр.</a></td></tr>
 </tbody>
 </table>
 
-Последние материалы раздела. Полный список — 28 материалов — на странице [«Клинические разборы»](https://julianekrasova.github.io/kreschenie-povorotom/razdely/razbory.html).
+Последние материалы раздела. Полный список — 29 материалов — на странице [«Клинические разборы»](https://julianekrasova.github.io/kreschenie-povorotom/razdely/razbory.html).
 
 <a id="ekg-cases"></a>
 ## ЭКГ кейсы
