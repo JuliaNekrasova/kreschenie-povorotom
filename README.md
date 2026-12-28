@@ -6,13 +6,13 @@
      не обновления версий. При добавлении новой записи последняя
      удаляется: список всегда семь пунктов. -->
 <p class="novoe"><span class="metka">Новое:</span>
+<a href="shpargalki/trudnye_dp/trudnye_dp.pdf">Трудные дыхательные пути</a> — информационное письмо в изложении для чайников <span class="data">28.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/anafilakticheskiy_shok_amiodaron/anafilakticheskiy_shok_amiodaron.pdf">Анафилактический шок при внутривенном введении амиодарона</a> — клинические разборы <span class="data">26.12.2026</span><span class="razdelitel">·</span>
 <a href="cheklisty/bol_v_zhivote_pozhilye/bol_v_zhivote_pozhilye.pdf">Острая боль в животе у пожилых пациентов</a> — чек-листы <span class="data">23.12.2026</span><span class="razdelitel">·</span>
 <a href="cheklisty/ocenka_krovopoteri/ocenka_krovopoteri.pdf">Оценка кровопотери и геморрагический шок</a> — чек-листы <span class="data">23.12.2026</span><span class="razdelitel">·</span>
 <a href="ekg/eks_slivnoy_kompleks/eks_slivnoy_kompleks.pdf">Желудочковая и предсердная электрокардиостимуляция: сливной комплекс, память сердца, режим AAI</a> — ЭКГ кейсы, обновлено: добавлен раздел о предсердной стимуляции <span class="data">23.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/koma_vnezapnoe_probuzhdenie/koma_vnezapnoe_probuzhdenie.pdf">Глубокая кома с внезапным пробуждением при приёме неизвестного психоактивного вещества</a> — клинические разборы <span class="data">20.12.2026</span><span class="razdelitel">·</span>
-<a href="cheklisty/osmotr_appendicit/osmotr_appendicit.pdf">Подозрение на острый аппендицит</a> — чек-листы <span class="data">16.12.2026</span><span class="razdelitel">·</span>
-<a href="ekg/oimpst_blnpg_sgarbossa_v4r/oimpst_blnpg_sgarbossa_v4r.pdf">Что скрывает полная блокада левой ножки: отношение ST/|S| как критерий окклюзии</a> — ЭКГ кейсы <span class="data">14.12.2026</span>
+<a href="cheklisty/osmotr_appendicit/osmotr_appendicit.pdf">Подозрение на острый аппендицит</a> — чек-листы <span class="data">16.12.2026</span>
 </p>
 
 <div class="razdely">
@@ -33,7 +33,7 @@
 </div>
 <div class="razdel">
 <h3><a href="#shpargalki">Приказы и информационные письма в изложении для чайников</a></h3>
-<span class="kolvo">13 материалов</span>
+<span class="kolvo">14 материалов</span>
 <p>Действующие приказы и информационные письма Станции, переложенные в таблицы и схемы: что предписано, кому и в каком объёме</p>
 </div>
 <div class="razdel">
@@ -126,6 +126,7 @@
 <table width="100%">
 <thead><tr><th width="28%"><img src="assets/spacer.png" width="280" height="1" alt="">Материал</th><th width="44%"><img src="assets/spacer.png" width="440" height="1" alt="">О чём</th><th width="12%"><img src="assets/spacer.png" width="120" height="1" alt="">Версия</th><th width="16%"><img src="assets/spacer.png" width="160" height="1" alt="">Файл</th></tr></thead>
 <tbody>
+<tr><td><strong>Трудные дыхательные пути</strong></td><td>Письмо № 1-14/4189: предикторы трудной масочной вентиляции и интубации, шкала MOANS, планы A–D, отказ от интубации в пользу ларингеальной трубки при недостаточном опыте, верификация капнографией, расхождения с DAS 2015</td><td>1.0 · 28.12.2026</td><td><a href="shpargalki/trudnye_dp/trudnye_dp.pdf">PDF, A4, 9 стр.</a></td></tr>
 <tr><td><strong>Кровотечение из варикозно расширенных вен пищевода</strong></td><td>Письмо № 1-14/2380: портальная гипертензия и порог 12 мм рт. ст., шоковый индекс, объём помощи с терлипрессином 1,0 мг, расхождения с Baveno VII и AASLD</td><td>1.0 · 24.09.2026</td><td><a href="shpargalki/vrvp/vrvp.pdf">PDF, A4, 11 стр.</a></td></tr>
 <tr><td><strong>Сахарный диабет у детей</strong></td><td>Письмо № 1-14/4455: шесть признаков обязательной глюкометрии, дебют диабета и его маски, стадии кетоацидоза, детские дозы по приказу № 535</td><td>1.1 · 24.09.2026</td><td><a href="shpargalki/sd_u_detey/sd_u_detey.pdf">PDF, A4, 6 стр.</a></td></tr>
 <tr><td><strong>Налоксон</strong></td><td>Письмо № 1-14/185: налоксон показан только при лёгкой степени без гипоксии; при средней и тяжёлой — противопоказан, первична вентиляция. Дозы, ренаркотизация, расхождения с AHA и ВОЗ</td><td>1.0 · 27.09.2026</td><td><a href="shpargalki/nalokson/nalokson.pdf">PDF, A4, 9 стр.</a></td></tr>
