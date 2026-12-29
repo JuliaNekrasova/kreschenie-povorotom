@@ -6,13 +6,13 @@
      не обновления версий. При добавлении новой записи последняя
      удаляется: список всегда семь пунктов. -->
 <p class="novoe"><span class="metka">Новое:</span>
+<a href="zadachi/dvizheniya_glaza/dvizheniya_glaza.pdf">Ограничение движений глаза после удара</a> — задачи из практики <span class="data">28.12.2026</span><span class="razdelitel">·</span>
+<a href="zadachi/aceton_pri_angine/aceton_pri_angine.pdf">Запах ацетона при глюкозе 5,1 ммоль/л</a> — задачи из практики <span class="data">28.12.2026</span><span class="razdelitel">·</span>
+<a href="zadachi/myasnye_pomoi/myasnye_pomoi.pdf">Моча цвета мясных помоев</a> — задачи из практики <span class="data">28.12.2026</span><span class="razdelitel">·</span>
+<a href="zadachi/vagus_na_inekciyu/vagus_na_inekciyu.pdf">Падение давления после инъекции</a> — задачи из практики <span class="data">28.12.2026</span><span class="razdelitel">·</span>
 <a href="shpargalki/trudnye_dp/trudnye_dp.pdf">Трудные дыхательные пути</a> — информационное письмо в изложении для чайников <span class="data">28.12.2026</span><span class="razdelitel">·</span>
 <a href="razbory/anafilakticheskiy_shok_amiodaron/anafilakticheskiy_shok_amiodaron.pdf">Анафилактический шок при внутривенном введении амиодарона</a> — клинические разборы <span class="data">26.12.2026</span><span class="razdelitel">·</span>
-<a href="cheklisty/bol_v_zhivote_pozhilye/bol_v_zhivote_pozhilye.pdf">Острая боль в животе у пожилых пациентов</a> — чек-листы <span class="data">23.12.2026</span><span class="razdelitel">·</span>
-<a href="cheklisty/ocenka_krovopoteri/ocenka_krovopoteri.pdf">Оценка кровопотери и геморрагический шок</a> — чек-листы <span class="data">23.12.2026</span><span class="razdelitel">·</span>
-<a href="ekg/eks_slivnoy_kompleks/eks_slivnoy_kompleks.pdf">Желудочковая и предсердная электрокардиостимуляция: сливной комплекс, память сердца, режим AAI</a> — ЭКГ кейсы, обновлено: добавлен раздел о предсердной стимуляции <span class="data">23.12.2026</span><span class="razdelitel">·</span>
-<a href="razbory/koma_vnezapnoe_probuzhdenie/koma_vnezapnoe_probuzhdenie.pdf">Глубокая кома с внезапным пробуждением при приёме неизвестного психоактивного вещества</a> — клинические разборы <span class="data">20.12.2026</span><span class="razdelitel">·</span>
-<a href="cheklisty/osmotr_appendicit/osmotr_appendicit.pdf">Подозрение на острый аппендицит</a> — чек-листы <span class="data">16.12.2026</span>
+<a href="cheklisty/bol_v_zhivote_pozhilye/bol_v_zhivote_pozhilye.pdf">Острая боль в животе у пожилых пациентов</a> — чек-листы <span class="data">23.12.2026</span>
 </p>
 
 <div class="razdely">
@@ -43,8 +43,8 @@
 </div>
 <div class="razdel">
 <h3><a href="https://julianekrasova.github.io/kreschenie-povorotom/razdely/vinyetki.html">Виньетки</a></h3>
-<span class="kolvo">10 выпусков</span>
-<p>Клинические задачи с вопросами, ответами и выводами по каждой</p>
+<span class="kolvo">14 материалов</span>
+<p>Задачи из практики по вызовам и учебные виньетки редких состояний</p>
 </div>
 <div class="razdel">
 <h3><a href="#uchebnye-materialy">Учебные и справочные материалы</a></h3>
@@ -211,6 +211,26 @@
 <a id="vinyetki"></a>
 ## Виньетки
 
+<a id="zadachi"></a>
+### Задачи из практики
+
+Задачи по реальным вызовам выездной бригады. Условие раскрывается в той последовательности, в которой сведения поступали на вызове: сначала этапы с вопросами, затем решения. Раздел пополняется по материалам смен.
+
+<table width="100%">
+<thead><tr><th width="28%"><img src="assets/spacer.png" width="280" height="1" alt="">Материал</th><th width="44%"><img src="assets/spacer.png" width="440" height="1" alt="">О чём</th><th width="12%"><img src="assets/spacer.png" width="120" height="1" alt="">Версия</th><th width="16%"><img src="assets/spacer.png" width="160" height="1" alt="">Файл</th></tr></thead>
+<tbody>
+<tr><td><strong>Ограничение движений глаза после удара</strong></td><td>Пострадавший в отделе полиции: сохранное зрение при ограничении движений глаза, скрытый разрыв глазного яблока, перелом орбиты и ретробульбарная гематома</td><td>1.0 · 28.12.2026</td><td><a href="zadachi/dvizheniya_glaza/dvizheniya_glaza.pdf">PDF, A4, 5 стр.</a></td></tr>
+<tr><td><strong>Запах ацетона при глюкозе 5,1 ммоль/л</strong></td><td>Ребёнок 11 лет с ангиной: ограниченный осмотр ротоглотки, голодный кетоз при нормальной глюкозе и отличие от диабетического кетоацидоза</td><td>1.0 · 28.12.2026</td><td><a href="zadachi/aceton_pri_angine/aceton_pri_angine.pdf">PDF, A4, 5 стр.</a></td></tr>
+<tr><td><strong>Моча цвета мясных помоев</strong></td><td>Мужчина 22 лет с мочекаменной болезнью: красная мутная моча без боли, источник кровотечения и ловушка «чистой» мочи при полном блоке</td><td>1.0 · 28.12.2026</td><td><a href="zadachi/myasnye_pomoi/myasnye_pomoi.pdf">PDF, A4, 5 стр.</a></td></tr>
+<tr><td><strong>Падение давления после инъекции</strong></td><td>Отёк лица после косметической маски, гипотензия с брадикардией сразу после инъекции: вазовагальная реакция или анафилаксия</td><td>1.0 · 28.12.2026</td><td><a href="zadachi/vagus_na_inekciyu/vagus_na_inekciyu.pdf">PDF, A4, 5 стр.</a></td></tr>
+</tbody>
+</table>
+
+<a id="uchebnye-vinyetki"></a>
+### Учебные виньетки (редкие состояния)
+
+Выпуски по одной теме: пять или десять задач с вопросами, разбором ответов и выводами.
+
 <table width="100%">
 <thead><tr><th width="28%"><img src="assets/spacer.png" width="280" height="1" alt="">Материал</th><th width="44%"><img src="assets/spacer.png" width="440" height="1" alt="">О чём</th><th width="12%"><img src="assets/spacer.png" width="120" height="1" alt="">Версия</th><th width="16%"><img src="assets/spacer.png" width="160" height="1" alt="">Файл</th></tr></thead>
 <tbody>
@@ -220,7 +240,7 @@
 </tbody>
 </table>
 
-Последние материалы раздела. Полный список — 10 материалов — на странице [«Виньетки»](https://julianekrasova.github.io/kreschenie-povorotom/razdely/vinyetki.html).
+Последние учебные виньетки. Полный список раздела — 14 материалов — на странице [«Виньетки»](https://julianekrasova.github.io/kreschenie-povorotom/razdely/vinyetki.html).
 
 <a id="manipulyacii"></a>
 ## Манипуляции

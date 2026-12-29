@@ -31,6 +31,7 @@ CHTENIE = KOREN / "chtenie"
 OBORUDOVANIE = KOREN / "oborudovanie"
 SHPARGALKI = KOREN / "shpargalki"
 MANIPULYACII = KOREN / "manipulyacii"
+ZADACHI = KOREN / "zadachi"
 
 
 def istochnik_materiala(papka: Path) -> Path:
@@ -112,7 +113,7 @@ def sobrat(papka: Path) -> Path:
 def vse_papki() -> list[Path]:
     papki = []
     for koren in (RAZBORY, UCHEBNYE, VINYETKI, EKG, CHEKLISTY, SPRAVOCHNIKI, FARMAKOLOGIYA,
-                  CHTENIE, OBORUDOVANIE, SHPARGALKI, MANIPULYACII):
+                  CHTENIE, OBORUDOVANIE, SHPARGALKI, MANIPULYACII, ZADACHI):
         if not koren.is_dir():
             continue
         papki.extend(
