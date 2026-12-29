@@ -6,13 +6,13 @@
      не обновления версий. При добавлении новой записи последняя
      удаляется: список всегда семь пунктов. -->
 <p class="novoe"><span class="metka">Новое:</span>
+<a href="manipulyacii/tamponada_nosa/tamponada_nosa.pdf">Передняя тампонада полости носа и интраназальный баллон</a> — манипуляции <span class="data">28.12.2026</span><span class="razdelitel">·</span>
 <a href="zadachi/dvizheniya_glaza/dvizheniya_glaza.pdf">Ограничение движений глаза после удара</a> — задачи из практики <span class="data">28.12.2026</span><span class="razdelitel">·</span>
 <a href="zadachi/aceton_pri_angine/aceton_pri_angine.pdf">Запах ацетона при глюкозе 5,1 ммоль/л</a> — задачи из практики <span class="data">28.12.2026</span><span class="razdelitel">·</span>
 <a href="zadachi/myasnye_pomoi/myasnye_pomoi.pdf">Моча цвета мясных помоев</a> — задачи из практики <span class="data">28.12.2026</span><span class="razdelitel">·</span>
 <a href="zadachi/vagus_na_inekciyu/vagus_na_inekciyu.pdf">Падение давления после инъекции</a> — задачи из практики <span class="data">28.12.2026</span><span class="razdelitel">·</span>
 <a href="shpargalki/trudnye_dp/trudnye_dp.pdf">Трудные дыхательные пути</a> — информационное письмо в изложении для чайников <span class="data">28.12.2026</span><span class="razdelitel">·</span>
-<a href="razbory/anafilakticheskiy_shok_amiodaron/anafilakticheskiy_shok_amiodaron.pdf">Анафилактический шок при внутривенном введении амиодарона</a> — клинические разборы <span class="data">26.12.2026</span><span class="razdelitel">·</span>
-<a href="cheklisty/bol_v_zhivote_pozhilye/bol_v_zhivote_pozhilye.pdf">Острая боль в животе у пожилых пациентов</a> — чек-листы <span class="data">23.12.2026</span>
+<a href="razbory/anafilakticheskiy_shok_amiodaron/anafilakticheskiy_shok_amiodaron.pdf">Анафилактический шок при внутривенном введении амиодарона</a> — клинические разборы <span class="data">26.12.2026</span>
 </p>
 
 <div class="razdely">
@@ -53,7 +53,7 @@
 </div>
 <div class="razdel">
 <h3><a href="#manipulyacii">Манипуляции</a></h3>
-<span class="kolvo">1 материал</span>
+<span class="kolvo">2 материала</span>
 <p>Техника выполнения манипуляций: анатомия, устройства, последовательность действий, механизмы неудач и осложнения</p>
 </div>
 <div class="razdel">
@@ -248,6 +248,7 @@
 <table width="100%">
 <thead><tr><th width="28%"><img src="assets/spacer.png" width="280" height="1" alt="">Материал</th><th width="44%"><img src="assets/spacer.png" width="440" height="1" alt="">О чём</th><th width="12%"><img src="assets/spacer.png" width="120" height="1" alt="">Версия</th><th width="16%"><img src="assets/spacer.png" width="160" height="1" alt="">Файл</th></tr></thead>
 <tbody>
+<tr><td><strong>Передняя тампонада полости носа и интраназальный баллон</strong></td><td>Сосудистая анатомия полости носа, пальцевое прижатие, гидравлика однокамерного силиконового баллона, послойная марлевая тампонада, контроль задней стенки глотки и тактика по строке R04.0 приказа № 535</td><td>1.0 · 28.12.2026</td><td><a href="manipulyacii/tamponada_nosa/tamponada_nosa.pdf">PDF, A4, 17 стр.</a></td></tr>
 <tr><td><strong>Периферический венозный доступ</strong></td><td>Анатомия поверхностных вен, катетер и игла-бабочка, этапы введения и хват, механизмы неудач, подготовка вены и ограничение числа попыток при трудном доступе</td><td>1.0 · 11.10.2026</td><td><a href="manipulyacii/venoznyy_dostup/venoznyy_dostup.pdf">PDF, A4, 16 стр.</a><br><span class="data">по теме:</span> <a href="https://rutube.ru/video/edacb1b9af29c33dabaa7c67f6c4046d/">«Трудные вены. Хитрости и техника», Urgent Care</a></td></tr>
 </tbody>
 </table>
